@@ -16,7 +16,7 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
   - o agente do próprio banco
 - Fechadura
   - o banco legível para o agente do cliente
-- Achado principal (ChatGPT com busca, 10/12/2026, amostra pequena): ele nomeia as marcas antes de buscar e ancora no regulador; no seguro, o BB não entra nem na consulta; o dado do Open Finance não é lido.
+- Achado principal (ChatGPT com busca, 10/12/2026, amostra pequena): ele nomeia as marcas antes de buscar e ancora no regulador; no seguro, o BB quase não entra na consulta; o dado do Open Finance não é lido.
 
 **Rodapé (fonte):** Fontes: README.md (A tese; Limites), docs/01 §1; achado: docs/11 e monitor/out/rastros.md (10/12/2026). Estudo de 28/11 a 02/12/2026, revisto em 10/12 (docs/09).
 
