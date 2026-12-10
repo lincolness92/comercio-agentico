@@ -129,7 +129,7 @@ class Comandos(unittest.TestCase):
     def test_coletar_simular_e_sem_chave(self):
         r = self.run_("coletar", "--simular", "--pedidos", "P01,P02", env={"PATH": "/usr/bin:/bin", "ANTHROPIC_API_KEY": "x"})
         self.assertEqual(r.stdout.split(), ["faria:", "Claude", "P01", "faria:", "Claude", "P02"])
-        self.assertIn("ChatGPT: sem 'modelo'", r.stderr)
+        self.assertIn("Gemini: sem 'modelo'", r.stderr)
         r = self.run_("coletar", "--simular", env={"PATH": "/usr/bin:/bin"}, ok=False)
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("ANTHROPIC_API_KEY não definida", r.stderr)
