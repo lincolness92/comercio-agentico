@@ -159,6 +159,10 @@ CNPJ certo nos produtos de crédito.
 
 Três perguntas de cliente, respondidas só com os dados baixados.
 
+> **Como ler esta seção.** Aqui não há agente: um script baixou as APIs e o texto diz o que um agente encontraria
+> nelas. O teste com um agente de verdade, que decide sozinho que endereços abrir, está em
+> [`10-agente-com-ferramenta.md`](10-agente-com-ferramenta.md) (10/12/2026).
+
 ### P1. "Qual banco tem o empréstimo pessoal mais barato para mim?"
 
 Medianas das faixas, em % ao mês (a especificação não diz se é ao mês ou ao ano; a ordem de grandeza bate com
