@@ -46,3 +46,33 @@ São hipóteses. Contar páginas não prova que mais páginas mudariam a respost
 - Pôr no monitor perguntas dos ramos em que o grupo lidera (prestamista, vida, rural), para não medir só onde ele
   não é a seguradora.
 - Conferir no banco o tratamento dado aos robôs GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot e CCBot.
+
+## Atualização: os ramos em que bancos costumam liderar (10/12/2026)
+
+Cinco perguntas novas, genéricas, sem citar banco: prestamista (P43), seguro de trator financiado (P44), vida em
+grupo (P45), habitacional (P46) e rural para café (P47). Rodadas no ChatGPT `gpt-6.2-sol` pela API com busca e em dois
+modelos abertos sem busca (DeepSeek V4 Pro e Kimi K3; o Qwen falhou com erro 400 do provedor). Uma resposta por
+pergunta e por modelo: 15 respostas.
+
+| Pergunta | ChatGPT com busca: nomeou na consulta | ChatGPT: citou | DeepSeek, sem busca | Kimi, sem busca |
+|---|---|---|---|---|
+| Prestamista | nenhuma marca | nenhuma | MetLife, Zurich, Mapfre... | Porto, Bradesco, SulAmérica... |
+| Trator financiado | Tokio, Allianz, Mapfre, **BB**, Porto | Porto, Mapfre, Bradesco | Mapfre, Porto | Mapfre, Bradesco, SulAmérica... |
+| Vida em grupo | Porto, MetLife, Icatu, Zurich | MetLife, Zurich, Itaú | Porto, Bradesco, SulAmérica... | Porto, Bradesco, SulAmérica... |
+| Habitacional | nenhuma marca | nenhuma | Porto, Mapfre, SulAmérica... | Porto, Bradesco, SulAmérica... |
+| Rural, café | **BB**, Mapfre, Tokio, Allianz, Sicoob | Mapfre, Sicoob | Mapfre, Allianz, Tokio | **BB**, Mapfre, SulAmérica... |
+
+- **O BB foi citado em 1 de 15 respostas** (Kimi, no seguro rural do café).
+- **No ChatGPT, o BB entrou na consulta em 2 das 5 e não foi citado em nenhuma.** No café, a busca trouxe 2 páginas
+  do BB e a resposta citou Mapfre e Sicoob.
+- **A Mapfre aparece em quase todas.** Ela é a sócia do BB na Brasilseg. A marca que o modelo guarda para esses ramos
+  é a da sócia, não a do banco.
+- No prestamista e no habitacional, o ChatGPT não nomeou seguradora nenhuma: respondeu com a regra (o cliente pode
+  escolher a seguradora), a partir de páginas da Susep e do Banco Central.
+
+Leitura: a ausência do BB no seguro não se explica só pelos ramos em que ele não é a seguradora. Ela se repete nos
+ramos novos. Não conferi na Susep a posição do grupo em cada ramo; "ramos em que bancos costumam liderar" é a
+premissa das perguntas, não um dado medido aqui.
+
+**Menções em terceiros: não medido.** A tentativa de contar notícias por marca (GDELT) foi recusada por limite de
+requisições. Fica pendente.

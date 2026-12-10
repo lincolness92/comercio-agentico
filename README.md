@@ -26,8 +26,9 @@ assistente não entra na resposta. Detalhe em [`docs/01`](docs/01-banco-encontra
 | [`docs/10-agente-com-ferramenta.md`](docs/10-agente-com-ferramenta.md) | Teste de 10/12/2026: um agente com ferramenta acha e usa os dados abertos? Sem dica, 0 de 9 foram ao Open Finance; com o endereço do diretório, 3 de 9 chegaram ao dado. E o ChatGPT com busca: zero endereços de dados abertos em 96 respostas |
 | [`docs/11-como-o-chatgpt-buscou.md`](docs/11-como-o-chatgpt-buscou.md) | Os rastros de busca do ChatGPT em 96 respostas: que consultas fez, que sites pediu, o que citou. Ele escolhe as marcas antes de buscar; o BB está na lista dele para consórcio e crédito, e fora para seguro e investimento |
 | [`docs/12-seguro-e-rastreadores.md`](docs/12-seguro-e-rastreadores.md) | Primeira checagem de por que o BB some no seguro: não é bloqueio de robôs no Common Crawl; é pouco texto, marca repartida e, no seguro de carro, o BB não é a seguradora |
+| [`docs/13-hipoteses.md`](docs/13-hipoteses.md) | Oito hipóteses de trabalho, com a evidência de hoje e como testar cada uma |
 | [`apresentacao/`](apresentacao/) | Apresentação de 16 slides (`.pptx` e `.pdf`) e o roteiro com o texto e a fonte de cada slide |
-| [`monitor/`](monitor/) | Monitor de recomendação por IA: 42 perguntas de cliente feitas a assistentes, e a contagem de quem eles citam e recomendam. Placar em [`monitor/out/relatorio.md`](monitor/out/relatorio.md) |
+| [`monitor/`](monitor/) | Monitor de recomendação por IA: 51 perguntas de cliente feitas a assistentes, e a contagem de quem eles citam e recomendam. Placar em [`monitor/out/relatorio.md`](monitor/out/relatorio.md) |
 | [`dados-abertos/`](dados-abertos/) | Script e tabelas do teste das APIs de dados abertos do Open Finance |
 | [`tests/`](tests/) | Testes sem rede dos comandos do monitor |
 | `lib/pawatch/` | Cópia mínima do cliente de modelos (escolhe a rota mais barata), do HTTP e do tracing |

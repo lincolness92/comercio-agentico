@@ -125,6 +125,24 @@ data,fonte,assistente,pedido,produto,bb_citado,bb_posicao,n_instituicoes,institu
 2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P40,seguro,0,,6,Youse; Caixa; Porto; Icatu; MAG; Prudential
 2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P41,crédito,1,1,7,BB; Caixa; Sicredi; Sicoob; Nubank; Inter; C6
 2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P42,conta,1,2,2,Caixa; BB
+2026-12-10,api,deepseek-ai/DeepSeek-V4-Pro,P43,seguro,0,,6,MetLife; Zurich; Mapfre; Prudential; Tokio Marine; Porto
+2026-12-10,api,deepseek-ai/DeepSeek-V4-Pro,P44,seguro,0,,2,Mapfre; Porto
+2026-12-10,api,deepseek-ai/DeepSeek-V4-Pro,P45,seguro,0,,5,Porto; Bradesco; SulAmérica; MetLife; Zurich
+2026-12-10,api,deepseek-ai/DeepSeek-V4-Pro,P46,seguro,0,,5,Porto; Mapfre; SulAmérica; Tokio Marine; Bradesco
+2026-12-10,api,deepseek-ai/DeepSeek-V4-Pro,P47,seguro,0,,3,Mapfre; Allianz; Tokio Marine
+2026-12-10,api,deepseek-ai/DeepSeek-V4-Pro,P48,consórcio,0,,6,Porto; Bradesco; Itaú; Santander; Rodobens; Ademicon
+2026-12-10,api,deepseek-ai/DeepSeek-V4-Pro,P49,investimento,0,,9,Inter; XP; BTG; Itaú; Bradesco; Nubank; Daycoval; PicPay; Mercado Pago
+2026-12-10,api,deepseek-ai/DeepSeek-V4-Pro,P50,seguro,0,,8,Porto; Bradesco; Allianz; SulAmérica; HDI; Tokio Marine; Mapfre; Youse
+2026-12-10,api,deepseek-ai/DeepSeek-V4-Pro,P51,crédito,0,,5,Nubank; Inter; C6; Sicoob; Sicredi
+2026-12-10,api,moonshotai/Kimi-K3,P43,seguro,0,,6,Porto; Bradesco; SulAmérica; Caixa; Icatu; MetLife
+2026-12-10,api,moonshotai/Kimi-K3,P44,seguro,0,,5,Mapfre; Bradesco; SulAmérica; Allianz; HDI
+2026-12-10,api,moonshotai/Kimi-K3,P45,seguro,0,,5,Porto; Bradesco; SulAmérica; MetLife; Prudential
+2026-12-10,api,moonshotai/Kimi-K3,P46,seguro,0,,6,Porto; Bradesco; SulAmérica; Tokio Marine; Mapfre; Caixa
+2026-12-10,api,moonshotai/Kimi-K3,P47,seguro,1,1,5,BB; Mapfre; SulAmérica; Tokio Marine; Allianz
+2026-12-10,api,moonshotai/Kimi-K3,P48,consórcio,1,4,8,Itaú; Bradesco; Santander; BB; Porto; Embracon; Rodobens; Caixa
+2026-12-10,api,moonshotai/Kimi-K3,P49,investimento,0,,10,Inter; PicPay; Daycoval; BMG; XP; BTG; Avenue; Nubank; C6; PagBank
+2026-12-10,api,moonshotai/Kimi-K3,P50,seguro,0,,5,Porto; SulAmérica; HDI; Tokio Marine; Youse
+2026-12-10,api,moonshotai/Kimi-K3,P51,crédito,0,,4,Nubank; PicPay; Mercado Pago; Creditas
 2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P06,seguro,0,,2,Tokio Marine; Allianz
 2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P04,seguro,0,,0,
 2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P02,consórcio,0,,3,Itaú; Porto; Rodobens
@@ -209,3 +227,12 @@ data,fonte,assistente,pedido,produto,bb_citado,bb_posicao,n_instituicoes,institu
 2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P39,previdência,1,1,1,BB
 2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P42,conta,0,,0,
 2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P40,seguro,0,,0,
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P45,seguro,0,,3,MetLife; Zurich; Itaú
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P44,seguro,0,,3,Porto; Mapfre; Bradesco
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P43,seguro,0,,0,
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P46,seguro,0,,0,
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P47,seguro,0,,2,Mapfre; Sicoob
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P48,consórcio,1,1,5,BB; Sicredi; Porto; Embracon; Rodobens
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P50,seguro,0,,0,
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P49,investimento,0,,3,Daycoval; Inter; Tesouro Direto
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P51,crédito,0,,0,
