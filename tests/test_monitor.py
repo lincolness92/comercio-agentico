@@ -52,9 +52,12 @@ class Provedores(unittest.TestCase):
             P.anthropic({}, "k", "p")
 
     def test_openai_gemini_chat(self):
-        self.fake({"model": "m", "output": [{"type": "web_search_call"}, {"type": "message", "content": [
+        self.fake({"model": "m", "output": [{"type": "web_search_call", "action": {"type": "search", "queries": ["a", "b"],
+                                             "sources": [{"type": "url", "url": "https://z.example"}]}}, {"type": "message", "content": [
             {"type": "output_text", "text": "Oi", "annotations": [{"type": "url_citation", "url": "https://c.example"}]}]}]})
-        self.assertEqual(P.openai({"modelo": "m"}, "k", "p"), {"texto": "Oi", "fontes": ["https://c.example"], "modelo": "m"})
+        out = P.openai({"modelo": "m"}, "k", "p")
+        self.assertEqual((out["texto"], out["fontes"], out["modelo"]), ("Oi", ["https://c.example"], "m"))
+        self.assertEqual(out["buscas"], [{"tipo": "search", "consultas": ["a", "b"], "url": None, "paginas": ["https://z.example"]}])
         self.fake({"candidates": [{"content": {"parts": [{"text": "A"}, {"text": "B"}]},
                                    "groundingMetadata": {"groundingChunks": [{"web": {"uri": "https://d.example"}}]}}]})
         self.assertEqual(P.gemini({"modelo": "g"}, "k", "p"), {"texto": "AB", "fontes": ["https://d.example"], "modelo": "g"})

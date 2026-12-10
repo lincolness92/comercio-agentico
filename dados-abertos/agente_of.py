@@ -199,7 +199,7 @@ def cmd_assistentes(a):
         try:
             out = PROVEDORES[ativos[nome]["provedor"]](ativos[nome], os.environ[ativos[nome]["chave_env"]],
                                                       PERGUNTAS[qid] + CONDICOES[cond])
-            r.update(resposta=out["texto"], fontes=out["fontes"], modelo=out["modelo"])
+            r.update(resposta=out["texto"], fontes=out["fontes"], modelo=out["modelo"], buscas=out.get("buscas") or [])
         except Exception as e:  # noqa: BLE001
             r["erro"] = str(e)[:300]
         return r

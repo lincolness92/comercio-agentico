@@ -66,17 +66,24 @@ def openai(cfg, chave, pergunta):
     """Responses API com a ferramenta de busca na web."""
     base = (cfg.get("base_url") or "https://api.openai.com/v1").rstrip("/")
     d = _post(base + "/responses", {"model": cfg["modelo"], "input": pergunta,
-                                    "tools": [{"type": cfg.get("ferramenta", "web_search")}]},
+                                    "tools": [{"type": cfg.get("ferramenta", "web_search")}],
+                                    "include": ["web_search_call.action.sources"]},
               {"Authorization": "Bearer " + chave})
-    textos, fontes = [], []
+    textos, fontes, buscas = [], [], []
     for item in d.get("output", []):
+        if item.get("type") == "web_search_call":  # o rastro: o que ele procurou e que páginas a busca trouxe
+            ac = item.get("action") or {}
+            buscas.append({"tipo": ac.get("type"), "consultas": ac.get("queries") or ([ac["query"]] if ac.get("query") else []),
+                           "url": ac.get("url"), "paginas": _uniq(x.get("url") for x in (ac.get("sources") or []) if isinstance(x, dict))})
         if item.get("type") != "message":
             continue
         for c in item.get("content", []):
             if c.get("type") == "output_text":
                 textos.append(c.get("text", ""))
                 fontes += [a.get("url") for a in (c.get("annotations") or []) if a.get("type") == "url_citation"]
-    return {"texto": "\n".join(textos).strip(), "fontes": _uniq(fontes), "modelo": d.get("model", cfg["modelo"])}
+    uso = d.get("usage") or {}
+    return {"texto": "\n".join(textos).strip(), "fontes": _uniq(fontes), "modelo": d.get("model", cfg["modelo"]), "buscas": buscas,
+            "tokens": {"entrada": uso.get("input_tokens"), "saida": uso.get("output_tokens")}}
 
 
 def gemini(cfg, chave, pergunta):

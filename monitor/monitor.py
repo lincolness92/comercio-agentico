@@ -413,6 +413,9 @@ def cmd_coletar(a):
         try:
             out = PROVEDORES[c["provedor"]](c, os.environ[c["chave_env"]], p["texto"])
             r.update(texto=out["texto"], fontes=" ".join(out["fontes"]), modelo=out["modelo"])
+            for k in ("buscas", "tokens"):  # rastro da busca, quando o provedor devolve
+                if out.get(k):
+                    r[k] = out[k]
             if not out["texto"]:
                 r["erro"] = "resposta vazia"
         except Exception as e:  # noqa: BLE001 — a falha fica registrada e a coleta segue

@@ -24,6 +24,7 @@ assistente não entra na resposta. Detalhe em [`docs/01`](docs/01-banco-encontra
 | [`docs/08-perguntas-respondidas.md`](docs/08-perguntas-respondidas.md) | Nove perguntas respondidas, com números, fonte e confiança |
 | [`docs/09-revisao-e-atualizacao-2026-12-10.md`](docs/09-revisao-e-atualizacao-2026-12-10.md) | Revisão de 10/12/2026: o que mudou desde 02/12, 37 fatos conferidos, correções feitas e o que segue sem verificação. **Leia junto com os outros** |
 | [`docs/10-agente-com-ferramenta.md`](docs/10-agente-com-ferramenta.md) | Teste de 10/12/2026: um agente com ferramenta acha e usa os dados abertos? Sem dica, 0 de 9 foram ao Open Finance; com o endereço do diretório, 3 de 9 chegaram ao dado. E o ChatGPT com busca: zero endereços de dados abertos em 96 respostas |
+| [`docs/11-como-o-chatgpt-buscou.md`](docs/11-como-o-chatgpt-buscou.md) | Os rastros de busca do ChatGPT em 52 respostas: que consultas fez, que sites pediu, o que citou. Ele escolhe as marcas antes de buscar |
 | [`apresentacao/`](apresentacao/) | Apresentação de 16 slides (`.pptx` e `.pdf`) e o roteiro com o texto e a fonte de cada slide |
 | [`monitor/`](monitor/) | Monitor de recomendação por IA: 42 perguntas de cliente feitas a assistentes, e a contagem de quem eles citam e recomendam. Placar em [`monitor/out/relatorio.md`](monitor/out/relatorio.md) |
 | [`dados-abertos/`](dados-abertos/) | Script e tabelas do teste das APIs de dados abertos do Open Finance |
@@ -96,6 +97,9 @@ python3 dados-abertos/agente_of.py assistentes --simular       # ChatGPT, Claude
 O comando `assistentes` usa as mesmas chaves e modelos de `monitor/assistentes.json`. Rodou com o ChatGPT em
 10/12/2026; Claude e Gemini aguardam chave.
 
+**Rastros de busca** (o que o assistente procurou): `python3 monitor/rastros.py` lê `monitor/rastros/` e refaz
+`monitor/out/rastros.md`. O comando `coletar` guarda o rastro quando o provedor o devolve (hoje, a OpenAI).
+
 **Testes** (sem rede): `python3 -m unittest discover -s tests -q`
 
 ## Limites
@@ -106,7 +110,7 @@ O comando `assistentes` usa as mesmas chaves e modelos de `monitor/assistentes.j
   com busca, em dois modelos (10/12/2026). É pouco e não é o app.
 - A coleta automática (`coletar`) rodou de verdade só na OpenAI. Claude, Gemini, Perplexity e Grok foram testados
   apenas com respostas simuladas, e o formato pode pedir ajuste na primeira execução.
-- A apresentação é anterior ao teste com o ChatGPT: ela ainda diz que os assistentes de consumo não foram testados.
+- Os rastros de busca cobrem 40 de 84 respostas: os créditos da conta da API da OpenAI acabaram no meio da coleta.
 - O teste dos dados abertos é uma foto de 01 e 02/12/2026.
 - A apresentação (slide 8) e o documento 04 §4 dizem o que um agente *encontraria* nos dados baixados por script.
   O teste com agente de verdade é o documento 10, feito depois da apresentação.
