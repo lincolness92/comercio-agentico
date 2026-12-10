@@ -29,5 +29,27 @@ class Ferramenta(unittest.TestCase):
         self.assertIn("Banco do Brasil aqui", texto)
 
 
+class Assistentes(unittest.TestCase):
+    def test_resposta_simulada_vira_resumo_com_fontes_oficiais(self):
+        import os
+        import tempfile
+        import types
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "monitor"))
+        import provedores as P
+        orig, out0 = P._post, A.OUT
+        P._post = lambda url, body, headers: {"stop_reason": "end_turn", "model": "m", "content": [{"type": "text", "text": "ok", "citations": [
+            {"url": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans"}, {"url": "https://blog.example.com/x"}]}]}
+        A.OUT = Path(tempfile.mkdtemp())
+        os.environ["ANTHROPIC_API_KEY"] = "x"
+        try:
+            A.cmd_assistentes(types.SimpleNamespace(assistentes="Claude", perguntas="Q1", paralelo=1, simular=False))
+            md = (A.OUT / "assistentes.md").read_text()
+        finally:
+            P._post, A.OUT = orig, out0
+            del os.environ["ANTHROPIC_API_KEY"]
+        self.assertIn("| Claude | Q1 | sem_dica | 2 | 1 |", md)
+        self.assertIn("| Claude | Q1 | com_diretorio | 2 | 1 |", md)
+
+
 if __name__ == "__main__":
     unittest.main()

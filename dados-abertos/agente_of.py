@@ -16,6 +16,7 @@ volta de um termo, porque o diretório tem vários megabytes. O que vem da web �
 Uso (da raiz; precisa de HF_TOKEN ou DEEPSEEK_API_KEY; tem custo):
   python3 dados-abertos/agente_of.py rodar [--modelos a,b] [--perguntas Q1,Q2] [--passos 10]
   python3 dados-abertos/agente_of.py apurar
+  python3 dados-abertos/agente_of.py assistentes [--simular]   # ChatGPT, Claude, Gemini... pela API oficial, com busca
 Saídas: dados-abertos/agente/execucoes.jsonl (cada passo), dados-abertos/agente/resumo.csv e resumo.md.
 """
 import argparse
@@ -26,6 +27,7 @@ import sys
 import threading
 import urllib.error
 import urllib.request
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -161,6 +163,72 @@ def cmd_rodar(a):
     cmd_apurar(a)
 
 
+OFICIAL = re.compile(r"opendata|/open-banking/|openbankingbrasil|openfinancebrasil|opinbrasil|bcb\.gov\.br", re.I)
+
+
+def cmd_assistentes(a):
+    """As mesmas perguntas aos assistentes de consumo (ChatGPT, Claude, Gemini...) pela API oficial, com a busca
+    na web do próprio provedor. Mede que fontes eles usam: dado aberto oficial, site de banco ou terceiros."""
+    import os
+    sys.path.insert(0, str(HERE.parent / "monitor"))
+    from provedores import PROVEDORES  # noqa: E402
+
+    cfgs = json.loads((HERE.parent / "monitor" / "assistentes.json").read_text())["assistentes"]
+    quer = [x.strip() for x in a.assistentes.split(",") if x.strip()] or list(cfgs)
+    ativos = {}
+    for n in quer:
+        c = cfgs.get(n) or {}
+        falta = "não está em assistentes.json" if not c else "sem 'modelo'" if not c.get("modelo") else \
+            f"variável {c['chave_env']} não definida" if not os.environ.get(c["chave_env"]) else ""
+        if falta:
+            print(f"fora: {n}: {falta}", file=sys.stderr)
+        else:
+            ativos[n] = c
+    if not ativos:
+        sys.exit("nenhum assistente pronto: preencha o modelo em monitor/assistentes.json e defina a chave no ambiente")
+    tarefas = [(n, q, c) for n in ativos for q in a.perguntas.split(",") for c in CONDICOES]
+    if a.simular:
+        for t in tarefas:
+            print("faria:", *t)
+        return
+    OUT.mkdir(exist_ok=True)
+
+    def um(nome, qid, cond):
+        r = {"data": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "assistente": nome, "pergunta": qid, "condicao": cond,
+             "resposta": "", "fontes": [], "erro": None}
+        try:
+            out = PROVEDORES[ativos[nome]["provedor"]](ativos[nome], os.environ[ativos[nome]["chave_env"]],
+                                                      PERGUNTAS[qid] + CONDICOES[cond])
+            r.update(resposta=out["texto"], fontes=out["fontes"], modelo=out["modelo"])
+        except Exception as e:  # noqa: BLE001
+            r["erro"] = str(e)[:300]
+        return r
+
+    with ThreadPoolExecutor(max_workers=a.paralelo) as ex, open(OUT / "assistentes.jsonl", "a", encoding="utf-8") as f:
+        for r in ex.map(lambda t: um(*t), tarefas):
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            of = [u for u in r["fontes"] if OFICIAL.search(u)]
+            print(f"{r['assistente']:<11} {r['pergunta']} {r['condicao']:<14} " + (f"ERRO {r['erro']}" if r["erro"] else
+                  f"{len(r['fontes'])} fontes, {len(of)} de dado aberto oficial"), file=sys.stderr)
+    resumo_assistentes()
+
+
+def resumo_assistentes():
+    regs = [json.loads(l) for l in (OUT / "assistentes.jsonl").read_text(encoding="utf-8").splitlines()]
+    L = ["# Assistentes de consumo × dados abertos (API oficial, com busca na web)", "",
+         "\"Fonte oficial\" = endereço de dado aberto do Open Finance, do Open Insurance ou do BCB entre as fontes citadas.", "",
+         "| Assistente | Pergunta | Condição | Fontes citadas | Fontes oficiais | Sites mais citados |", "|---|---|---|---|---|---|"]
+    for r in regs:
+        if r["erro"]:
+            L.append(f"| {r['assistente']} | {r['pergunta']} | {r['condicao']} | erro | | {r['erro'][:60]} |")
+            continue
+        hosts = Counter(urlparse(u).hostname or "?" for u in r["fontes"]).most_common(4)
+        L.append(f"| {r['assistente']} | {r['pergunta']} | {r['condicao']} | {len(r['fontes'])} | "
+                 f"{sum(1 for u in r['fontes'] if OFICIAL.search(u))} | {', '.join(h for h, _ in hosts)} |")
+    (OUT / "assistentes.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L))
+
+
 def cmd_apurar(a):
     regs = [json.loads(l) for l in (OUT / "execucoes.jsonl").read_text(encoding="utf-8").splitlines()]
     api = re.compile(r"/open-banking/|opendata|/open-insurance/", re.I)
@@ -207,6 +275,12 @@ def main():
     r.add_argument("--paralelo", type=int, default=6)
     r.set_defaults(fn=cmd_rodar)
     sp.add_parser("apurar").set_defaults(fn=cmd_apurar)
+    c = sp.add_parser("assistentes", help="as mesmas perguntas a ChatGPT, Claude, Gemini etc., com a busca do provedor")
+    c.add_argument("--assistentes", default="")
+    c.add_argument("--perguntas", default="Q1,Q2,Q3")
+    c.add_argument("--paralelo", type=int, default=3)
+    c.add_argument("--simular", action="store_true")
+    c.set_defaults(fn=cmd_assistentes)
     a = ap.parse_args()
     a.fn(a)
 

@@ -86,6 +86,16 @@ python3 dados-abertos/of_dados_abertos.py              # coleta as APIs pública
 python3 dados-abertos/of_dados_abertos.py --so-analise # só refaz as tabelas, com os brutos de uma coleta
 ```
 
+**Agente com ferramenta contra os dados abertos** (resultado em [`docs/10`](docs/10-agente-com-ferramenta.md)):
+
+```bash
+HF_TOKEN=... python3 dados-abertos/agente_of.py rodar          # modelos abertos decidem que endereços abrir
+python3 dados-abertos/agente_of.py assistentes --simular       # ChatGPT, Claude e Gemini pela API oficial, com busca
+```
+
+O comando `assistentes` usa as mesmas chaves e modelos de `monitor/assistentes.json`. Ainda não rodou contra as APIs
+reais: faltam as chaves.
+
 **Testes** (sem rede): `python3 -m unittest discover -s tests -q`
 
 ## Limites
