@@ -23,7 +23,7 @@ assistente não entra na resposta. Detalhe em [`docs/01`](docs/01-banco-encontra
 | [`docs/07-ficha-pagamentos-agenticos.md`](docs/07-ficha-pagamentos-agenticos.md) | Ficha sobre pagamentos por agentes com Pix e cartão |
 | [`docs/08-perguntas-respondidas.md`](docs/08-perguntas-respondidas.md) | Nove perguntas respondidas, com números, fonte e confiança |
 | [`docs/09-revisao-e-atualizacao-2026-12-10.md`](docs/09-revisao-e-atualizacao-2026-12-10.md) | Revisão de 10/12/2026: o que mudou desde 02/12, 37 fatos conferidos, correções feitas e o que segue sem verificação. **Leia junto com os outros** |
-| [`docs/10-agente-com-ferramenta.md`](docs/10-agente-com-ferramenta.md) | Teste de 10/12/2026: um agente com ferramenta acha e usa os dados abertos? Sem dica, 0 de 9 foram ao Open Finance; com o endereço do diretório, 3 de 9 chegaram ao dado |
+| [`docs/10-agente-com-ferramenta.md`](docs/10-agente-com-ferramenta.md) | Teste de 10/12/2026: um agente com ferramenta acha e usa os dados abertos? Sem dica, 0 de 9 foram ao Open Finance; com o endereço do diretório, 3 de 9 chegaram ao dado. E o ChatGPT com busca: zero endereços de dados abertos em 96 respostas |
 | [`apresentacao/`](apresentacao/) | Apresentação de 16 slides (`.pptx` e `.pdf`) e o roteiro com o texto e a fonte de cada slide |
 | [`monitor/`](monitor/) | Monitor de recomendação por IA: 42 perguntas de cliente feitas a assistentes, e a contagem de quem eles citam e recomendam. Placar em [`monitor/out/relatorio.md`](monitor/out/relatorio.md) |
 | [`dados-abertos/`](dados-abertos/) | Script e tabelas do teste das APIs de dados abertos do Open Finance |
@@ -64,7 +64,7 @@ python3 monitor/monitor.py apurar              # refaz o placar em monitor/out/
 ```
 
 Os assistentes ficam em [`monitor/assistentes.json`](monitor/assistentes.json): Claude, ChatGPT, Gemini, Perplexity e
-Grok. Cada um precisa da chave no ambiente e do nome do modelo no arquivo. O Claude já vem com o modelo preenchido; os
+Grok. Cada um precisa da chave no ambiente e do nome do modelo no arquivo. O Claude e o ChatGPT (dois modelos) já vêm preenchidos; os
 outros vêm em branco, para você pôr o modelo que o app do provedor usa hoje. Cada chamada tem custo, cobrado pelo
 provedor.
 
@@ -93,8 +93,8 @@ HF_TOKEN=... python3 dados-abertos/agente_of.py rodar          # modelos abertos
 python3 dados-abertos/agente_of.py assistentes --simular       # ChatGPT, Claude e Gemini pela API oficial, com busca
 ```
 
-O comando `assistentes` usa as mesmas chaves e modelos de `monitor/assistentes.json`. Ainda não rodou contra as APIs
-reais: faltam as chaves.
+O comando `assistentes` usa as mesmas chaves e modelos de `monitor/assistentes.json`. Rodou com o ChatGPT em
+10/12/2026; Claude e Gemini aguardam chave.
 
 **Testes** (sem rede): `python3 -m unittest discover -s tests -q`
 
@@ -102,9 +102,11 @@ reais: faltam as chaves.
 
 - Os documentos citam arquivos do estudo de origem (por exemplo `07-plano-v1.md`). Onde o arquivo não veio para cá,
   o texto diz "estudo de origem, não incluído aqui".
-- O placar do monitor tem 117 respostas de 3 modelos abertos por API, de 02/12/2026. É pouco e não é o app.
-- A coleta automática (`coletar`) foi testada com respostas simuladas. Contra as APIs reais dos provedores ainda
-  não rodou: faltavam as chaves. O formato de cada API pode pedir ajuste na primeira execução.
+- O placar do monitor tem 195 respostas: 117 de 3 modelos abertos sem busca (02/12/2026) e 78 do ChatGPT pela API
+  com busca, em dois modelos (10/12/2026). É pouco e não é o app.
+- A coleta automática (`coletar`) rodou de verdade só na OpenAI. Claude, Gemini, Perplexity e Grok foram testados
+  apenas com respostas simuladas, e o formato pode pedir ajuste na primeira execução.
+- A apresentação é anterior ao teste com o ChatGPT: ela ainda diz que os assistentes de consumo não foram testados.
 - O teste dos dados abertos é uma foto de 01 e 02/12/2026.
 - A apresentação (slide 8) e o documento 04 §4 dizem o que um agente *encontraria* nos dados baixados por script.
   O teste com agente de verdade é o documento 10, feito depois da apresentação.

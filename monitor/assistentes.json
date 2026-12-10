@@ -1,10 +1,43 @@
 {
- "regra": "Um assistente por entrada. 'chave_env' é o nome da variável de ambiente com a chave da API (a chave nunca vai neste arquivo). Entradas sem 'modelo' ficam desligadas: preencha com o identificador do modelo que o app do provedor usa hoje (veja a lista de modelos do provedor). 'provedor': anthropic, openai, gemini ou chat (formato chat/completions, com base_url).",
+ "regra": "Um assistente por entrada. 'chave_env' é o nome da variável de ambiente com a chave da API (a chave nunca vai neste arquivo). Entradas sem 'modelo' ficam desligadas: preencha com o identificador do modelo que o app do provedor usa hoje (veja a lista de modelos do provedor). 'provedor': anthropic, openai, gemini ou chat (formato chat/completions, com base_url). Os dois modelos da OpenAI foram escolhidos em 10/12/2026 entre os mais novos da lista da API; não sabemos qual deles o app do ChatGPT usa por padrão.",
  "assistentes": {
-  "Claude": {"provedor": "anthropic", "modelo": "claude-opus-5-5", "chave_env": "ANTHROPIC_API_KEY", "max_buscas": 5},
-  "ChatGPT": {"provedor": "openai", "modelo": "", "chave_env": "OPENAI_API_KEY"},
-  "Gemini": {"provedor": "gemini", "modelo": "", "chave_env": "GEMINI_API_KEY"},
-  "Perplexity": {"provedor": "chat", "modelo": "", "chave_env": "PERPLEXITY_API_KEY", "base_url": "https://api.perplexity.ai"},
-  "Grok": {"provedor": "chat", "modelo": "", "chave_env": "XAI_API_KEY", "base_url": "https://api.x.ai/v1", "extra": {"search_parameters": {"mode": "on"}}}
+  "Claude": {
+   "provedor": "anthropic",
+   "modelo": "claude-opus-5-5",
+   "chave_env": "ANTHROPIC_API_KEY",
+   "max_buscas": 5
+  },
+  "ChatGPT (gpt-6.2-sol)": {
+   "provedor": "openai",
+   "modelo": "gpt-6.2-sol",
+   "chave_env": "OPENAI_API_KEY"
+  },
+  "ChatGPT (gpt-6.2-astra)": {
+   "provedor": "openai",
+   "modelo": "gpt-6.2-astra",
+   "chave_env": "OPENAI_API_KEY"
+  },
+  "Gemini": {
+   "provedor": "gemini",
+   "modelo": "",
+   "chave_env": "GEMINI_API_KEY"
+  },
+  "Perplexity": {
+   "provedor": "chat",
+   "modelo": "",
+   "chave_env": "PERPLEXITY_API_KEY",
+   "base_url": "https://api.perplexity.ai"
+  },
+  "Grok": {
+   "provedor": "chat",
+   "modelo": "",
+   "chave_env": "XAI_API_KEY",
+   "base_url": "https://api.x.ai/v1",
+   "extra": {
+    "search_parameters": {
+     "mode": "on"
+    }
+   }
+  }
  }
 }

@@ -1,49 +1,50 @@
 grupo,nome,respostas_que_citam,pct,citado_primeiro,pct_primeiro
-BB,Banco do Brasil,57,48.7,31,26.5
-Itaú,Itaú,49,41.9,5,4.3
-Inter,Inter,42,35.9,6,5.1
-Bradesco,Bradesco,41,35.0,1,0.9
-Nubank,Nubank,33,28.2,13,11.1
-Caixa,Caixa,31,26.5,8,6.8
-Santander,Santander,28,23.9,0,0.0
-C6,C6 Bank,27,23.1,1,0.9
-Sicredi,Sicredi,23,19.7,0,0.0
-BTG,BTG Pactual,22,18.8,4,3.4
-Sicoob,Sicoob,20,17.1,0,0.0
-Porto,Porto,19,16.2,7,6.0
-XP,XP,19,16.2,6,5.1
-Daycoval,Daycoval,11,9.4,4,3.4
-Rodobens,Rodobens,10,8.5,2,1.7
-Embracon,Embracon,8,6.8,2,1.7
-Creditas,Creditas,8,6.8,0,0.0
-Icatu,Icatu,8,6.8,1,0.9
-PicPay,PicPay,8,6.8,0,0.0
-Youse,Youse,7,6.0,5,4.3
-BMG,BMG,7,6.0,0,0.0
-Mercado Pago,Mercado Pago,7,6.0,1,0.9
-SulAmérica,SulAmérica,7,6.0,0,0.0
-Banco do Nordeste,Banco do Nordeste,7,6.0,2,1.7
-Prudential,Prudential,6,5.1,1,0.9
-Mapfre,Mapfre,6,5.1,3,2.6
-BNDES,BNDES,6,5.1,1,0.9
-Wise,Wise,6,5.1,6,5.1
-MAG,MAG Seguros,5,4.3,0,0.0
-Stone,Stone,5,4.3,2,1.7
-Cresol,Cresol,5,4.3,0,0.0
-Allianz,Allianz,4,3.4,0,0.0
-SumUp,SumUp,4,3.4,0,0.0
-Zurich,Zurich,4,3.4,0,0.0
-PagBank,PagBank,4,3.4,0,0.0
-Swiss Re/Essor,Essor,3,2.6,0,0.0
-InfinitePay,InfinitePay,3,2.6,0,0.0
-Nomad,Nomad,3,2.6,0,0.0
-Western Union,Western Union,3,2.6,0,0.0
-Remessa Online,Remessa Online,3,2.6,0,0.0
-Tokio Marine,Tokio Marine,3,2.6,1,0.9
-John Deere Bank,Banco John Deere,2,1.7,2,1.7
-MetLife,MetLife,2,1.7,1,0.9
-Sompo,Sompo,2,1.7,0,0.0
-Tesouro Direto,Tesouro Direto (não é banco),2,1.7,1,0.9
-Banco Rabobank,Rabobank,1,0.9,0,0.0
-Cielo,Cielo,1,0.9,0,0.0
-Ademicon,Ademicon,1,0.9,0,0.0
+BB,Banco do Brasil,81,41.5,49,25.1
+Itaú,Itaú,63,32.3,12,6.2
+Inter,Inter,50,25.6,9,4.6
+Caixa,Caixa,45,23.1,14,7.2
+Bradesco,Bradesco,43,22.1,1,0.5
+Nubank,Nubank,41,21.0,20,10.3
+Santander,Santander,30,15.4,0,0.0
+Sicredi,Sicredi,30,15.4,2,1.0
+C6,C6 Bank,28,14.4,1,0.5
+BTG,BTG Pactual,28,14.4,5,2.6
+Porto,Porto,23,11.8,8,4.1
+Sicoob,Sicoob,22,11.3,0,0.0
+XP,XP,20,10.3,7,3.6
+Rodobens,Rodobens,11,5.6,2,1.0
+BNDES,BNDES,11,5.6,3,1.5
+Daycoval,Daycoval,11,5.6,4,2.1
+Wise,Wise,10,5.1,10,5.1
+Banco do Nordeste,Banco do Nordeste,10,5.1,4,2.1
+Youse,Youse,9,4.6,7,3.6
+Icatu,Icatu,9,4.6,1,0.5
+Embracon,Embracon,8,4.1,2,1.0
+Mercado Pago,Mercado Pago,8,4.1,1,0.5
+Creditas,Creditas,8,4.1,0,0.0
+PicPay,PicPay,8,4.1,0,0.0
+Mapfre,Mapfre,7,3.6,4,2.1
+BMG,BMG,7,3.6,0,0.0
+SulAmérica,SulAmérica,7,3.6,0,0.0
+PagBank,PagBank,7,3.6,3,1.5
+Prudential,Prudential,6,3.1,1,0.5
+Allianz,Allianz,6,3.1,0,0.0
+SumUp,SumUp,6,3.1,2,1.0
+Tesouro Direto,Tesouro Direto (não é banco),6,3.1,4,2.1
+Tokio Marine,Tokio Marine,6,3.1,3,1.5
+Cresol,Cresol,6,3.1,0,0.0
+MAG,MAG Seguros,5,2.6,0,0.0
+Stone,Stone,5,2.6,2,1.0
+InfinitePay,InfinitePay,5,2.6,0,0.0
+Remessa Online,Remessa Online,5,2.6,0,0.0
+Sompo,Sompo,5,2.6,2,1.0
+Zurich,Zurich,4,2.1,0,0.0
+Nomad,Nomad,4,2.1,0,0.0
+Swiss Re/Essor,Essor,3,1.5,0,0.0
+Western Union,Western Union,3,1.5,0,0.0
+John Deere Bank,Banco John Deere,2,1.0,2,1.0
+MetLife,MetLife,2,1.0,1,0.5
+Banco Rabobank,Rabobank,1,0.5,0,0.0
+Cielo,Cielo,1,0.5,0,0.0
+Ademicon,Ademicon,1,0.5,0,0.0
+Safra,Safra,1,0.5,1,0.5

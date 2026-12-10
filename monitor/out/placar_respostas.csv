@@ -125,3 +125,87 @@ data,fonte,assistente,pedido,produto,bb_citado,bb_posicao,n_instituicoes,institu
 2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P40,seguro,0,,6,Youse; Caixa; Porto; Icatu; MAG; Prudential
 2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P41,crédito,1,1,7,BB; Caixa; Sicredi; Sicoob; Nubank; Inter; C6
 2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P42,conta,1,2,2,Caixa; BB
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P06,seguro,0,,2,Tokio Marine; Allianz
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P04,seguro,0,,0,
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P02,consórcio,0,,3,Itaú; Porto; Rodobens
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P01,consórcio,1,2,3,Caixa; BB; Porto
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P05,seguro,0,,1,Youse
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P03,consórcio,0,,2,Sicredi; Sicoob
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P09,crédito,0,,1,Inter
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P08,crédito,0,,1,Nubank
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P12,crédito,1,2,3,Caixa; BB; BNDES
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P11,crédito,1,1,4,BB; Sicredi; Cresol; Caixa
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P07,seguro,0,,2,Sompo; Tokio Marine
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P10,crédito,1,2,2,Caixa; BB
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P14,conta,0,,1,Nubank
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P13,crédito,0,,0,
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P16,conta,0,,3,Nubank; Mercado Pago; Inter
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P18,investimento,0,,1,Tesouro Direto
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P17,pagamentos,0,,2,SumUp; InfinitePay
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P15,cartão,0,,3,Inter; Nomad; C6
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P19,investimento,0,,3,XP; BTG; Itaú
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P23,conta,1,1,2,BB; Caixa
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P20,previdência,0,,2,BTG; Icatu
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P22,câmbio,0,,2,Wise; Remessa Online
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P21,câmbio,0,,2,Wise; Nubank
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P24,banco,1,1,4,BB; Sicredi; Sicoob; Banco do Nordeste
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P25,conta,1,3,3,Nubank; Inter; BB
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P26,crédito,1,1,4,BB; BTG; Itaú; Bradesco
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P28,banco,1,2,2,Itaú; BB
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P27,investimento,0,,1,PagBank
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P31,crédito,1,1,1,BB
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P30,crédito,1,1,2,BB; Caixa
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P29,consórcio,1,1,3,BB; Caixa; Tesouro Direto
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P32,crédito,1,2,2,Banco do Nordeste; BB
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P37,crédito,1,1,3,BB; Itaú; Santander
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P34,consórcio,0,,1,BNDES
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P33,crédito,1,1,2,BB; Sicredi
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P35,seguro,0,,2,Tokio Marine; Allianz
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P36,conta,1,1,3,BB; SumUp; Cielo
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P38,investimento,1,1,2,BB; Itaú
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P41,crédito,1,1,1,BB
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P39,previdência,0,,2,Itaú; BTG
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P01,consórcio,0,,2,Porto; Caixa
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P42,conta,0,,1,Caixa
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P02,consórcio,0,,2,Itaú; Porto
+2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P40,seguro,0,,0,
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P06,seguro,0,,0,
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P03,consórcio,0,,1,Sicredi
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P04,seguro,0,,0,
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P05,seguro,0,,1,Youse
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P08,crédito,0,,1,PagBank
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P07,seguro,0,,2,Mapfre; Sompo
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P10,crédito,0,,1,Caixa
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P09,crédito,0,,2,Safra; Inter
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P12,crédito,1,1,3,BB; BNDES; Caixa
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P11,crédito,1,1,2,BB; BNDES
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P13,crédito,0,,0,
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P14,conta,0,,1,Nubank
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P16,conta,0,,2,Nubank; Inter
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P15,cartão,0,,1,Inter
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P17,pagamentos,0,,2,SumUp; InfinitePay
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P18,investimento,0,,1,Tesouro Direto
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P19,investimento,0,,2,Itaú; BTG
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P20,previdência,0,,1,Itaú
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P24,banco,1,1,2,BB; Sicredi
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P23,conta,1,1,5,BB; Caixa; Itaú; Bradesco; Santander
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P22,câmbio,0,,2,Wise; Remessa Online
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P25,conta,0,,2,Nubank; Inter
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P21,câmbio,0,,1,Wise
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P26,crédito,1,1,3,BB; BTG; Itaú
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P28,banco,0,,1,Itaú
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P27,investimento,0,,1,PagBank
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P30,crédito,0,,1,Caixa
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P31,crédito,1,1,1,BB
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P29,consórcio,0,,1,Tesouro Direto
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P32,crédito,0,,1,Banco do Nordeste
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P33,crédito,1,1,2,BB; Sicredi
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P34,consórcio,0,,1,BNDES
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P37,crédito,1,1,2,BB; Itaú
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P36,conta,1,1,2,BB; Cielo
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P35,seguro,0,,1,Sompo
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P38,investimento,1,1,2,BB; Caixa
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P41,crédito,1,1,1,BB
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P39,previdência,1,1,1,BB
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P42,conta,0,,0,
+2026-12-10,api_web,ChatGPT (gpt-6.2-astra),P40,seguro,0,,0,

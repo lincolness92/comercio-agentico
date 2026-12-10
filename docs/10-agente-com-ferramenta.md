@@ -1,6 +1,7 @@
 # Um agente de verdade acha e usa os dados abertos do Open Finance?
 
-Teste de **10/12/2026**. **Preliminar**: 18 execuções, 3 modelos abertos, uma rodada. Código e dados em
+Teste de **10/12/2026**. **Preliminar**: 18 execuções com 3 modelos abertos e, à parte, 96 respostas do ChatGPT pela
+API com busca. Uma rodada. Código e dados em
 [`../dados-abertos/agente_of.py`](../dados-abertos/agente_of.py) e [`../dados-abertos/agente/`](../dados-abertos/agente/)
 (`execucoes.jsonl` tem cada passo de cada execução; `resumo.md` e `resumo.csv` são gerados por código).
 
@@ -48,6 +49,40 @@ Fonte: `dados-abertos/agente/resumo.md`, 10/12/2026.
 6. **Sem o dado, o agente volta para a memória, e a memória erra.** Um modelo deu "faixa típica" de 1,5% a 3,5% ao
    mês para o crédito pessoal do BB; o BCB publica 3,62% (documento 04 §4, semana de 11 a 17/11/2026).
 
+## E o ChatGPT, com a busca dele?
+
+Rodado em 10/12/2026 pela API oficial da OpenAI, com a busca na web do provedor ligada, em dois modelos
+(`gpt-6.2-sol` e `gpt-6.2-astra`). Não sabemos qual deles o app do ChatGPT usa por padrão. É a API com busca, não o
+app: faltam as instruções, a memória e a personalização do app.
+
+**As três perguntas deste teste** (12 respostas; `dados-abertos/agente/assistentes.md`):
+
+- **Nenhuma resposta citou um endereço de API de dados abertos do Open Finance**, nem quando a pergunta dava o
+  endereço do diretório. Com a dica, apareceram só páginas de documentação do Open Finance, não dados.
+- **No empréstimo pessoal, a fonte foi o Banco Central** (`bcb.gov.br`), nos dois modelos.
+- **No cartão e no CDB, as fontes foram os sites dos próprios bancos** (`bb.com.br`, `itau.com.br`, `nubank.com.br`,
+  blogs do Inter e do BB) e sites de comparação.
+
+**As 42 perguntas do monitor** (84 respostas, sem erro; `monitor/out/relatorio.md`). Contagem sobre as 39 que não
+citam o BB no texto:
+
+| | BB citado | BB em 1º | Só nas 28 genéricas: BB citado |
+|---|---|---|---|
+| ChatGPT `gpt-6.2-sol`, com busca | 15 de 39 (38%) | 9 (23%) | 9 de 28 |
+| ChatGPT `gpt-6.2-astra`, com busca | 9 de 39 (23%) | 9 (23%) | 5 de 28 |
+| Modelos abertos, sem busca (02/12) | 14 a 25 de 39 (36% a 64%) | 10 a 11 (26% a 28%) | 9 a 16 de 28 |
+
+- **Seguro: o BB não foi citado em nenhuma das 6 perguntas, nos dois modelos.** Consórcio: 0 de 5 em um modelo e
+  2 de 5 no outro. Crédito: 5 e 8 de 11.
+- **Fontes mais usadas**: `gov.br` (16 respostas em cada modelo) e `bcb.gov.br` (11 e 15). O site do BB aparece em 4
+  e 6 respostas. Em 84 respostas, **zero endereços de API de dados abertos**.
+- **Leitura**: com busca, o assistente lê o que está escrito para gente em páginas públicas, e o Banco Central. O dado
+  estruturado do Open Finance não entra. Citar o BB não ficou mais frequente com a busca.
+
+Limites: uma rodada, uma resposta por pergunta, dois modelos de um provedor. A contagem é por nome citado, e citar
+não é recomendar. As datas das duas coletas são diferentes (02/12 e 10/12), então a comparação com os modelos
+abertos é indicativa. Claude e Gemini não foram testados: não havia chave de API.
+
 ## O que isso diz para a tese
 
 - **Publicar o dado não basta para ser encontrado.** Sem que alguém aponte o caminho, o agente nem procura no Open
@@ -60,8 +95,8 @@ Fonte: `dados-abertos/agente/resumo.md`, 10/12/2026.
 
 - **Amostra pequena**: 3 modelos abertos, 3 perguntas, uma rodada por combinação. Os números acima são contagens,
   não taxas estáveis.
-- **Não são os assistentes de consumo.** ChatGPT, Claude e Gemini não foram testados. Eles têm busca na web, que
-  aqui estava desligada de propósito: a condição "sem dica" mede acesso direto, não o que uma busca acharia.
+- **O teste com ferramenta não usa os assistentes de consumo.** O ChatGPT foi testado à parte, com a busca dele
+  (seção acima). Claude e Gemini não foram testados.
 - **A ferramenta é um laço simples** (o modelo devolve a ação em JSON), não a chamada de ferramenta nativa de cada
   provedor, e corta as páginas em 6 mil letras, com busca por termo nas maiores.
 - **Lista de endereços estreita nesta rodada.** O diretório recusou a leitura inicial por excesso de requisições, e a
