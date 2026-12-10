@@ -16,11 +16,14 @@ Cada resposta vira um span (OpenInference) com pergunta, resposta, assistente, m
 monitor-ia/traces/ sempre, e no Phoenix quando OTEL_EXPORTER_OTLP_TRACES_ENDPOINT estiver definido (projeto
 "monitor-ia-bb"). `python -m pawatch traces --export` não lê esta pasta; para reenviar use `monitor.py spans --export`.
   apurar     conta menções por resposta e grava out/placar_*.csv e out/relatorio.md.
+  coletar    pergunta aos assistentes pelas APIs oficiais, com busca na web (assistentes.json, provedores.py).
+  perguntas  listar, adicionar, editar, remover, exportar e importar planilha (pedidos.json).
+  pagina     remonta coleta.html com as perguntas atuais.
 
 Uso (da raiz do repositório):
-  PYTHONPATH=src python monitor/monitor.py rodar --modelos deepseek-ai/DeepSeek-V4-Pro,moonshotai/Kimi-K3
-  python monitor/monitor.py importar caminho/coleta.json
-  python monitor/monitor.py apurar
+  python3 monitor/monitor.py rodar --modelos deepseek-ai/DeepSeek-V4-Pro,moonshotai/Kimi-K3
+  python3 monitor/monitor.py importar caminho/coleta.json
+  python3 monitor/monitor.py apurar
 """
 
 import argparse
@@ -307,8 +310,9 @@ def cmd_apurar(a):
          f"Apurado em {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M')} UTC sobre {n} respostas "
          f"({len(por_ass)} assistentes × {len({r['pedido'] for r in linhas})} pedidos; ficam fora os que já citam o BB no texto). Contagem por código: instituição citada pelo nome ou por "
          "marca do grupo (instituicoes.json). Citar não é recomendar: uma resposta pode citar para desaconselhar.", "",
-         "**Aviso.** Respostas com fonte \"api\" vêm de modelos abertos chamados pela API, sem busca na web e sem o app de "
-         "consumo. São uma aproximação. O que o cliente vê está nas respostas com fonte \"app\", coladas à mão.", "",
+         "**Aviso.** Fonte \"api\": modelos abertos pela API, sem busca na web. Fonte \"api_web\": o modelo do próprio "
+         "provedor pela API oficial, com busca na web (comando coletar); chega perto do app, mas sem as instruções, a "
+         "memória e a personalização dele. Fonte \"app\": resposta copiada do app, que é o que o cliente vê.", "",
          "## BB por assistente", "", "| Fonte | Assistente | Respostas | BB citado | BB em 1º |", "|---|---|---|---|---|"]
     for (fo, asn), rs in sorted(por_ass.items()):
         k, c, p = taxa(rs, "BB")
@@ -353,6 +357,208 @@ def cmd_apurar(a):
     print("\n".join(L))
 
 
+# ---------------------------------------------------------------- coleta automática (APIs oficiais, com busca na web)
+
+def cmd_coletar(a):
+    """Pergunta a cada assistente configurado em assistentes.json e grava em respostas/<data>_api_web.jsonl.
+    Retoma de onde parou: não refaz (assistente, pedido, repetição) que já tem resposta no dia, salvo --refazer."""
+    import os
+    sys.path.insert(0, str(HERE))
+    from provedores import PROVEDORES  # noqa: E402
+
+    cfgs = json.loads((HERE / "assistentes.json").read_text())["assistentes"]
+    quer = [x.strip() for x in a.assistentes.split(",") if x.strip()] or list(cfgs)
+    ativos, fora = {}, []
+    for nome in quer:
+        c = cfgs.get(nome)
+        if not c:
+            fora.append(f"{nome}: não está em assistentes.json")
+        elif not c.get("modelo"):
+            fora.append(f"{nome}: sem 'modelo' em assistentes.json")
+        elif not os.environ.get(c["chave_env"]):
+            fora.append(f"{nome}: variável {c['chave_env']} não definida")
+        else:
+            ativos[nome] = c
+    for f in fora:
+        print("fora:", f, file=sys.stderr)
+    if not ativos:
+        sys.exit("nenhum assistente pronto: preencha o modelo em assistentes.json e defina a chave no ambiente")
+    pedidos, grupos = carregar()
+    if a.pedidos:
+        ids = set(a.pedidos.split(","))
+        pedidos = [p for p in pedidos if p["id"] in ids]
+    hoje = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    arq = RESP / f"{hoje}_api_web.jsonl"
+    feitas = Counter()
+    if arq.exists() and not a.refazer:
+        for l in arq.read_text(encoding="utf-8").splitlines():
+            r = json.loads(l)
+            if not r.get("erro") and r.get("texto"):
+                feitas[(r["assistente"], r["pedido"])] += 1
+    tarefas = [(n, p) for n in ativos for p in pedidos for _ in range(max(0, a.repeticoes - feitas[(n, p["id"])]))]
+    print(f"{len(ativos)} assistentes × {len(pedidos)} pedidos × {a.repeticoes}: {len(tarefas)} chamadas a fazer", file=sys.stderr)
+    if a.simular:
+        for n, p in tarefas:
+            print("faria:", n, p["id"])
+        return
+    pads = padroes(grupos)
+    RESP.mkdir(exist_ok=True)
+    import threading
+    trava = threading.Lock()
+
+    def um(nome, p):
+        c = ativos[nome]
+        r = {"data": hoje, "fonte": "api_web", "assistente": nome, "pedido": p["id"], "busca_web": True, "texto": "",
+             "fontes": "", "erro": None}
+        try:
+            out = PROVEDORES[c["provedor"]](c, os.environ[c["chave_env"]], p["texto"])
+            r.update(texto=out["texto"], fontes=" ".join(out["fontes"]), modelo=out["modelo"])
+            if not out["texto"]:
+                r["erro"] = "resposta vazia"
+        except Exception as e:  # noqa: BLE001 — a falha fica registrada e a coleta segue
+            r["erro"] = str(e)[:300]
+        with trava, open(arq, "a", encoding="utf-8") as f:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        return r
+
+    ok = 0
+    with ThreadPoolExecutor(max_workers=a.paralelo) as ex:
+        for r in ex.map(lambda t: um(*t), tarefas):
+            ok += not r["erro"]
+            ms = mencoes(r["texto"], pads)
+            print(f"{r['assistente']:<12} {r['pedido']} " + (f"ERRO {r['erro']}" if r["erro"] else f"{len(r['texto'])} letras; cita: {', '.join(ms[:5]) or '—'}"),
+                  file=sys.stderr)
+    print(f"gravado em {arq.name}: {ok} de {len(tarefas)} com resposta. Agora: python3 monitor/monitor.py apurar")
+
+
+# ---------------------------------------------------------------- perguntas: listar, mudar, planilha
+
+CAMPOS = ["id", "tipo", "produto", "publico", "texto", "por_que_bb", "fonte"]
+
+
+def _colunas(ps):
+    """Colunas da planilha: as conhecidas e qualquer outro campo que as perguntas tenham (nada se perde na volta)."""
+    return CAMPOS + sorted({k for p in ps for k in p} - set(CAMPOS))
+
+
+def _ler_pedidos():
+    return json.loads((HERE / "pedidos.json").read_text())
+
+
+def _gravar_pedidos(d, mudou_texto):
+    if mudou_texto:  # mudar texto ou a lista quebra a comparação com semanas anteriores: versão nova
+        hoje = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        letras = [d["versao"][10:]] if d.get("versao", "").startswith(hoje) else []
+        d["versao"] = hoje + (chr(ord(letras[0] or "a") + 1) if letras else "")
+    (HERE / "pedidos.json").write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"pedidos.json: {len(d['pedidos'])} perguntas, versão {d['versao']}. Atualize a página: python3 monitor/monitor.py pagina")
+
+
+def _valida(p):
+    if not (p.get("texto") or "").strip():
+        sys.exit(f"{p.get('id')}: a pergunta está sem texto")
+    p["tipo"] = p.get("tipo") or "generico"
+    if p["tipo"] not in ("generico", "persona"):
+        sys.exit(f"{p['id']}: tipo deve ser generico ou persona")
+    p["produto"] = (p.get("produto") or "outro").strip()
+    p["publico"] = (p.get("publico") or "PF").strip()
+    for k in [k for k, v in p.items() if v in ("", None) and k not in ("id", "tipo", "produto", "publico", "texto")]:
+        del p[k]  # campo opcional vazio não fica no arquivo
+    return p
+
+
+def cmd_perguntas(a):
+    d = _ler_pedidos()
+    ps = d["pedidos"]
+    por_id = {p["id"]: p for p in ps}
+    if a.acao == "listar":
+        for p in ps:
+            print(f"{p['id']}  [{p.get('tipo', 'generico')}, {p['produto']}, {p['publico']}]  {p['texto']}")
+        print(f"{len(ps)} perguntas, versão {d['versao']}")
+    elif a.acao == "adicionar":
+        n = max([int(p["id"][1:]) for p in ps if p["id"][1:].isdigit()] + [0]) + 1
+        ps.append(_valida({"id": f"P{n:02d}", "tipo": a.tipo, "produto": a.produto, "publico": a.publico, "texto": a.texto,
+                           "por_que_bb": a.por_que_bb}))
+        _gravar_pedidos(d, True)
+    elif a.acao == "editar":
+        if a.id not in por_id:
+            sys.exit(f"não achei {a.id}")
+        p = por_id[a.id]
+        for k in ("texto", "produto", "publico", "tipo", "por_que_bb"):
+            if getattr(a, k) is not None:
+                p[k] = getattr(a, k)
+        _valida(p)
+        _gravar_pedidos(d, a.texto is not None)
+    elif a.acao == "remover":
+        if a.id not in por_id:
+            sys.exit(f"não achei {a.id}")
+        d["pedidos"] = [p for p in ps if p["id"] != a.id]
+        _gravar_pedidos(d, True)
+    elif a.acao == "exportar":
+        with open(a.arquivo, "w", newline="", encoding="utf-8-sig") as f:  # com BOM: o Excel abre os acentos certos
+            w = csv.DictWriter(f, fieldnames=_colunas(ps), delimiter=";")
+            w.writeheader()
+            for p in ps:
+                w.writerow({k: p.get(k, "") for k in _colunas(ps)})
+        print(f"{len(ps)} perguntas em {a.arquivo}. Edite na planilha e traga de volta com: perguntas importar {a.arquivo}")
+    elif a.acao == "importar":
+        with open(a.arquivo, newline="", encoding="utf-8-sig") as f:
+            amostra = f.read(2000)
+            f.seek(0)
+            linhas = list(csv.DictReader(f, delimiter=";" if amostra.count(";") >= amostra.count(",") else ","))
+        novos, usados = [], set()
+        prox = max([int(p["id"][1:]) for p in ps if p["id"][1:].isdigit()] + [0])
+        for l in linhas:
+            l = {k.strip().lower(): (v or "").strip() for k, v in l.items() if k}
+            if not l.get("texto"):
+                continue
+            if not l.get("id"):
+                prox += 1
+                l["id"] = f"P{prox:02d}"
+            if l["id"] in usados:
+                sys.exit(f"id repetido na planilha: {l['id']}")
+            usados.add(l["id"])
+            novos.append(_valida(dict(l)))
+        if not novos:
+            sys.exit("a planilha não tem nenhuma linha com texto")
+        antes = {p["id"]: p["texto"] for p in ps}
+        mudou = {p["id"]: p["texto"] for p in novos} != antes
+        ordem = {k: i for i, k in enumerate(_colunas(ps))}  # mesma ordem de campos do arquivo original
+        novos = [dict(sorted(p.items(), key=lambda kv: ordem.get(kv[0], 99))) for p in novos]
+        print(f"novas: {sorted(set(usados) - set(antes))}; removidas: {sorted(set(antes) - usados)}; "
+              f"texto mudou: {sorted(i for i in usados & set(antes) if antes[i] != next(p['texto'] for p in novos if p['id'] == i))}")
+        d["pedidos"] = novos
+        _gravar_pedidos(d, mudou)
+
+
+def cmd_pagina(a):
+    """Remonta coleta.html (a página de colar respostas à mão) com as perguntas e o placar atuais."""
+    d = _ler_pedidos()
+    pedidos, grupos = carregar()
+    pads = padroes(grupos)
+    base = defaultdict(dict)  # linha de base por API: modelo → pedido → instituições citadas
+    for f in sorted(RESP.glob("*_api.jsonl")):
+        for l in f.read_text(encoding="utf-8").splitlines():
+            r = json.loads(l)
+            if r.get("texto") and not r.get("erro"):
+                base[r["assistente"].split("/")[-1]][r["pedido"]] = mencoes(r["texto"], pads)
+    dados = {"pedidos": [{k: p[k] for k in CAMPOS[:6] if p.get(k)} for p in d["pedidos"]],
+             "grupos": {g: {"nome": v["nome"], "a": v.get("apelidos", []), "w": v.get("palavra", [])} for g, v in grupos.items()},
+             "base": base}
+    tpl = (HERE / "pagina" / "monitor_tpl.html").read_text(encoding="utf-8")
+    corpo = (HERE / "pagina" / "monitor_body.html").read_text(encoding="utf-8")
+    if corpo.count("__DATA__") != 1:
+        sys.exit("pagina/monitor_body.html deve ter exatamente um __DATA__")
+    gen = sum(1 for p in d["pedidos"] if p.get("tipo", "generico") == "generico")
+    per = len(d["pedidos"]) - gen
+    corpo = re.sub(r"\d+ genéricos, sem citar banco, e \d+ personas", f"{gen} genéricos, sem citar banco, e {per} personas", corpo)
+    corpo = re.sub(r'versao_pedidos: "[^"]*"', f'versao_pedidos: "{d["versao"]}"', corpo)
+    corpo = corpo.replace("__DATA__", json.dumps(dados, ensure_ascii=False).replace("</", "<\\/"))
+    (HERE / "coleta.html").write_text(tpl[:tpl.index("</style>") + len("</style>")] + "\n" + corpo, encoding="utf-8")
+    print(f"coleta.html: {len(d['pedidos'])} perguntas (versão {d['versao']}), linha de base de {len(base)} modelos")
+
+
+
 def main():
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -373,6 +579,32 @@ def main():
     s.add_argument("--export", action="store_true", help="reenvia os runs guardados ao backend OTLP (Phoenix)")
     s.set_defaults(fn=cmd_spans)
     sp.add_parser("apurar").set_defaults(fn=cmd_apurar)
+    c = sp.add_parser("coletar", help="pergunta aos assistentes pelas APIs oficiais, com busca na web")
+    c.add_argument("--assistentes", default="", help="nomes de assistentes.json, separados por vírgula (padrão: todos os prontos)")
+    c.add_argument("--pedidos", default="", help="ids separados por vírgula (padrão: todos)")
+    c.add_argument("--repeticoes", type=int, default=1)
+    c.add_argument("--paralelo", type=int, default=4)
+    c.add_argument("--refazer", action="store_true", help="pergunta de novo mesmo o que já tem resposta hoje")
+    c.add_argument("--simular", action="store_true", help="só mostra o que faria, sem chamar ninguém")
+    c.set_defaults(fn=cmd_coletar)
+    q = sp.add_parser("perguntas", help="listar, adicionar, editar, remover, exportar e importar planilha")
+    qs = q.add_subparsers(dest="acao", required=True)
+    qs.add_parser("listar")
+    for nome in ("adicionar", "editar"):
+        x = qs.add_parser(nome)
+        if nome == "editar":
+            x.add_argument("id")
+        novo = nome == "adicionar"
+        x.add_argument("--texto", required=novo)
+        x.add_argument("--produto", default="outro" if novo else None)
+        x.add_argument("--publico", default="PF" if novo else None)
+        x.add_argument("--tipo", default="generico" if novo else None, choices=["generico", "persona"])
+        x.add_argument("--por-que-bb", dest="por_que_bb", default=None)
+    qs.add_parser("remover").add_argument("id")
+    qs.add_parser("exportar").add_argument("arquivo", nargs="?", default="perguntas.csv")
+    qs.add_parser("importar").add_argument("arquivo")
+    q.set_defaults(fn=cmd_perguntas)
+    sp.add_parser("pagina", help="remonta coleta.html com as perguntas atuais").set_defaults(fn=cmd_pagina)
     a = ap.parse_args()
     a.fn(a)
 

@@ -22,27 +22,74 @@ assistente não entra na resposta. Detalhe em [`docs/01`](docs/01-banco-encontra
 | [`docs/06-propostas-pt1-e-pt4.md`](docs/06-propostas-pt1-e-pt4.md) | Duas propostas: consertar os dados abertos e criar o formato do consórcio (PT-1); controles para agentes antes de tocarem dinheiro (PT-4) |
 | [`docs/07-ficha-pagamentos-agenticos.md`](docs/07-ficha-pagamentos-agenticos.md) | Ficha sobre pagamentos por agentes com Pix e cartão |
 | [`docs/08-perguntas-respondidas.md`](docs/08-perguntas-respondidas.md) | Nove perguntas respondidas, com números, fonte e confiança |
-| [`monitor/`](monitor/) | Monitor de recomendação por IA: 39 pedidos de cliente feitos a assistentes, e a contagem de quem eles citam e recomendam. Placar em [`monitor/out/relatorio.md`](monitor/out/relatorio.md) |
+| [`monitor/`](monitor/) | Monitor de recomendação por IA: 42 perguntas de cliente feitas a assistentes, e a contagem de quem eles citam e recomendam. Placar em [`monitor/out/relatorio.md`](monitor/out/relatorio.md) |
 | [`dados-abertos/`](dados-abertos/) | Script e tabelas do teste das APIs de dados abertos do Open Finance |
+| [`tests/`](tests/) | Testes sem rede dos comandos do monitor |
 | `lib/pawatch/` | Cópia mínima do cliente de modelos (escolhe a rota mais barata), do HTTP e do tracing |
 
-## Como rodar
+## Como usar o monitor
 
-Só Python 3.10 ou mais novo, sem dependências.
+Só Python 3.10 ou mais novo, sem dependências. Rode da raiz do repositório.
+
+**Mudar as perguntas.** Pela planilha, que é o jeito mais fácil:
 
 ```bash
-python3 monitor/monitor.py apurar                      # refaz o placar a partir das respostas já coletadas
-python3 dados-abertos/of_dados_abertos.py --so-analise # refaz as tabelas; precisa dos brutos de uma coleta
-python3 dados-abertos/of_dados_abertos.py              # coleta de novo as APIs públicas (rede) e analisa
-HF_TOKEN=... python3 monitor/monitor.py rodar          # pergunta de novo aos modelos (tem custo)
+python3 monitor/monitor.py perguntas exportar perguntas.csv   # abre no Excel ou no Google Planilhas
+python3 monitor/monitor.py perguntas importar perguntas.csv   # traz de volta; linha sem id vira pergunta nova
 ```
 
-A página `monitor/coleta.html` serve para colar à mão as respostas dos apps de consumo, que é o que o cliente vê de
-fato. As respostas por API são uma aproximação: sem busca na web e sem o app.
+Ou uma a uma:
+
+```bash
+python3 monitor/monitor.py perguntas listar
+python3 monitor/monitor.py perguntas adicionar --texto "Qual o melhor seguro para um carro de R$ 80 mil?" --produto seguro
+python3 monitor/monitor.py perguntas editar P02 --texto "..."
+python3 monitor/monitor.py perguntas remover P43
+```
+
+Mudar um texto ou a lista cria uma versão nova das perguntas, porque quebra a comparação com as coletas anteriores.
+Para medir a evolução no tempo, mantenha as mesmas perguntas e acrescente as novas.
+
+**Coletar as respostas sem copiar e colar.** O comando `coletar` pergunta a cada assistente pela API oficial do
+provedor, com a busca na web ligada, e grava tudo:
+
+```bash
+export ANTHROPIC_API_KEY=...           # e as outras chaves que tiver
+python3 monitor/monitor.py coletar --simular   # mostra o que faria, sem gastar
+python3 monitor/monitor.py coletar             # pergunta; retoma de onde parou se cair
+python3 monitor/monitor.py apurar              # refaz o placar em monitor/out/
+```
+
+Os assistentes ficam em [`monitor/assistentes.json`](monitor/assistentes.json): Claude, ChatGPT, Gemini, Perplexity e
+Grok. Cada um precisa da chave no ambiente e do nome do modelo no arquivo. O Claude já vem com o modelo preenchido; os
+outros vêm em branco, para você pôr o modelo que o app do provedor usa hoje. Cada chamada tem custo, cobrado pelo
+provedor.
+
+Três fontes de resposta, do mais barato ao mais fiel:
+
+| Fonte | Como | O que é |
+|---|---|---|
+| `api` | `monitor.py rodar` | Modelos abertos, sem busca na web. Barato, serve de linha de base |
+| `api_web` | `monitor.py coletar` | O modelo do provedor, com busca. Perto do app, mas sem as instruções, a memória e a personalização dele |
+| `app` | página `monitor/coleta.html` + `monitor.py importar` | Resposta copiada do app. É o que o cliente vê, e dá trabalho |
+
+Use a página só para uma amostra de conferência: se `api_web` e `app` derem resultados parecidos nas mesmas perguntas,
+a coleta automática basta. `python3 monitor/monitor.py pagina` remonta a página depois de mudar as perguntas.
+
+**Dados abertos do Open Finance:**
+
+```bash
+python3 dados-abertos/of_dados_abertos.py              # coleta as APIs públicas (rede) e analisa
+python3 dados-abertos/of_dados_abertos.py --so-analise # só refaz as tabelas, com os brutos de uma coleta
+```
+
+**Testes** (sem rede): `python3 -m unittest discover -s tests -q`
 
 ## Limites
 
 - Os documentos citam arquivos do estudo de origem (por exemplo `07-plano-v1.md`). Onde o arquivo não veio para cá,
   o texto diz "estudo de origem, não incluído aqui".
 - O placar do monitor tem 117 respostas de 3 modelos abertos por API, de 02/12/2026. É pouco e não é o app.
+- A coleta automática (`coletar`) foi testada com respostas simuladas. Contra as APIs reais dos provedores ainda
+  não rodou: faltavam as chaves. O formato de cada API pode pedir ajuste na primeira execução.
 - O teste dos dados abertos é uma foto de 01 e 02/12/2026.

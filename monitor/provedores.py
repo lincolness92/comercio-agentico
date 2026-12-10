@@ -1,0 +1,107 @@
+"""Chamadas aos assistentes pelas APIs oficiais, com busca na web ligada. Só biblioteca padrão.
+
+Cada função recebe (cfg, chave, pergunta) e devolve {"texto": str, "fontes": [urls], "modelo": str}.
+`cfg` é a entrada do assistente em assistentes.json. Erros sobem como RuntimeError com a mensagem do provedor.
+
+Isto se aproxima do app de consumo (mesmo modelo, com busca), mas não é igual: o app tem instruções próprias,
+memória do usuário e personalização. As respostas ficam marcadas com fonte "api_web".
+"""
+import json
+import urllib.error
+import urllib.request
+
+TIMEOUT = 300
+
+
+def _post(url, body, headers):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
+                                 headers={"Content-Type": "application/json", **headers})
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code}: {e.read().decode('utf-8', 'ignore')[:300]}") from None
+    except urllib.error.URLError as e:
+        raise RuntimeError(f"rede: {e.reason}") from None
+
+
+def _uniq(xs):
+    seen, out = set(), []
+    for x in xs:
+        if x and x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
+
+def anthropic(cfg, chave, pergunta):
+    """Messages API com a ferramenta de busca do servidor. Trata pause_turn (a busca continua na chamada seguinte)."""
+    modelo = cfg.get("modelo") or "claude-opus-5-5"
+    ferramenta = {"type": cfg.get("ferramenta", "web_search_20260209"), "name": "web_search",
+                  "max_uses": int(cfg.get("max_buscas", 5)),
+                  "user_location": {"type": "approximate", "country": "BR", "timezone": "America/Sao_Paulo"}}
+    msgs = [{"role": "user", "content": pergunta}]
+    headers = {"x-api-key": chave, "anthropic-version": "2023-06-01"}
+    textos, fontes = [], []
+    for _ in range(6):
+        d = _post("https://api.anthropic.com/v1/messages",
+                  {"model": modelo, "max_tokens": 16000, "tools": [ferramenta], "messages": msgs}, headers)
+        if d.get("stop_reason") == "refusal":
+            # sem modelo reserva de propósito: cada resposta do monitor tem de vir de um modelo só
+            raise RuntimeError("recusa do modelo: " + json.dumps(d.get("stop_details"), ensure_ascii=False))
+        for b in d.get("content", []):
+            if b.get("type") == "text":
+                textos.append(b.get("text", ""))
+                fontes += [c.get("url") for c in (b.get("citations") or [])]
+            elif b.get("type") == "web_search_tool_result" and isinstance(b.get("content"), list):
+                fontes += [x.get("url") for x in b["content"] if isinstance(x, dict)]
+        if d.get("stop_reason") != "pause_turn":
+            break
+        # o turno parou no meio: devolve o que veio e o modelo continua de onde estava
+        msgs = msgs + [{"role": "assistant", "content": d["content"]}]
+    return {"texto": "".join(textos).strip(), "fontes": _uniq(fontes), "modelo": d.get("model", modelo)}
+
+
+def openai(cfg, chave, pergunta):
+    """Responses API com a ferramenta de busca na web."""
+    base = (cfg.get("base_url") or "https://api.openai.com/v1").rstrip("/")
+    d = _post(base + "/responses", {"model": cfg["modelo"], "input": pergunta,
+                                    "tools": [{"type": cfg.get("ferramenta", "web_search")}]},
+              {"Authorization": "Bearer " + chave})
+    textos, fontes = [], []
+    for item in d.get("output", []):
+        if item.get("type") != "message":
+            continue
+        for c in item.get("content", []):
+            if c.get("type") == "output_text":
+                textos.append(c.get("text", ""))
+                fontes += [a.get("url") for a in (c.get("annotations") or []) if a.get("type") == "url_citation"]
+    return {"texto": "\n".join(textos).strip(), "fontes": _uniq(fontes), "modelo": d.get("model", cfg["modelo"])}
+
+
+def gemini(cfg, chave, pergunta):
+    """generateContent com a busca do Google ligada (grounding)."""
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{cfg['modelo']}:generateContent"
+    d = _post(url, {"contents": [{"role": "user", "parts": [{"text": pergunta}]}], "tools": [{"google_search": {}}]},
+              {"x-goog-api-key": chave})
+    cand = (d.get("candidates") or [{}])[0]
+    texto = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []))
+    chunks = (cand.get("groundingMetadata") or {}).get("groundingChunks") or []
+    return {"texto": texto.strip(), "fontes": _uniq((c.get("web") or {}).get("uri") for c in chunks),
+            "modelo": d.get("modelVersion", cfg["modelo"])}
+
+
+def chat(cfg, chave, pergunta):
+    """Formato chat/completions: Perplexity (busca sempre ligada), Grok e qualquer API compatível.
+    `extra` (em assistentes.json) entra no corpo, para ligar a busca onde ela é um parâmetro."""
+    base = cfg["base_url"].rstrip("/")
+    body = {"model": cfg["modelo"], "messages": [{"role": "user", "content": pergunta}], **(cfg.get("extra") or {})}
+    d = _post(base + "/chat/completions", body, {"Authorization": "Bearer " + chave})
+    msg = (d.get("choices") or [{}])[0].get("message") or {}
+    fontes = list(d.get("citations") or []) + [r.get("url") for r in (d.get("search_results") or []) if isinstance(r, dict)]
+    fontes += [a.get("url_citation", {}).get("url") for a in (msg.get("annotations") or []) if isinstance(a, dict)]
+    return {"texto": (msg.get("content") or "").strip(), "fontes": _uniq(f for f in fontes if isinstance(f, str)),
+            "modelo": d.get("model", cfg["modelo"])}
+
+
+PROVEDORES = {"anthropic": anthropic, "openai": openai, "gemini": gemini, "chat": chat}
