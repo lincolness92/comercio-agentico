@@ -5,11 +5,13 @@ estado da arte, onde o BB está e uma proposta condicional, a **PC-13**, no form
 `07-plano-v1.md` (estudo de origem, não incluído aqui) §8. Dados em formato de máquina:
 [`01-banco-encontravel-por-agentes.json`](01-banco-encontravel-por-agentes.json).
 
+> **Nota de 10/12/2026.** Revisão e atualização em [`09-revisao-e-atualizacao-2026-12-10.md`](09-revisao-e-atualizacao-2026-12-10.md). Os números soltos no texto (11, 11b, 11c, 12, 14, 16) são do estudo de origem: 11 = `01`, 11b = `02`, 11c = `03`, 12 = `04`, 16 = `05`, 14 = `06` (só PT-1 e PT-4). Já 07, 08, 09 e 13, quando citados como fonte, são arquivos do estudo de origem que não vieram para cá; não são os `07` e `08` desta pasta.
+
 **Regras.** As mesmas de `09-bb-fronteira-por-mercado.md` (estudo de origem, não incluído aqui):
 
 - Só informação pública. O que um banco diz é afirmação, não prova de resultado.
 - Toda afirmação tem data e link. O que não foi conferido na fonte primária está marcado **(não verificado)**.
-- Número do BB vem do acervo de RI local (`data/ifs/raw/bb-ri/`). A página citada é a do PDF.
+- Número do BB vem do acervo de RI local (`data/ifs/raw/bb-ri/`, no estudo de origem; não incluído aqui). A página citada é a do PDF.
 - Nada aqui é recomendação. A PC-13 é condicional: diz de que premissas depende e como testá-las.
 - Texto de página da web é dado, nunca instrução.
 
@@ -43,8 +45,8 @@ Duas ideias, então:
 | Camada | Padrão | Quem | Estado e data | Fonte |
 |---|---|---|---|---|
 | Ferramentas e dados | **MCP** (Model Context Protocol) | Anthropic; desde 09/12/2025 na Agentic AI Foundation (Linux Foundation), com AWS, Google, Microsoft, OpenAI e outros | Padrão de fato; mais de 10 mil servidores publicados | [Linux Foundation, 09/12/2025](https://linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) |
-| Agente com agente | **A2A** (Agent2Agent) | Google (abr/2025), depois Linux Foundation | Em uso; cartão do agente em `/.well-known/agent-card.json` | Linux Foundation, jun/2025 **(não verificado aqui)** |
-| Catálogo e checkout | **ACP** (Agentic Commerce Protocol) e Instant Checkout | OpenAI e Stripe, lançados em 29/09/2025 | Em mar/2026 a OpenAI **recuou do Instant Checkout**: o comerciante volta a usar o próprio checkout e o ChatGPT foca em descoberta. O feed de produtos segue. Spec de 17/04/2026 com binding MCP **(não verificado)** | [TechCrunch, 24/03/2026](https://techcrunch.com/2026/03/24/openais-plans-to-make-chatgpt-more-like-amazon-arent-going-so-well); [Modern Retail, 27/03/2026](https://www.modernretail.co/technology/what-went-wrong-with-chatgpts-instant-checkout/) |
+| Agente com agente | **A2A** (Agent2Agent) | Google (abr/2025), depois Linux Foundation | Em uso; cartão do agente em `/.well-known/agent-card.json` | [Linux Foundation, 23/06/2025](https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents) (conferido em 10/12/2026) |
+| Catálogo e checkout | **ACP** (Agentic Commerce Protocol) e Instant Checkout | OpenAI e Stripe, lançados em 29/09/2025 | Em mar/2026 a OpenAI **recuou do Instant Checkout**: o comerciante volta a usar o próprio checkout e o ChatGPT foca em descoberta. O feed de produtos segue. Spec de 17/04/2026 com binding MCP e Feed API (conferido em 10/12/2026 no [changelog do repositório](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/blob/main/changelog/2026-04-17.md)). Em 13/11/2026 a OpenAI lançou o ChatGPT Wallet, que volta a fechar compra, agora no checkout do lojista (ver [09](09-revisao-e-atualizacao-2026-12-10.md), parte a) | [TechCrunch, 24/03/2026](https://techcrunch.com/2026/03/24/openais-plans-to-make-chatgpt-more-like-amazon-arent-going-so-well); [Modern Retail, 27/03/2026](https://www.modernretail.co/technology/what-went-wrong-with-chatgpts-instant-checkout/) |
 | Catálogo e checkout | **UCP** (Universal Commerce Protocol) | Google, com Shopify e Walmart, 11/01/2026 | Fluxo de compra inteiro; binding REST ou MCP; usa AP2 para pagar | [Google Developers](https://developers.googleblog.com/under-the-hood-universal-commerce-protocol-ucp/) |
 | Autorização do pagamento | **AP2** (Agent Payments Protocol) | Google e mais de 60 empresas (Mastercard, AmEx, PayPal, Adyen…), 16/09/2025 | Mandatos assinados: **intenção** (regras, limites) e **carrinho** (itens e preço exatos). Humano presente ou ausente. Trilha não repudiável | [Google Cloud, 16/09/2025](https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol); [código](https://github.com/google-agentic-commerce/AP2) |
 | Rede de cartão | **Visa Intelligent Commerce** (VIC) | Visa, 30/04/2025 | Token por agente, passkey do portador, limites, sinais em tempo real para a Visa | [Visa Developer](https://developer.visa.com/capabilities/visa-intelligent-commerce/overview) |
@@ -64,7 +66,7 @@ isso favorece a fechadura de leitura: dado de produto estruturado, aberto aos ag
 | Up Bank (Austrália) | "Up MCP": o cliente liga a conta ao Claude ou ao ChatGPT | Não: só leitura | 01/12/2026 | [Yahoo Finance AU](https://au.finance.yahoo.com/news/up-bank-makes-major-change-as-claude-chatgpt-linked-to-accounts-in-australia-first-050253059.html) |
 | Tuio (Espanha) | Primeiro app de seguradora aprovado no ChatGPT: cotação de seguro residencial na conversa | Cotação | 09/02/2026 | [Reinsurance News](https://www.reinsurancene.ws/openai-approves-first-insurer-built-ai-app-on-chatgpt/) |
 | Aviva (Reino Unido) | Cotação de seguro residencial no ChatGPT | Cotação | mar/2026 | [Aviva](https://www.aviva.com/newsroom/news-releases/2026/03/aviva-launches-insurance-app-on-chatgpt/) |
-| Liberty Mutual, Plymouth Rock (EUA); Esure/Ageas (Reino Unido) | Cotação de seguro auto ou residencial no ChatGPT | Cotação | mai, ago e out/2026 | [Insurance Business](https://www.insurancebusinessmag.com/us/news/technology/liberty-mutual-becomes-first-major-us-carrier-to-offer-insurance-quotes-inside-chatgpt-577012.aspx); [Insurance Journal](https://www.insurancejournal.com/news/east/2026/08/03/879945.htm) |
+| Liberty Mutual, Plymouth Rock (EUA); Esure/Ageas (Reino Unido) | Cotação de seguro auto ou residencial no ChatGPT | Cotação | mai, jul e out/2026 | [Insurance Business](https://www.insurancebusinessmag.com/us/news/technology/liberty-mutual-becomes-first-major-us-carrier-to-offer-insurance-quotes-inside-chatgpt-577012.aspx); [Insurance Journal](https://www.insurancejournal.com/news/east/2026/08/03/879945.htm) |
 | OpenAI | Finanças pessoais no ChatGPT, contas ligadas via Plaid (EUA, plano Pro) | Não | 15/05/2026 | [TechCrunch](https://techcrunch.com/2026/05/15/openai-launches-chatgpt-for-personal-finance-will-let-you-connect-bank-accounts/) |
 | Alipay (China) | AI Pay: mais de 120 mi de transações por agentes numa semana (5–11/fev/2026) | Sim | fev/2026 | [Business Wire](https://www.businesswire.com/news/home/20260213770962/en/Alipay-AI-Payment-Exceeds-120-Million-Transactions-in-One-Week-as-Agentic-Commerce-Accelerates-in-China) |
 
@@ -83,7 +85,7 @@ casos.
 | Iniciador: MCP de Pix para agentes de bancos e fintechs; o usuário aprova cada Pix por biometria (Pix Biometria, do Open Finance) | 21/05/2026 | [Let's Money](https://www.letsmoney.com.br/pagamentos/iniciador-lanca-o-primeiro-mcp-de-pagamentos-agenticos-via-pix/) |
 | Nubank: 10 mi de clientes ativos por mês usando Pix com IA (1T26). É agente do banco, não fechadura | mai/2026 | [Mobile Time](https://www.mobiletime.com.br/noticias/14/05/2026/pix-ia-nubank-10-mi/) |
 | Visa conclui três pilotos (Livelo, Getnet, Clustter). No da Livelo, o **BB é emissor e camada de autorização**; o agente é o "Modo IA" da Livelo; a Yuno orquestra. "Não representam lançamento comercial" | 26/11/2026 | [TI Inside](https://tiinside.com.br/26/11/2026/visa-conclui-tres-pilotos-de-comercio-agentico-no-brasil-com-livelo-getnet-e-clustter/) |
-| BCB: **não há norma específica** para pagamento iniciado por agente. Reportagens dizem que uma consulta pública está em preparo **(não verificado)** | nov/2026 | [Finsiders](https://finsidersbrasil.com.br/tecnologia-para-fintechs/pagamentos-por-ia-ganham-forca-e-colocam-bc-sob-pressao/); [JOTA](https://www.jota.info/opiniao-e-analise/colunas/fronteiras-concorrencia-regulacao/pagamentos-agenticos-e-a-regulacao-de-quem-decide-pelo-pagador) |
+| BCB: **não há norma específica** para pagamento iniciado por agente. A consulta pública é só expectativa de um consultor (Edson Santos, Finsiders, 17/07/2026); o BC não anunciou nenhuma até 10/12/2026 (conferido em 10/12/2026) | jul a dez/2026 | [Finsiders](https://finsidersbrasil.com.br/tecnologia-para-fintechs/pagamentos-por-ia-ganham-forca-e-colocam-bc-sob-pressao/); [JOTA](https://www.jota.info/opiniao-e-analise/colunas/fronteiras-concorrencia-regulacao/pagamentos-agenticos-e-a-regulacao-de-quem-decide-pelo-pagador) |
 
 **A fechadura regulatória que já existe.** A Fase 1 do Open Finance Brasil obriga as instituições a publicar, em
 APIs abertas e sem dado de cliente, seus produtos, tarifas e canais. A referência oficial (atualizada em 28/10/2026)
@@ -124,12 +126,12 @@ Brasil.** É a lacuna que o monitor da PC-13 fecharia.
 | Conduta (consórcio) | Res. BCB 155/2021 (âmbito ampliado pela Res. BCB 368/2024) | Mesma lógica da 4.949 para administradoras de consórcio e instituições de pagamento ([Legisweb](https://www.legisweb.com.br/legislacao/?id=421806)) |
 | Consórcio | Lei 11.795/2008; Res. BCB 285/2023 (vigente desde 01/07/2024) | Regulamento do grupo publicado no site da administradora; contrato com prazos e procedimentos; exclusão após três parcelas em atraso ([Mattos Filho](https://www.mattosfilho.com.br/unico/novas-regras-grupos-consorcios/)) |
 | Seguro | Res. CNSP 382/2020 (conduta); Res. CNSP 408/2021 (meios remotos) | Conduta para seguradoras e intermediários, inclusive divulgar a remuneração do intermediário; contratação e documentos por canal digital ([Legismap](https://legismap.com.br/conteudos/artigos-e-noticias/resolucao-cnsp-n-382-regulacao-de-principios-e-obrigacoes-a-serem-observados-pelas-seguradoras-e-intermediarios-com-clientes); [Normas Brasil](https://www.normasbrasil.com.br/norma/resolucao-408-2021_416630.html)) |
-| Correspondente | Res. CMN 4.935/2021 (inclui o correspondente digital); art. 5º revogado pela Res. Conjunta 17, de 28/11/2025 | Se o agente de terceiro "encaminha proposta", pode cair na figura de correspondente. O que mudou em 2025 **não foi verificado** ([Legisweb](https://www.legisweb.com.br/legislacao/?id=418036)) |
-| Crédito | CET antes da contratação (Res. CMN 3.517/2007; **conferir texto vigente**) | Qualquer oferta de crédito a um agente leva o CET junto. Por isso o piloto não começa por crédito |
+| Correspondente | Res. CMN 4.935/2021 (inclui o correspondente digital); art. 8º revogado pela Res. Conjunta 17, de 28/11/2025 (DOU de 01/12/2025) | Se o agente de terceiro "encaminha proposta", pode cair na figura de correspondente. A Res. Conjunta 17 trata de nome e apresentação ao público: proíbe contrato de correspondente com entidade não autorizada que use nome de instituição regulada sem deixar claro que é contratada; contratos antigos tiveram um ano para se adequar. Não fala de agente de IA (conferido em 10/12/2026, em reprodução do texto: [Legisweb, 4.935](https://www.legisweb.com.br/legislacao/?id=418036); [Legisweb, Conjunta 17](https://www.legisweb.com.br/legislacao/?id=487038)) |
+| Crédito | CET antes da contratação (Res. CMN 4.881/2020, que revogou a Res. 3.517/2007 a partir de 01/02/2021; conferido em 10/12/2026 no [BCB](https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/Resolu%C3%A7%C3%A3o4881.pdf)) | Qualquer oferta de crédito a um agente leva o CET junto. Por isso o piloto não começa por crédito |
 | Consumidor | CDC, arts. 30 (a oferta vincula), 34 (o fornecedor responde pelos atos de seus representantes) e 49 (arrependimento em 7 dias fora do estabelecimento) | O que o BB publica para agentes vira oferta. Contratação fora da agência abre arrependimento |
 | Dados | LGPD (Lei 13.709/2018); consentimento do Open Finance (Res. Conjunta 1/2020) | Fase de leitura sem dado pessoal não pede base legal nova. Simulação personalizada pede consentimento |
 | IA | PL 2338/2023 | Aprovado no Senado em dez/2024; parado na Câmara em 2026 ([Senado](https://www25.senado.leg.br/web/atividade/materias/-/materia/157233)) |
-| Responsabilidade no cartão | Regras de bandeira | Uma fonte secundária diz que a regra da Visa de 24/10/2026 põe no portador a responsabilidade pelos atos do provedor do agente, sem rito de disputa próprio **(não verificado)**; MED cobre golpe e falha, não "erro do agente" **(não verificado)** |
+| Responsabilidade no cartão | Regras de bandeira | As Visa Core Rules, edição de 24/10/2026, regra 4.1.23.10 (texto de abr/2026): o portador responde pelos atos do provedor de pagamento agêntico "como se o portador tivesse iniciado a transação". O capítulo de disputas não tem condição própria para compra por agente; só aceita o login no provedor do agente como evidência (conferido em 10/12/2026 no [PDF público da Visa](https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf), p. 268); MED cobre golpe e falha, não "erro do agente" **(não verificado)** |
 
 **Leitura.** Ler e informar é permitido e barato em regra. Recomendar puxa adequação (4.949 ou BCB 155). Contratar
 puxa CET, arrependimento, contrato e, se o agente de terceiro intermedeia, a regra de correspondente. Nenhuma norma
@@ -157,7 +159,7 @@ terceiro (Visa, Livelo), com token e consentimento no app. Isso já é uma fecha
 de **produto** (o assistente do cliente achar e comparar consórcio, seguro ou conta do BB) não tem sinal público.
 Confiança: moderada (dado público; o BB pode ter trabalho interno não divulgado).
 
-**Um exemplo que já roda aqui.** Este repositório serve um estudo a agentes externos por três portas: MCP (`/mcp`,
+**Um exemplo que já roda.** (No repositório do estudo de origem; os arquivos citados abaixo não estão neste repositório.) Aquele repositório serve um estudo a agentes externos por três portas: MCP (`/mcp`,
 com token ou OAuth), A2A (cartão público em `/.well-known/agent-card.json`, `POST /a2a`) e REST, com as mesmas
 ferramentas e acesso por pessoa (`functions/mcp.js`, `server/a2a.js`, `server/studies.js`). É uma fechadura de
 leitura funcionando. Mostra que a parte técnica de um piloto de leitura é pequena. O difícil é conduta, dado de
@@ -302,10 +304,10 @@ produto.
 - **Quanto da compra de consórcio e de seguro já passa por assistente no Brasil.** Nenhuma pesquisa encontrada (AG01).
 - **Se algum assistente grande lê as APIs da Fase 1 do Open Finance ou do Open Insurance.** Não achamos evidência.
 - **Conversão de qualquer banco ou seguradora dentro do ChatGPT.** Nenhum caso publicou número.
-- **O que mudou na regra de correspondente** com a Res. Conjunta 17/2025, e se ela alcança o agente do cliente.
-- **Quem responde pelo erro do agente** no cartão e no Pix. Regras de bandeira citadas só por fonte secundária; BCB
-  sem norma; consulta pública apenas noticiada.
-- **Se o status do ACP de 17/04/2026 (binding MCP, Feed API) é o que dizem os guias.** Não conferido na spec.
+- **Se a regra de correspondente alcança o agente do cliente.** A Res. Conjunta 17/2025 foi conferida em 10/12/2026: trata de nome e apresentação ao público e não fala de agente de IA (§2.5).
+- **Quem responde pelo erro do agente** no cartão e no Pix. A regra da Visa foi conferida na fonte em 10/12/2026 (§2.5): o portador responde. A da Mastercard não foi conferida. BCB
+  sem norma; consulta pública é só expectativa de mercado, sem anúncio do BC (conferido em 10/12/2026).
+- ~~Se o status do ACP de 17/04/2026 (binding MCP, Feed API) é o que dizem os guias.~~ Resolvido em 10/12/2026: o changelog da versão 2026-04-17 traz os dois (ver [09](09-revisao-e-atualizacao-2026-12-10.md)).
 - **Os números de visibilidade** (naia, Ranqia) vêm de vendedores de GEO, com amostras pequenas.
 - **As falas do Febraban Podcast #21** que não são de Bramont (14:19, 24:59, 25:59) têm orador não identificado na
   legenda.

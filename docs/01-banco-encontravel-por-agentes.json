@@ -25,7 +25,7 @@
     {"id": "AGF-14", "data": "2026-11-26", "fato": "Visa conclui pilotos com Livelo, Getnet e Clustter; no da Livelo o BB é emissor e camada de autorização; não é lançamento comercial da VIC no Brasil.", "link": "https://tiinside.com.br/26/11/2026/visa-conclui-tres-pilotos-de-comercio-agentico-no-brasil-com-livelo-getnet-e-clustter/", "verificado": true},
     {"id": "AGF-15", "data": "2026-05-14", "fato": "Cumbuca: primeiro servidor MCP de Open Finance do Brasil, consentimento pelo fluxo do Open Finance.", "link": "https://financialit.net/news/artificial-intelligence/cumbuca-launches-brazils-first-open-finance-mcp-server-connecting-bank", "verificado": true},
     {"id": "AGF-16", "data": "2026-05-21", "fato": "Iniciador: MCP de Pix para agentes de bancos e fintechs, aprovação por biometria a cada Pix (Pix Biometria do Open Finance).", "link": "https://www.letsmoney.com.br/pagamentos/iniciador-lanca-o-primeiro-mcp-de-pagamentos-agenticos-via-pix/", "verificado": true},
-    {"id": "AGF-17", "data": "2026-11", "fato": "BCB sem norma específica para pagamento iniciado por agente; consulta pública noticiada como em preparo.", "link": "https://finsidersbrasil.com.br/tecnologia-para-fintechs/pagamentos-por-ia-ganham-forca-e-colocam-bc-sob-pressao/", "verificado": false},
+    {"id": "AGF-17", "data": "2026-07-17", "fato": "BCB sem norma específica para pagamento iniciado por agente; a consulta pública é só expectativa de um consultor (Finsiders, 17/07/2026), sem anúncio do BC até 10/12/2026 (conferido em 10/12/2026).", "link": "https://finsidersbrasil.com.br/tecnologia-para-fintechs/pagamentos-por-ia-ganham-forca-e-colocam-bc-sob-pressao/", "verificado": true},
     {"id": "AGF-18", "data": "2026-10-28", "fato": "APIs de dados abertos do Open Finance: Produtos e Serviços (contas, empréstimos, financiamentos, antecipação, cartão, cheque especial), Canais, Capitalização, Investimentos, Câmbio, Credenciamento, Previdência, Seguros. Consórcio não consta.", "link": "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17957025", "verificado": true},
     {"id": "AGF-19", "data": "2026-06-25", "fato": "No ChatGPT, 124 perguntas sobre bancos (jun/2026): sites de banco 16% das citações, conteúdo de nicho 58%, Reddit em 97% das perguntas. Fonte: vendedor de GEO.", "link": "https://www.ranqia.ai/blog/como-aparecer-na-ia-sendo-banco/", "verificado": true},
     {"id": "AGF-20", "data": "2026-10", "fato": "Índice naia (ChatGPT e Gemini, 5 perguntas): Nubank 69, Inter 65, Itaú 45, BB 38 (12,6% de share of voice), Bradesco 19, Santander 13. Fonte: vendedor de GEO.", "link": "https://naia.today/naia-index/servicos-financeiros-e-bancarios", "verificado": true},
@@ -84,8 +84,8 @@
     "quanto da compra de consórcio e seguro já passa por assistente no Brasil",
     "se algum assistente lê as APIs da Fase 1 do Open Finance ou do Open Insurance",
     "conversão de qualquer banco ou seguradora dentro do ChatGPT",
-    "o que a Res. Conjunta 17/2025 mudou na regra de correspondente",
+    "se a regra de correspondente alcança o agente do cliente (a Res. Conjunta 17/2025, conferida em 10/12/2026, revoga o art. 8º da Res. CMN 4.935 e trata de nome e apresentação ao público)",
     "quem responde pelo erro do agente no cartão e no Pix",
-    "o status exato do ACP de 17/04/2026"
+    "resolvido em 10/12/2026: o ACP 2026-04-17 traz binding MCP e Feed API (changelog do repositório)"
   ]
 }

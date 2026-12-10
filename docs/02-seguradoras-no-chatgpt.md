@@ -1,8 +1,10 @@
 # Seguradoras no ChatGPT: como funcionou
 
-Versão de **02/12/2026**. Complemento de [`11-banco-encontravel-por-agentes.md`](01-banco-encontravel-por-agentes.md)
+Versão de **02/12/2026**. Complemento de [`01-banco-encontravel-por-agentes.md`](01-banco-encontravel-por-agentes.md)
 §2.2. Pergunta do dono do estudo: "traz mais info sobre essas seguradoras (que oferecem cotação dentro do ChatGPT),
 como funcionou?".
+
+> **Nota de 10/12/2026.** Revisão e atualização em [`09-revisao-e-atualizacao-2026-12-10.md`](09-revisao-e-atualizacao-2026-12-10.md). Os números soltos no texto (11, 11b, 11c, 12, 14, 16) são do estudo de origem: 11 = `01`, 11b = `02`, 11c = `03`, 12 = `04`, 16 = `05`, 14 = `06` (só PT-1 e PT-4). Já 07, 08, 09 e 13, quando citados como fonte, são arquivos do estudo de origem que não vieram para cá; não são os `07` e `08` desta pasta.
 
 **Regras.** As mesmas do documento 11. Só informação pública. O que uma empresa diz é afirmação, não prova. Toda
 afirmação tem data e link. O que não foi conferido numa fonte lida aqui está marcado **(não verificado)**. As páginas
@@ -266,10 +268,10 @@ citado na resposta (recomendação orgânica) e aparecer no anúncio são os cam
 
 **Bancos e crédito**
 
-- **PicPay.** App no ChatGPT desde 17/08/2026: saldo, contas a pagar, investimentos, cartões, contatos Pix.
+- **PicPay.** App no ChatGPT desde ago/2026 (TI Inside noticiou em 13/08/2026; o comunicado em inglês é de 17/08/2026): saldo, contas a pagar, investimentos, cartões, contatos Pix.
   **Só leitura.** Login por OAuth que redireciona ao app do PicPay
   ([GlobeNewswire via FinancialContent, 17/08/2026](https://www.financialcontent.com/article/gnwcq-2026-8-17-picpay-transforms-how-customers-access-their-financial-information-through-integration-with-chatgpt)).
-  Conector no Claude desde 07/09/2026, com biometria facial no login
+  Conector no Claude desde 03/09/2026 (data do anúncio; a FF News noticiou em 07/09/2026), com biometria facial no login
   ([FF News, 07/09/2026](https://ffnews.com/news/picpay-announces-integration-with-claude-expanding-customer-access-to-financial--9b6e23b3)).
   Também anuncia no ChatGPT.
 - **Serasa.** App no ChatGPT desde 23/04/2026 (@serasa): só educação financeira. Não consulta CPF, score nem dívida;
@@ -317,7 +319,7 @@ Inferências deste estudo, não recomendação.
   Mapfre) e, se o BB quiser pagar, de anúncio (Bradesco Seguros já está lá).
 - Medir separado, como a Insurify: tráfego vindo do ChatGPT, uso do app, cotação e conversão. A Tuio não separa, e
   o número dela não diz o que o app fez.
-- O monitor de recomendação do estudo ([`monitor-ia/`](../monitor/)) é o instrumento para a parte orgânica.
+- O monitor de recomendação do estudo ([`monitor/`](../monitor/)) é o instrumento para a parte orgânica.
 
 **3. Escrever a conformidade no próprio app.**
 - Bloco com marca BB, identificado. Quem é a seguradora, quem distribui (BB Corretora?), quem é controlador LGPD.

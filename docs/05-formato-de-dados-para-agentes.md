@@ -1,9 +1,11 @@
 # Formato de dados de produto para agentes de IA: quem propõe, quem ganhou e o argumento "virar referência"
 
 Versão de **02/12/2026**. Pesquisa feita em 02/12/2026. Só informação pública.
-Liga-se a [`12-open-finance-dados-abertos.md`](04-open-finance-dados-abertos.md) (o teste das APIs) e à PT-1 de
-[`14-propostas-tecnologicas.md`](06-propostas-pt1-e-pt4.md) (consertar o dado aberto, cartão de produto, família
+Liga-se a [`04-open-finance-dados-abertos.md`](04-open-finance-dados-abertos.md) (o teste das APIs) e à PT-1 de
+[`06-propostas-pt1-e-pt4.md`](06-propostas-pt1-e-pt4.md) (consertar o dado aberto, cartão de produto, família
 `opendata-consortium`, checagem de plausibilidade).
+
+> **Nota de 10/12/2026.** Revisão e atualização em [`09-revisao-e-atualizacao-2026-12-10.md`](09-revisao-e-atualizacao-2026-12-10.md). Os números soltos no texto (11, 11b, 11c, 12, 14, 16) são do estudo de origem: 11 = `01`, 11b = `02`, 11c = `03`, 12 = `04`, 16 = `05`, 14 = `06` (só PT-1 e PT-4). Já 07, 08, 09 e 13, quando citados como fonte, são arquivos do estudo de origem que não vieram para cá; não são os `07` e `08` desta pasta.
 
 **Pergunta do dono do estudo.** Algum banco, o BCB, a Febraban ou outro ator propõe um **formato** de dado de produto
 que agentes de IA leiam? E se o BB liderar isso, ele vira a referência, fica associado ao tema em muitos lugares, isso
@@ -56,7 +58,7 @@ leitura nossa. Nada aqui é recomendação: é insumo para a PT-1.
 | **ABAC** | Nenhum padrão, comparador ou dado aberto achado. O release de 08/10/2025 fala em taxa de **"0,073% ao mês"**; o BCB usa % sobre o prazo todo. A mesma ambiguidade de unidade do Open Finance | 08/10/2025 | [ABAC, release](https://www.abac.org.br/sistema/pressRelease/1_(202510085517)68e65f35810875.65800414.pdf) | Não |
 | **BCB, juros e tarifas** | Olinda `taxaJuros/v2`: `TaxaJurosAoMes`, `TaxaJurosAoAno`, período, CNPJ. Tarifas por instituição com `Unidade`, `DataVigencia`, `Periodicidade` | 02/12/2026 | [Olinda](https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/odata/) | O **oposto** do esquema do Open Finance: unidade e data explícitas |
 | **CVM, Anbima, SUSEP** | CVM: cadastro antigo de fundos tem taxa de administração; o de RCVM 175 não. Anbima Feed migrando **(não verificado no detalhe)**. SUSEP: CP 13/2026 sem nada sobre dado de produto | 2026 | [dados.cvm.gov.br](https://dados.cvm.gov.br/) | Não |
-| **Mercado** | MCPs comerciais sobre dado do cliente ou Pix (Iniciador, 19/05/2026; Celcoin; Cumbuca). Nenhum de catálogo de produto, nenhum padrão | 2026 | **(não verificado em cada fonte)** | Não |
+| **Mercado** | MCPs comerciais sobre dado do cliente ou Pix (Iniciador, 21/05/2026; Celcoin; Cumbuca). Nenhum de catálogo de produto, nenhum padrão | 2026 | **(não verificado em cada fonte)** | Não |
 
 **Quanto o BB cobra no consórcio, segundo o BCB** (data-base 09/2026, arquivo de 17/11/2026; calculado aqui). Um
 modelo inventou "~12%" no monitor (07, PC-13). O dado oficial:
@@ -115,7 +117,7 @@ máquina fora do Open Finance.
 | Padrão | Autor | Quem ganhou visibilidade | Banco autor? |
 |---|---|---|---|
 | ACP (comércio agêntico) | Stripe e OpenAI, código aberto | Stripe | Não |
-| Trusted Agent Protocol; Agent Pay | Visa; Mastercard (14/10/2025) | As bandeiras | Não |
+| Trusted Agent Protocol; Agent Pay | Visa (14/10/2025); Mastercard (29/04/2025) | As bandeiras | Não |
 | FDX API | FS-ISAC (Durable Data API) → FDX | FDX; Plaid com o Core Exchange, alinhado ao FDX (alegação do vendedor) | Consórcio de instituições |
 | Tipos financeiros do schema.org | EDM Council e MakoLab, pelo grupo do W3C | EDM Council (FIBO) | Não |
 | CDR PRD; Open Banking UK | Reguladores e órgãos de padrão | Os órgãos | Bancos só em grupo |
@@ -195,7 +197,7 @@ publicar primeiro marca a geração seguinte; quem publicar depois disputa a mes
 
 ### 3.5 Como medir com o monitor de IA
 
-O braço de API do [`monitor-ia/`](../monitor/monitor.py) chama modelos abertos **sem busca na web**. É exatamente a
+O braço de API do [`monitor/`](../monitor/monitor.py) chama modelos abertos **sem busca na web**. É exatamente a
 "visão do treino": o que o modelo lembra. A comparação entre gerações de modelos é a medida da tese.
 
 | Medida | Como | Hipótese |

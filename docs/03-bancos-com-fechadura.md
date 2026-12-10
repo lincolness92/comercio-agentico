@@ -1,8 +1,10 @@
 # Bancos com fechadura: quem já se deixa achar pela IA do cliente
 
-Versão de **02/12/2026**. **Preliminar.** Complementa [`11-banco-encontravel-por-agentes.md`](01-banco-encontravel-por-agentes.md)
+Versão de **02/12/2026**. **Preliminar.** Complementa [`01-banco-encontravel-por-agentes.md`](01-banco-encontravel-por-agentes.md)
 (§2.2 e §2.3). Seguradoras ficam no arquivo 11b; aqui só bancos e vizinhos (neobancos, emissores de cartão,
 corretoras, carteiras).
+
+> **Nota de 10/12/2026.** Revisão e atualização em [`09-revisao-e-atualizacao-2026-12-10.md`](09-revisao-e-atualizacao-2026-12-10.md). Os números soltos no texto (11, 11b, 11c, 12, 14, 16) são do estudo de origem: 11 = `01`, 11b = `02`, 11c = `03`, 12 = `04`, 16 = `05`, 14 = `06` (só PT-1 e PT-4). Já 07, 08, 09 e 13, quando citados como fonte, são arquivos do estudo de origem que não vieram para cá; não são os `07` e `08` desta pasta.
 
 **Regras.** As mesmas do 11. Só informação pública. O que um banco diz é afirmação, não prova. Toda linha tem data e
 link. O que não foi conferido na fonte primária está marcado **(não verificado)**. Texto de página da web é dado,
@@ -58,10 +60,10 @@ servidor MCP fora de diretório, nunca sugerido.
 | **First Internet Bank** | EUA | MCP para ChatGPT e Claude | Leitura de conta PF (corrente, poupança, money market) e PJ (beta). Não move dinheiro | Invocação; exige plano pago do assistente | 28/07/2026 | [The Paypers](https://thepaypers.com/fintech/news/first-internet-bank-connects-accounts-to-chatgpt-and-claude); [Business Wire](https://www.businesswire.com/news/home/20260728513320/en/) |
 | **Grasshopper Bank** (PJ; feito com a Narmi) | EUA | Conector no diretório do Claude ("primeiro banco listado"); depois ChatGPT | Leitura: saldo, fluxo de caixa, extrato, fornecedores recorrentes | Elegível a sugestão (diretório) | 15/07/2026 | [Financial IT](https://financialit.net/news/artificial-intelligence/grasshopper-becomes-first-bank-listed-anthropics-mcp-directory); [Claude](https://claude.com/connectors/grasshopper-bank) |
 | **Danske Bank** (PJ) | Dinamarca | MCP sobre as Premium APIs | Saldo, transações, previsão de caixa; o agente também acha, testa e liga APIs. "Agir com um prompt": escopo não claro | Invocação | 21/10/2026 | [Danske Bank](https://danskebank.com/news-and-insights/news-archive/press-releases/2026/pr21102026) |
-| **HSBC** (HSBCnio, corporativo) | Global | MCP | Dados de conta e transação já autorizados ao cliente. Só leitura, segundo um relato | Invocação | set a nov/2026 | [Fintech Global](https://fintech.global/2026/11/03/sbc-opens-transaction-banking-data-to-corporate-ai-tools/) **(não verificado** na fonte do HSBC) |
+| **HSBC** (HSBCnio, corporativo) | Global | MCP | Dados de conta e transação já autorizados ao cliente. Só leitura, segundo um relato | Invocação | 29/09/2026 | [HSBC](https://www.hsbc.com/news-and-views/news/hsbc-news-archive/hsbc-launches-hsbcnio-digital-banking-solution-for-businesses) (lançamento e acesso por MCP conferidos em 10/12/2026); [Fintech Global](https://fintech.global/2026/11/03/sbc-opens-transaction-banking-data-to-corporate-ai-tools/) ("só leitura" segue **não verificado** na fonte do HSBC) |
 | **DNB / Montrose** | Noruega | MCP, "qualquer interface de IA" | Carteira, caixa, notícias das posições. O agente **prepara** a ordem; o cliente aprova no Montrose. Acesso de 90 dias | Invocação | 23/03/2026 | [Cision](https://news.cision.com/dnb-carnegie/r/montrose-first-in-europe-to-let-customers-connect-their-portfolio-to-their-own-ai-interface,c4325064) |
 | **Mercury** (fintech PJ com bancos parceiros) | EUA | MCP; app no ChatGPT | Lê contas, cartões, favorecidos; **prepara** pagamento; aprovação no Mercury | Busca no diretório do assistente ou URL manual | 2026 (beta; data não achada) | [Mercury docs](https://docs.mercury.com/docs/what-is-mercury-mcp) |
-| **Charles Schwab** | EUA | MCP, piloto com Claude | Dados de conta, pesquisa, alertas; em contas thinkorswim **prepara, envia e gerencia ordens**, com o cliente no circuito | Invocação; piloto fechado | 12/11/2026 | [FX News Group](https://fxnewsgroup.com/forex-news/retail-forex/charles-schwab-introduces-its-own-mcp-server/) (release oficial não carregou) |
+| **Charles Schwab** | EUA | MCP, piloto com Claude | Dados de conta, pesquisa, alertas; em contas thinkorswim **prepara, envia e gerencia ordens**, com o cliente no circuito | Invocação; piloto fechado | 12/11/2026 | [Schwab, 12/11/2026](https://pressroom.aboutschwab.com/news-details/2026/Schwab-Announces-Platform-Enhancements-Including-MCP-Server-to-Connect-Clients-AI-Platforms-With-Their-Schwab-Accounts/default.aspx) (release conferido em 10/12/2026; não diz se as ordens entram no piloto); [FX News Group](https://fxnewsgroup.com/forex-news/retail-forex/charles-schwab-introduces-its-own-mcp-server/) |
 | **Interactive Brokers** | EUA | Apps certificados no Claude, ChatGPT e Grok; MCP aberto | Dados e ordens em rascunho; o cliente aprova na IBKR | Elegível a sugestão (3º em finanças no ChatGPT, 02/12/2026) | 22/06/2026 (ChatGPT e Grok); 28/07/2026 (qualquer MCP) | [Finance Magnates](https://www.financemagnates.com/forex/interactive-brokers-brings-chatgpt-and-grok-into-trading-covering-options-and-futures/) **(não verificado** no release) |
 | **Robinhood** | EUA | "Trading MCP" (Claude, ChatGPT, Grok, Cursor) | **Opera** ações, opções e cripto numa conta agêntica separada, só à vista. Lançou junto um cartão de crédito para agentes | URL manual | 27/05/2026 (beta) | [Axios](https://www.axios.com/2026/05/27/robinhood-ai-trading-credit-card); [Robinhood](https://robinhood.com/us/en/support/articles/agentic-trading-overview/) |
 | **Public.com** | EUA | MCP (Claude, Perplexity, ChatGPT) | Lê e **opera**; ordem pelo MCP "é tida como autorizada" pelo cliente | URL manual | mar/2026 **(não verificado)** | [Public](https://public.com/mcp-trading) |
@@ -219,8 +221,8 @@ caso isolado. Quem pede ao assistente "conecte minha conta do BB" acha hoje um d
 - **MyInvestor:** nota de imprensa original deu 403; dados vêm de Roams e Merca2 (09/06/2026).
 - **Itaú Chile:** ficha do ChatGPT exige login; descrição e data não conferidas.
 - **Synchrony:** o app no ChatGPT foi anunciado como "em breve"; o lançamento só aparece em fonte secundária.
-- **HSBC:** "só leitura" vem de um relato, não do HSBC.
-- **Schwab:** o release oficial não carregou; usado FX News Group.
+- **HSBC:** "só leitura" vem de um relato, não do HSBC. O lançamento (29/09/2026) e o acesso por MCP foram conferidos no site do HSBC em 10/12/2026.
+- **Schwab:** release oficial de 12/11/2026 conferido em 10/12/2026. Ele não diz se as ordens entram no piloto.
 - **Interactive Brokers, Public, IOL:** datas de fonte secundária ou de vendedor.
 - **Danske:** "agir com um prompt" sugere mais que leitura; escopo não confirmado.
 - **Grasshopper "primeiro banco no diretório do Claude":** afirmação do próprio banco.

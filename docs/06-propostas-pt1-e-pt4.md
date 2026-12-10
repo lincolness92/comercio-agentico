@@ -2,6 +2,8 @@
 
 Trechos das propostas PT-1 e PT-4 de um conjunto de oito. As demais tratam de outros temas e ficaram de fora.
 
+> **Nota de 10/12/2026.** Revisão e atualização em [`09-revisao-e-atualizacao-2026-12-10.md`](09-revisao-e-atualizacao-2026-12-10.md). Os números soltos no texto (11, 11b, 11c, 12, 14, 16) são do estudo de origem: 11 = `01`, 11b = `02`, 11c = `03`, 12 = `04`, 16 = `05`, 14 = `06` (só PT-1 e PT-4). Já 07, 08, 09 e 13, quando citados como fonte, são arquivos do estudo de origem que não vieram para cá; não são os `07` e `08` desta pasta.
+
 ## PT-1. Consertar a fechadura que já existe (dados abertos) e criar a do consórcio
 
 - **Origem.** Tese do dono do estudo (fechadura, 02/12/2026; [`11`](01-banco-encontravel-por-agentes.md));
@@ -68,14 +70,14 @@ Trechos das propostas PT-1 e PT-4 de um conjunto de oito. As demais tratam de ou
   Negócios Digitais e Tecnologia (Marisa Reghini).
 - **Inteligência de Mercado faz sozinha.** (a) Rodar o script do Open Finance toda semana
   (`python3 dados-abertos/of_dados_abertos.py`) e publicar o placar BB contra os oito pares. (b) Rodar o
-  monitor de IA (`monitor-ia/`) toda semana: presença e posição do BB por produto. (c) Redigir a minuta da família
+  monitor de IA (`monitor/`) toda semana: presença e posição do BB por produto. (c) Redigir a minuta da família
   `opendata-consortium` (campos, enums, exemplos) para a área dona levar à convenção. (d) Comunicar o certificado
   vencido hoje, com o print do erro. (e) Implementar a checagem do item 6 no script (cruzar `of_q1` com o ranking do
   BCB) e publicar o resultado para os nove, o BB primeiro; é o protótipo que a área dona leva à convenção.
 - **Como medir.** Crédito com taxa: 36% → 100%. Famílias do grupo BB que respondem: Open Insurance 0 de 27 → 27 de 27.
   Famílias com problema de conformidade: 16 de 23 → 0. Registros reprovados na checagem do item 6, por instituição
   (BB primeiro; meta zero). Exatidão das condições do BB nas respostas dos assistentes
-  (amostra fixa de 42 pedidos, 3 assistentes). Presença do BB em 1º no consórcio: 13% (2 de 15, placar de 02/12/2026)
+  (amostra fixa de 42 pedidos, 3 assistentes; o placar de 02/12/2026 conta 39, porque deixa de fora os 3 que já citam o BB). Presença do BB em 1º no consórcio: 13% (2 de 15, placar de 02/12/2026)
   contra o consórcio de automóvel como controle.
 - **Regras e riscos.** Publicar a taxa praticada expõe onde o BB é caro (27º de 80 no pessoal; fim da fila em CDB; 12
   §3). O que se publica vira oferta (CDC, art. 30). Os itens 4 e 5 pedem parecer jurídico (informação, não
@@ -98,7 +100,7 @@ Trechos das propostas PT-1 e PT-4 de um conjunto de oito. As demais tratam de ou
   teste.
 - **Caso que funciona fora.** FINOS Common Controls for AI Services (Citi, BofA, Morgan Stanley, RBC e outros,
   24/06/2025). MAS: kit MindForge com 24 instituições (20/03/2026) e diretrizes finais de risco de IA (07/10/2026,
-  **não verificado** na fonte primária). AgentDojo: benchmark aberto de ataque e defesa por injeção de instrução
+  conferido em 10/12/2026 no [comunicado da MAS](https://www.mas.gov.sg/news/media-releases/2026/mas-sets-out-supervisory-expectations-on-responsible-ai-adoption-by-financial-institutions); valem a partir de 07/10/2027). AgentDojo: benchmark aberto de ataque e defesa por injeção de instrução
   (NeurIPS 2024). BBVA: "The Frame", marco comum para criar, implantar e governar agentes (06/10/2026).
 - **Premissas.**
   - **SA1** (= premissa da F10): um conjunto padrão de testes adversariais reduz a taxa de sucesso de ataques nos

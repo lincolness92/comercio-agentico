@@ -1,6 +1,6 @@
 # Comércio agêntico: o banco encontrável pela IA do cliente
 
-Material de estudo, de 28/11 a 02/12/2026, separado de um estudo maior sobre bancos. **Preliminar, feito só com
+Material de estudo, de 28/11 a 02/12/2026, revisado em 10/12/2026, separado de um estudo maior sobre bancos. **Preliminar, feito só com
 informação pública, e nada aqui é recomendação:** as propostas são condicionais e dizem de que premissas dependem.
 Afirmações de empresas são afirmações, não prova de resultado. Cada documento lista o que ficou sem verificar.
 
@@ -22,6 +22,7 @@ assistente não entra na resposta. Detalhe em [`docs/01`](docs/01-banco-encontra
 | [`docs/06-propostas-pt1-e-pt4.md`](docs/06-propostas-pt1-e-pt4.md) | Duas propostas: consertar os dados abertos e criar o formato do consórcio (PT-1); controles para agentes antes de tocarem dinheiro (PT-4) |
 | [`docs/07-ficha-pagamentos-agenticos.md`](docs/07-ficha-pagamentos-agenticos.md) | Ficha sobre pagamentos por agentes com Pix e cartão |
 | [`docs/08-perguntas-respondidas.md`](docs/08-perguntas-respondidas.md) | Nove perguntas respondidas, com números, fonte e confiança |
+| [`docs/09-revisao-e-atualizacao-2026-12-10.md`](docs/09-revisao-e-atualizacao-2026-12-10.md) | Revisão de 10/12/2026: o que mudou desde 02/12, 37 fatos conferidos, correções feitas e o que segue sem verificação. **Leia junto com os outros** |
 | [`monitor/`](monitor/) | Monitor de recomendação por IA: 42 perguntas de cliente feitas a assistentes, e a contagem de quem eles citam e recomendam. Placar em [`monitor/out/relatorio.md`](monitor/out/relatorio.md) |
 | [`dados-abertos/`](dados-abertos/) | Script e tabelas do teste das APIs de dados abertos do Open Finance |
 | [`tests/`](tests/) | Testes sem rede dos comandos do monitor |

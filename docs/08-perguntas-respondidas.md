@@ -2,6 +2,8 @@
 
 Seleção de um conjunto de 36 perguntas. Cada resposta traz os números, a fonte e a confiança.
 
+> **Nota de 10/12/2026.** Revisão e atualização em [`09-revisao-e-atualizacao-2026-12-10.md`](09-revisao-e-atualizacao-2026-12-10.md). Os números soltos no texto (11, 11b, 11c, 12, 14, 16) são do estudo de origem: 11 = `01`, 11b = `02`, 11c = `03`, 12 = `04`, 16 = `05`, 14 = `06` (só PT-1 e PT-4). Já 07, 08, 09 e 13, quando citados como fonte, são arquivos do estudo de origem que não vieram para cá; não são os `07` e `08` desta pasta. Os caminhos `bb/...` em **secoes** e `fontes/citacoes_video.md` também são do estudo de origem.
+
 ## Q08. Como o BB está em relação ao uso de tecnologia de fronteira nos mercados em que atua?
 
 **resposta_curta:** Na adoção declarada, no nível dos grandes brasileiros: mais de 1.000 modelos de IA, app com assistente, um modelo fundacional de fraude (Guardiã), agentes no câmbio. No resultado, atrás onde a tecnologia de risco deveria fazer diferença: agro e PF. Sem evidência no núcleo e no governo (09 §4).
@@ -125,7 +127,7 @@ Só 12% dos casos rastreados pelo Evident divulgam efeito em KPI (out/2026).
 
 **o_que_eu_proporia:** PT-1 (consertar a fechadura que já existe e criar o formato de consórcio), fase 0 da PC-13. Premissas OF1, OF2 e AG-PF1: não testadas. Medir: crédito com taxa de 36% para 100%; famílias do grupo BB no ar de 0 para 27.
 
-**primeiro_passo_90_dias:** Renovar o certificado da Brasilseg, preencher as 23 taxas zeradas e rodar o script de dados abertos toda semana (analises/of_dados_abertos.py).
+**primeiro_passo_90_dias:** Renovar o certificado da Brasilseg, preencher as 23 taxas zeradas e rodar o script de dados abertos toda semana (`dados-abertos/of_dados_abertos.py`).
 
 **secoes:** ["bb/12-open-finance-dados-abertos#resumo", "bb/12-open-finance-dados-abertos#3-bb-contra-os-pares", "bb/12-open-finance-dados-abertos#7-o-que-o-bb-poderia-fazer-em-90-dias-insumo-para-a-pc-13", "bb/09-bb-fronteira-por-mercado#m5-pagamentos-antifraude-open-finance-e-captacao", "bb/14-propostas-tecnologicas#pt-1-consertar-a-fechadura-que-ja-existe-dados-abertos-e-criar-a-do-consorcio", "bb/cit-v-051"]
 
@@ -277,7 +279,7 @@ Só 12% dos casos rastreados pelo Evident divulgam efeito em KPI (out/2026).
 
 **Fonte única dos números.** `numeros.json`, gerado por `numeros.py`.
 
-**numeros:** [{"valor": "13%; 43%", "o_que_e": "corte do erro da ponte nacional (1 e 2 meses; ponderado pela carteira, 1 mês)", "fonte": "07-plano-v1.md PC-1 e §3.2", "data": "origem 09/2026"}, {"valor": "117", "o_que_e": "respostas no placar do monitor de IA", "fonte": "monitor-ia/out/relatorio.md", "data": "02/12/2026 12:36 UTC"}, {"valor": "13% (2 de 15)", "o_que_e": "BB em 1º no consórcio nas respostas dos assistentes", "fonte": "monitor-ia/out/relatorio.md; 14-propostas-tecnologicas.md PT-1", "data": "02/12/2026"}, {"valor": "11% (2 de 18)", "o_que_e": "BB em 1º em seguro, só nos pedidos do agro", "fonte": "monitor-ia/out/relatorio.md", "data": "02/12/2026"}, {"valor": "12,6% (12,1–16,0)", "o_que_e": "previsão de inadimplência rural +90 de GO para 09/2027 (p10–p90)", "fonte": "07-plano-v1.md §3.2", "data": "origem 09/2026"}]
+**numeros:** [{"valor": "13%; 43%", "o_que_e": "corte do erro da ponte nacional (1 e 2 meses; ponderado pela carteira, 1 mês)", "fonte": "07-plano-v1.md PC-1 e §3.2", "data": "origem 09/2026"}, {"valor": "117", "o_que_e": "respostas no placar do monitor de IA", "fonte": "monitor/out/relatorio.md", "data": "02/12/2026 12:36 UTC"}, {"valor": "13% (2 de 15)", "o_que_e": "BB em 1º no consórcio nas respostas dos assistentes", "fonte": "monitor/out/relatorio.md; 14-propostas-tecnologicas.md PT-1", "data": "02/12/2026"}, {"valor": "11% (2 de 18)", "o_que_e": "BB em 1º em seguro, só nos pedidos do agro", "fonte": "monitor/out/relatorio.md", "data": "02/12/2026"}, {"valor": "12,6% (12,1–16,0)", "o_que_e": "previsão de inadimplência rural +90 de GO para 09/2027 (p10–p90)", "fonte": "07-plano-v1.md §3.2", "data": "origem 09/2026"}]
 
 **confianca:** alta: tudo está no repositório e roda de novo. O monitor de IA usa modelos abertos pela API, sem busca na web: é aproximação.
 

@@ -195,7 +195,7 @@
   ],
   "confianca": "alta nos dados abertos (coleta própria de 02/12/2026, script reprodutível); baixa no uso interno do BB (sem métrica publicada).",
   "o_que_eu_proporia": "PT-1 (consertar a fechadura que já existe e criar o formato de consórcio), fase 0 da PC-13. Premissas OF1, OF2 e AG-PF1: não testadas. Medir: crédito com taxa de 36% para 100%; famílias do grupo BB no ar de 0 para 27.",
-  "primeiro_passo_90_dias": "Renovar o certificado da Brasilseg, preencher as 23 taxas zeradas e rodar o script de dados abertos toda semana (analises/of_dados_abertos.py).",
+  "primeiro_passo_90_dias": "Renovar o certificado da Brasilseg, preencher as 23 taxas zeradas e rodar o script de dados abertos toda semana (dados-abertos/of_dados_abertos.py).",
   "secoes": [
    "bb/12-open-finance-dados-abertos#resumo",
    "bb/12-open-finance-dados-abertos#3-bb-contra-os-pares",
@@ -429,19 +429,19 @@
    {
     "valor": "117",
     "o_que_e": "respostas no placar do monitor de IA",
-    "fonte": "monitor-ia/out/relatorio.md",
+    "fonte": "monitor/out/relatorio.md",
     "data": "02/12/2026 12:36 UTC"
    },
    {
     "valor": "13% (2 de 15)",
     "o_que_e": "BB em 1º no consórcio nas respostas dos assistentes",
-    "fonte": "monitor-ia/out/relatorio.md; 14-propostas-tecnologicas.md PT-1",
+    "fonte": "monitor/out/relatorio.md; 14-propostas-tecnologicas.md PT-1",
     "data": "02/12/2026"
    },
    {
     "valor": "11% (2 de 18)",
     "o_que_e": "BB em 1º em seguro, só nos pedidos do agro",
-    "fonte": "monitor-ia/out/relatorio.md",
+    "fonte": "monitor/out/relatorio.md",
     "data": "02/12/2026"
    },
    {
