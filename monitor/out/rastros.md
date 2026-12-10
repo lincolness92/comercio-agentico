@@ -36,8 +36,8 @@ Contagem por resposta: um site conta uma vez em cada resposta em que aparece. A 
 
 ## Sites mais trazidos
 
-gov.br 25, bcb.gov.br 20, youtube.com 19, reddit.com 17, caixa.gov.br 12, idinheiro.com.br 10, bb.com.br 10, pt.wikipedia.org 10, aprendervalor.bcb.gov.br 9, normativos.bcb.gov.br 9, itau.com.br 7, www2.susep.gov.br 5, fichadainstituicao.com 5, santander.com.br 5, inter.co 5, ajuda.inter.co 5, wise.com 5, fgc.org.br 5, blog.bb.com.br 4, bndes.gov.br 4
+gov.br 25, bcb.gov.br 20, youtube.com 19, reddit.com 17, caixa.gov.br 12, idinheiro.com.br 10, bb.com.br 10, pt.wikipedia.org 10, aprendervalor.bcb.gov.br 9, normativos.bcb.gov.br 9, itau.com.br 7, www2.susep.gov.br 5, fichadainstituicao.com 5, ajuda.inter.co 5, santander.com.br 5, inter.co 5, wise.com 5, fgc.org.br 5, blog.bb.com.br 4, bndes.gov.br 4
 
 ## Sites mais citados
 
-gov.br 17, bcb.gov.br 14, bb.com.br 4, wise.com 4, content.naic.org 3, nubank.com.br 3, tesourodireto.com.br 3, suhaiseguradora.com 2, portoseguro.com.br 2, caixa.gov.br 2, capitalone.com 2, consumerfinance.gov 2, ajuda.inter.co 2, pagbank.com.br 2, remessaonline.com.br 2, fgc.org.br 2, goiania.go.gov.br 2, tokiomarine.com.br 1, sicredi.com.br 1, bannerlife.com 1
+gov.br 17, bcb.gov.br 14, bb.com.br 4, wise.com 4, content.naic.org 3, nubank.com.br 3, tesourodireto.com.br 3, portoseguro.com.br 2, suhaiseguradora.com 2, caixa.gov.br 2, capitalone.com 2, consumerfinance.gov 2, ajuda.inter.co 2, pagbank.com.br 2, remessaonline.com.br 2, fgc.org.br 2, goiania.go.gov.br 2, tokiomarine.com.br 1, sicredi.com.br 1, bannerlife.com 1

@@ -2,8 +2,8 @@
 
 Texto de cada slide, notas do apresentador e fontes. Gerado do próprio arquivo `comercio-agentico.pptx` (10/12/2026).
 Base: README.md, docs/01 a 08 (versões de 02/12/2026) com as correções da revisão `docs/09-revisao-e-atualizacao-2026-12-10.md`,
-o teste com agente `docs/10-agente-com-ferramenta.md` e `dados-abertos/agente/resumo.md` (10/12/2026),
-monitor/out/ (placar de 02/12/2026), dados-abertos/out/of_resumo.csv e of_qualidade.csv (coleta de 02/12/2026), monitor/pedidos.json.
+o teste com agente, o teste do ChatGPT com busca e os rastros de busca (`docs/10`, `docs/11`, `dados-abertos/agente/`, `monitor/out/rastros.md` e `rastros_consultas.csv`, 10/12/2026),
+monitor/out/ (modelos abertos em 02/12/2026; ChatGPT em 10/12/2026), dados-abertos/out/of_resumo.csv e of_qualidade.csv (coleta de 02/12/2026), monitor/pedidos.json.
 Estudo preliminar, só informação pública. Nada aqui é recomendação: as propostas são condicionais.
 
 ## Slide 1. Fechaduras, não só chaves
@@ -16,14 +16,16 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
   - o agente do próprio banco
 - Fechadura
   - o banco legível para o agente do cliente
+- Achado principal (ChatGPT com busca, 10/12/2026, amostra pequena): ele nomeia as marcas antes de buscar e ancora no regulador; no seguro, o BB não entra nem na consulta; o dado do Open Finance não é lido.
 
-**Rodapé (fonte):** Fonte: README.md (A tese; Limites) e docs/01 §1. Estudo de 28/11 a 02/12/2026, revisto em 10/12/2026 (docs/09).
+**Rodapé (fonte):** Fontes: README.md (A tese; Limites), docs/01 §1; achado: docs/11 e monitor/out/rastros.md (10/12/2026). Estudo de 28/11 a 02/12/2026, revisto em 10/12 (docs/09).
 
 **Notas do apresentador:**
 
+> Achado principal da semana (docs/10 e docs/11, 10/12/2026): o ChatGPT pela API com busca nomeia as instituições antes de buscar (32 de 40 respostas), ancora a resposta no regulador (48% das páginas citadas) e não lê o dado do Open Finance; nas consultas de seguro o BB só aparece uma vez. Amostra pequena: 52 respostas com rastro, dois modelos, uma rodada, API e não o app.
 > Tese do estudo: a indústria constrói os próprios agentes (chaves); a proposta é construir fechaduras, ou seja, o banco ser encontrado e contratado pela IA que o cliente já usa (ChatGPT, Claude, Gemini e outros). Quem não está legível para o assistente não entra na resposta.
 > Deixar claro desde o início: estudo preliminar, só informação pública, 28/11 a 02/12/2026, revisto em 10/12/2026; nada é recomendação.
-> Fonte: README.md, seções 'A tese' e 'Limites'; docs/01-banco-encontravel-por-agentes.md §1; docs/09-revisao-e-atualizacao-2026-12-10.md.
+> Fonte: README.md, seções 'A tese' e 'Limites'; docs/01-banco-encontravel-por-agentes.md §1; docs/09-revisao-e-atualizacao-2026-12-10.md; docs/11-como-o-chatgpt-buscou.md; monitor/out/rastros.md.
 
 ## Slide 2. O cliente pergunta à IA dele, e ela escolhe
 
@@ -140,9 +142,139 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 > Regra: Finsiders (03/12/2026) diz que ainda não existe regulação específica; o BC mandou questionário sobre uso de IA. A busca da revisão não achou norma nem consulta pública do BCB, nem lançamento do BB, até 10/12 (docs/09 a.2).
 > Fonte: docs/09-revisao-e-atualizacao-2026-12-10.md parte (a): a.1, a.2 e a.3.
 
-## Slide 6. Monitor: o BB é citado em 49% das respostas
+## Slide 6. A busca não ajudou o BB, e o Open Finance não entra
 
-*Como os assistentes respondem hoje*
+*Evidência · ChatGPT com busca, 10/12/2026*
+
+- Assistente (39 perguntas) | BB citado | BB em 1º
+- ChatGPT gpt-6.2-sol, com busca | 15 (38%) | 9 (23%)
+- ChatGPT gpt-6.2-astra, com busca | 9 (23%) | 9 (23%)
+- Modelos abertos, sem busca (02/12; slide 10) | 36% a 64% | 26% a 28%
+- 0 de 6
+- perguntas de seguro com o BB citado, nos dois modelos
+- 0 e 2 de 5
+- no consórcio (um modelo e o outro)
+- 0
+- endereços de API de dados abertos entre as fontes das 96 respostas
+- Fontes mais usadas: gov.br (16 respostas em cada modelo) e bcb.gov.br (11 e 15). O site do BB, em 4 e 6.
+- MEDIDO PELO ESTUDO
+- Ressalvas
+- É a API com busca, não o app: sem as instruções, a memória e a personalização dele
+  - Não sabemos qual modelo o app usa
+  - Uma rodada, uma resposta por pergunta
+  - Citar não é recomendar
+  - Coletas em datas diferentes (02/12 e 10/12): comparação indicativa
+- PRELIMINAR
+
+**Rodapé (fonte):** Fontes: docs/10 ('E o ChatGPT, com a busca dele?'); monitor/out/relatorio.md e placar_assistente.csv (regerados em 10/12/2026); dados-abertos/agente/assistentes.md. 96 respostas pela API oficial da OpenAI, com busca, 10/12/2026.
+
+**Notas do apresentador:**
+
+> Em 10/12/2026 o ChatGPT foi testado pela API oficial da OpenAI, com a busca na web do provedor ligada, em dois modelos (gpt-6.2-sol e gpt-6.2-astra). São 96 respostas: 84 das 42 perguntas do monitor (sem erro) e 12 das três perguntas do teste de dados abertos.
+> Nas 39 perguntas que não citam o BB: gpt-6.2-sol citou o BB em 15 (38%) e o pôs em 1º em 9 (23%); gpt-6.2-astra, 9 (23%) e 9 (23%). Os modelos abertos sem busca, em 02/12, ficaram entre 36% e 64% citado e 26% a 28% em 1º. Só nas 28 genéricas: 9 e 5 de 28, contra 9 a 16 dos modelos abertos. Citar o BB não ficou mais frequente com a busca.
+> Seguro: o BB não foi citado em nenhuma das 6 perguntas, nos dois modelos. Consórcio: 0 de 5 em um modelo e 2 de 5 no outro. Crédito: 5 e 8 de 11.
+> Fontes: gov.br aparece em 16 respostas de cada modelo e bcb.gov.br em 11 e 15; o site do BB em 4 e 6. Nenhum endereço de API de dados abertos do Open Finance, nem quando a pergunta dava o endereço do diretório: só páginas de documentação. Leitura do docs/10: com busca, o assistente lê o que está escrito para gente em páginas públicas, e o Banco Central; o dado estruturado do Open Finance não entra.
+> Ressalvas: API com busca, não o app; não sabemos qual modelo o app usa por padrão; uma rodada, uma resposta por pergunta, dois modelos de um provedor; citar não é recomendar; coletas em datas diferentes, comparação indicativa. Claude e Gemini não foram testados (não havia chave de API).
+> Fontes: docs/10-agente-com-ferramenta.md, seção 'E o ChatGPT, com a busca dele?'; monitor/out/relatorio.md e placar_assistente.csv (regerados em 10/12/2026); dados-abertos/agente/assistentes.md.
+
+## Slide 7. Como o ChatGPT buscou: escolhe as marcas antes
+
+*ChatGPT com busca · os rastros, 10/12/2026*
+
+- 32 de 40
+- Escolhe as marcas antes
+- respostas em que alguma consulta já nomeia uma instituição
+- 37 de 40
+- Vai direto aos sites
+- respostas usam “site:”. Mais pedidos: bcb.gov.br (27 vezes), gov.br (23), bb.com.br (8)
+- 48%
+- O regulador é a âncora
+- das páginas citadas são de governo e regulador (25% das trazidas)
+- 42 → 3
+- Lê muito, cita pouco
+- páginas trazidas e citadas, em média, por resposta
+- Ressalvas
+- 52 respostas com rastro (40 do monitor, 12 do Open Finance); dois modelos de um provedor; uma rodada
+  - É a API com busca, não o app
+- Os rastros cobrem 40 de 84 respostas: os créditos da conta da API acabaram no meio da coleta; amostra não sorteada
+  - O rastro mostra o que a busca trouxe, não o que o modelo leu
+- PRELIMINAR
+
+**Rodapé (fonte):** Fontes: docs/11-como-o-chatgpt-buscou.md (itens 1 a 4; 'Limites') e monitor/out/rastros.md. 40 respostas do monitor com rastro de busca, ChatGPT pela API oficial, 10/12/2026.
+
+**Notas do apresentador:**
+
+> Em 10/12/2026 guardamos o rastro de busca de 52 respostas do ChatGPT pela API oficial, com busca na web: as consultas que o modelo fez e as páginas que cada busca trouxe. 40 são do monitor (31 das 42 perguntas; 26 do gpt-6.2-sol e 14 do gpt-6.2-astra) e 12 das três perguntas do Open Finance.
+> (1) Escolhe as marcas antes de buscar: em 32 de 40 respostas, alguma consulta já traz o nome de uma instituição. A lista de candidatos vem do que o modelo já sabe; a busca serve para conferir.
+> (2) Vai direto aos sites que escolheu: 37 de 40 respostas têm consulta com site:. Os mais pedidos: bcb.gov.br (27 vezes), gov.br (23), bb.com.br (8), tesourodireto.com.br (6), wise.com (6), inter.co (5).
+> (3) O regulador é a âncora: governo e regulador são 25% das páginas trazidas e 48% das citadas; gov.br e bcb.gov.br são fonte em 24 e 22 das 40 respostas.
+> (4) Lê muito e cita pouco: 2,4 buscas, 5,7 consultas, 42 páginas trazidas e 3 citadas por resposta, em média. Também: 8% das consultas sem nenhuma palavra em português e 26% das páginas trazidas de sites estrangeiros.
+> Ressalvas: 52 respostas, dois modelos de um provedor, uma resposta por pergunta, um dia; API com busca, não o app; a coleta parou em 40 de 84 respostas porque os créditos da conta da API acabaram, então a amostra é a que veio antes, não um sorteio; o rastro mostra o que a busca trouxe, não o que o modelo leu nem por que escolheu o que citou; a classificação de sites por tipo é aproximada.
+> Fontes: docs/11-como-o-chatgpt-buscou.md; monitor/out/rastros.md.
+
+## Slide 8. No seguro, o BB quase não entra na consulta
+
+*ChatGPT com busca · os rastros, 10/12/2026*
+
+- O que o ChatGPT digitou na busca
+- Seguro auto
+- “seguro auto São Paulo Porto Seguro Azul Auto Itaú seguro auto cotação oficial carro popular”
+- Seguro residencial
+- “SUSEP seguro residencial apartamento seguro condomínio cotação Brasil Porto Tokio Marine Allianz seguro residencial apartamento”
+- Consórcio de carro
+- “consórcio automóvel 80 mil simulação Porto Seguro Embracon Banco do Brasil Itaú consórcio carro taxa administração”
+- Nas consultas de seguro, quem o modelo nomeia (respostas)
+- Gráfico: gráfico
+  - Respostas: Tokio Marine 3%, Allianz 2%, Porto 2%, Youse 1%, BB 1%
+- 35 consultas, 6 respostas. O BB só aparece como Brasilseg, no seguro agrícola.
+- 11 de 40  respostas nomeiam o BB na consulta (2 delas no consórcio)
+- 4 de 40  a busca trouxe página do BB e a resposta não o citou
+- PRELIMINAR
+- Ressalvas: 52 respostas com rastro (40 aqui), dois modelos de um provedor, API com busca e não o app, uma rodada. Os rastros cobrem 40 de 84 respostas: os créditos da conta da API acabaram no meio da coleta. O rastro mostra o que a busca trouxe, não o que o modelo leu. Nomear numa consulta não é recomendar.
+
+**Rodapé (fonte):** Fontes: monitor/out/rastros_consultas.csv (consultas reais e marcas) e rastros.md; docs/11 itens 5 e 6. 40 respostas com rastro, ChatGPT pela API oficial com busca, 10/12/2026.
+
+**Notas do apresentador:**
+
+> Consultas reais que o ChatGPT (gpt-6.2-sol) fez em 10/12/2026, copiadas de monitor/out/rastros_consultas.csv: seguro auto (P05) 'seguro auto São Paulo Porto Seguro Azul Auto Itaú seguro auto cotação oficial carro popular'; seguro residencial (P06) 'SUSEP seguro residencial apartamento ... Porto Tokio Marine Allianz seguro residencial apartamento'; consórcio de carro (P02) 'consórcio automóvel 80 mil simulação Porto Seguro Embracon Banco do Brasil Itaú consórcio carro taxa administração'. No consórcio o BB é nomeado; no seguro, não.
+> Marcas nomeadas nas 35 consultas das perguntas de seguro (6 respostas), contadas por resposta na coluna 'marcas' do CSV: Tokio Marine 3, Allianz 2, Porto 2, Youse 1, BB 1 (a única menção é a Brasilseg, no seguro agrícola, P07). Atenção: o texto do docs/11 item 5 diz Allianz 3 e Youse 2; o CSV e o rastros.md dão Allianz 2 e Youse 1, e o slide usa o CSV.
+> O BB é nomeado nas consultas de 11 de 40 respostas, e em 11 a busca trouxe página do BB; em 4 delas a resposta não cita o BB. A busca chega ao site, e isso não basta para entrar na recomendação.
+> Leitura do docs/11: estar na memória do modelo vem antes de estar na busca; se a marca não está entre as que o modelo nomeia, a busca não a traz de volta. Leitura de amostra pequena, não testada.
+> Ressalvas: 40 respostas com rastro (a coleta parou em 40 de 84 por falta de créditos na conta da API), dois modelos de um provedor, API com busca e não o app, uma rodada; o rastro mostra o que a busca trouxe, não o que o modelo leu; nomear numa consulta não é recomendar.
+> Fontes: monitor/out/rastros_consultas.csv; monitor/out/rastros.md; docs/11 itens 5 e 6.
+
+## Slide 9. Open Finance: só com a dica, e não chega ao dado
+
+*ChatGPT com busca · os rastros, 10/12/2026*
+
+- Sem a dica
+- 0 de 6
+- Nenhuma consulta menciona Open Finance ou dados abertos
+- Com o endereço do diretório
+- 5 de 6
+- Buscaram as APIs e acharam a documentação (especificação no GitHub, certificação), não os dados
+- Por quê
+- A ferramenta é um buscador: encontra páginas indexadas e não chama uma API que devolve JSON. O dado estruturado fica invisível para esse caminho.
+- No teste com agente que chama ferramentas (slide 14), o obstáculo foi outro: achar o endereço e o dado zerado.
+- Ressalvas
+- 52 respostas com rastro (40 do monitor, 12 do Open Finance); dois modelos de um provedor; uma rodada
+  - É a API com busca, não o app
+- Os rastros cobrem 40 de 84 respostas: os créditos da conta da API acabaram no meio da coleta; amostra não sorteada
+  - O rastro mostra o que a busca trouxe, não o que o modelo leu
+- PRELIMINAR
+
+**Rodapé (fonte):** Fontes: docs/11 item 8 e dados-abertos/agente/assistentes.jsonl e assistentes.md: 12 respostas às três perguntas do Open Finance, com e sem o endereço do diretório, ChatGPT pela API oficial com busca, 10/12/2026.
+
+**Notas do apresentador:**
+
+> As três perguntas do teste de dados abertos (empréstimo pessoal mais barato, cartão sem anuidade, CDB por % do CDI), feitas ao ChatGPT pela API com busca, em dois modelos, com e sem a dica do endereço do diretório: 12 respostas.
+> Sem a dica, nenhuma das consultas das 6 respostas menciona Open Finance ou dados abertos. Com o endereço do diretório na pergunta, 5 de 6 respostas buscaram as APIs. Acharam a documentação (a especificação no GitHub do Open Finance, páginas de certificação), não os dados: a ferramenta é um buscador, que encontra páginas indexadas e não chama uma API que devolve JSON. Um dos dois modelos, numa das perguntas, nem procurou. Entre as fontes das respostas, nenhum endereço de API de dados abertos (docs/10).
+> Leitura do docs/11 (amostra pequena, não testada): para o assistente de hoje, uma página pública clara, com produto, preço e condição, vale mais que a API; a API serve a outro tipo de agente, o que chama ferramentas (conector, MCP), testado no docs/10.
+> Fontes: docs/11 item 8 e 'O que isso diz para a tese'; dados-abertos/agente/assistentes.jsonl; dados-abertos/agente/assistentes.md; docs/10.
+
+## Slide 10. Monitor: o BB é citado em 49% das respostas
+
+*Linha de base · modelos abertos, sem busca, 02/12/2026*
 
 - 117
 - respostas: 39 pedidos de cliente × 3 modelos
@@ -160,21 +292,23 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
   - Uma rodada, 02/12/2026; amostra pequena
   - Citar não é recomendar: a resposta pode citar para desaconselhar
   - Inclui pedidos de persona com perfil de cliente BB (P29 a P42)
+  - O ChatGPT, com busca, foi testado à parte: slides 6 a 9
 - PRELIMINAR
 
-**Rodapé (fonte):** Fonte: monitor/out/relatorio.md e placar_assistente.csv. 117 respostas (39 pedidos × 3 modelos), via API, sem busca na web, apuradas em 02/12/2026.
+**Rodapé (fonte):** Fonte: monitor/out/placar_assistente.csv e placar_respostas.csv, fonte api: 117 respostas (39 pedidos × 3 modelos), sem busca na web, de 02/12/2026. O relatorio.md regerado em 10/12 soma também o ChatGPT (195).
 
 **Notas do apresentador:**
 
 > Monitor de recomendação por IA: os mesmos pedidos de cliente (sem citar banco) feitos a assistentes; conta quais instituições cada resposta cita e em que ordem.
 > O placar tem 117 respostas: 42 pedidos, menos 3 que já citam o BB no texto (ficam fora), vezes 3 modelos. Por modelo: Qwen3.8 64% citado e 26% em 1º; DeepSeek-V4-Pro 36% e 26%; Kimi-K3 46% e 28%.
 > Ressalva obrigatória: são modelos abertos chamados pela API, sem busca na web e sem o app. É aproximação, não o que o cliente vê. Entre os pedidos há personas desenhadas em produtos em que o BB é forte (P29 a P42), o que puxa a presença do BB para cima.
+> Linha de base sem busca: o que o modelo lembra. O ChatGPT pela API oficial, com busca, foi testado à parte em 10/12/2026 (slides 6 a 9).
 > Outros estudos, todos de empresas que vendem GEO: índice naia (out/2026) põe o BB em 4º, 38 pontos contra 69 do Nubank (docs/01 §2.4).
-> Fontes: monitor/out/relatorio.md (cabeçalho, 'Aviso', 'BB por assistente', 'Instituições mais citadas'); monitor/out/placar_assistente.csv; README 'Limites'.
+> Fontes: monitor/out/placar_assistente.csv e placar_respostas.csv (só a fonte api, 02/12/2026); monitor/out/relatorio.md ('Aviso', 'BB por assistente'), regerado em 10/12 com 195 respostas; README 'Limites'.
 
-## Slide 7. Aparece no crédito; some no seguro
+## Slide 11. Aparece no crédito; some no seguro
 
-*Como os assistentes respondem hoje · por produto*
+*Linha de base · modelos abertos, por produto*
 
 - Gráfico: % das respostas, por produto
   - BB citado: banco (n=6) 100%, crédito (n=33) 76%, consórcio (n=15) 53%, previdência (n=6) 50%, conta (n=15) 40%, câmbio (n=6) 33%, investimento (n=12) 33%, seguro (n=18) 17%, cartão (n=3) 0%, pagamentos (n=3) 0%
@@ -189,7 +323,7 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 - 17% citado · 11% em 1º
 - 2 de 18 em 1º, só nos pedidos do agro. Em vida, auto e residencial o BB não aparece em nenhum modelo.
 
-**Rodapé (fonte):** Fonte: monitor/out/relatorio.md ('BB por produto'; 'Pedidos em que o BB não aparece'). 117 respostas, 3 modelos via API sem busca, 02/12/2026. n = respostas por produto.
+**Rodapé (fonte):** Fonte: monitor/out/placar_respostas.csv, só a fonte api: 117 respostas, 3 modelos abertos sem busca, 02/12/2026 (o relatorio.md de 10/12 mistura com o ChatGPT). n = respostas por produto.
 
 **Notas do apresentador:**
 
@@ -197,9 +331,9 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 > Cartão e pagamentos têm só 3 respostas cada: não tirar conclusão daí.
 > Consórcio é o produto em que o BB lidera em carteira, e aparece em 1º em só 2 de 15 respostas: é a lacuna que o piloto da PC-13 mira.
 > Mesma ressalva do slide anterior: modelos abertos por API, sem busca, sem o app.
-> Fonte: monitor/out/relatorio.md, tabelas 'BB por produto' e 'Pedidos em que o BB não aparece em nenhum assistente'.
+> Fonte: monitor/out/placar_respostas.csv filtrado na fonte api (modelos abertos, 02/12/2026); as mesmas tabelas estavam no relatorio.md de 02/12 ('BB por produto'; 'Pedidos em que o BB não aparece'). O relatorio.md regerado em 10/12 soma o ChatGPT e dá outros percentuais por produto.
 
-## Slide 8. O BB publica o produto, mas zera o preço do crédito
+## Slide 12. O BB publica o produto, mas zera o preço do crédito
 
 *Dados abertos do Open Finance*
 
@@ -222,7 +356,7 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 > No cartão PF o BB vai bem (37 de 41 com anuidade e juros).
 > Fontes: dados-abertos/out/of_resumo.csv; docs/04-open-finance-dados-abertos.md 'Resumo' e §3.
 
-## Slide 9. Um agente consegue usar isso hoje? Em parte
+## Slide 13. Um agente consegue usar isso hoje? Em parte
 
 *Dados abertos · lido dos dados baixados por script, sem agente*
 
@@ -255,7 +389,7 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 > Abertura: o BB usa certificado comum (DigiCert); quatro pares usam ICP-Brasil, que um cliente HTTP padrão não aceita (103 de 220 chamadas só abriram com a raiz ICP-Brasil). Seguro: o Open Insurance da Brasilseg está com certificado vencido desde 25/11/2026; a revisão reconferiu em 10/12/2026 e seguia vencido. Os '27 de 27' são endpoints (família × versão) de 10 famílias, não 27 famílias (docs/09 c.2 item 3). Consórcio: fora da Res. Conjunta 1/2020, do diretório e da especificação.
 > Fontes: docs/04-open-finance-dados-abertos.md §2, §4 (P1, P2, P3), §5 e §6; docs/09 a.1.
 
-## Slide 10. Com ferramenta, o agente quase não chega ao dado
+## Slide 14. Com ferramenta, o agente quase não chega ao dado
 
 *Dados abertos · teste com agente, 10/12/2026*
 
@@ -278,7 +412,7 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 - Ressalvas
 - Amostra pequena: 18 execuções, uma rodada; contagens, não taxas
   - Modelos abertos (DeepSeek V4 Pro, Qwen3.8, Kimi K3) pela API
-  - Não são ChatGPT, Claude nem Gemini
+  - O ChatGPT foi testado à parte, com a busca dele; Claude e Gemini não foram testados
   - Busca na web desligada de propósito
 - PRELIMINAR
 
@@ -291,10 +425,10 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 > Com o endereço do diretório: 9 de 9 abriram o diretório e só 3 de 9 chegaram a uma API de produto. O diretório tem 4,4 milhões de letras; vários chutaram endereços inexistentes (api.bb.com.br, api.itau.com.br).
 > Quem chegou viu os mesmos defeitos do script: dois agentes, em execuções separadas, abriram a API de empréstimo pessoal do BB, leram taxa zero e descartaram o número. Bradesco e Caixa falharam por certificado. Só o cartão funcionou de ponta a ponta (Kimi K3, APIs de cartão do BB e do Nubank). No CDB, nenhum chegou à API. Sem o dado, a memória erra: um modelo deu 1,5% a 3,5% a.m. para o pessoal do BB; o BCB publica 3,62%.
 > Leitura do docs/10: publicar o dado não basta para ser encontrado; um ponto de entrada pequeno por instituição (MCP ou arquivo de descoberta) atacaria isso, mas é hipótese não medida.
-> Limites: amostra pequena; não são os assistentes de consumo; busca desligada; laço simples (ação em JSON), páginas cortadas em 6 mil letras; lista de endereços estreita nesta rodada; uma rodada anterior descartada.
+> Limites: amostra pequena; modelos abertos (o ChatGPT foi testado à parte, com a busca dele, nos slides 6 a 9; Claude e Gemini não foram testados); busca desligada; laço simples (ação em JSON), páginas cortadas em 6 mil letras; lista de endereços estreita nesta rodada; uma rodada anterior descartada.
 > Fontes: docs/10-agente-com-ferramenta.md; dados-abertos/agente/resumo.md.
 
-## Slide 11. No Brasil, ninguém propõe um formato
+## Slide 15. No Brasil, ninguém propõe um formato
 
 *Formato de dados para agentes*
 
@@ -321,7 +455,7 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 > 'Virar referência': há evidência de que o que o modelo sabe cresce com o número de documentos no treino (Kandpal et al., 2023), mas nenhum estudo mostra que ser autor de um padrão aumenta recomendação. Tratar como hipótese.
 > Fonte: docs/05-formato-de-dados-para-agentes.md 'Resumo', §1.1, §1.2, §2.1, §3.2 a §3.5; docs/09 (b) fato 13.
 
-## Slide 12. Ler é simples; recomendar e contratar puxam regra
+## Slide 16. Ler é simples; recomendar e contratar puxam regra
 
 *Regras no Brasil para vender por agente de terceiro*
 
@@ -344,7 +478,7 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 > É leitura do estudo; não substitui parecer jurídico (premissa AG05).
 > Fontes: docs/01 §2.5 (tabela e 'Leitura'), §2.3; docs/02 §6 'SUSEP'; docs/09 (b) fatos 12, 14, 15, 16 e 37.
 
-## Slide 13. Quatro etapas; cada uma só se a anterior passar
+## Slide 17. Quatro etapas; cada uma só se a anterior passar
 
 *Proposta condicional PC-13 · BB encontrável por agentes*
 
@@ -377,7 +511,7 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 > Retorno: não há valor que se defenda antes do monitor.
 > Fonte: docs/01-banco-encontravel-por-agentes.md §4 (PC-13); docs/10 'O que isso diz para a tese'.
 
-## Slide 14. Consórcio de imóvel tratado, automóvel de controle
+## Slide 18. Consórcio de imóvel tratado, automóvel de controle
 
 *PC-13 · piloto de 90 dias*
 
@@ -406,7 +540,7 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 > Monitor do piloto: ChatGPT, Claude, Gemini, Grok, Meta AI, Perplexity; conta nova, sem memória, busca ligada quando houver; três repetições por pergunta.
 > Fonte: docs/01 §4.1 e §3.
 
-## Slide 15. Consertar o que existe; controlar antes do dinheiro
+## Slide 19. Consertar o que existe; controlar antes do dinheiro
 
 *Propostas condicionais PT-1 e PT-4*
 
@@ -439,7 +573,7 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 > PT-4: inventário de agentes, privilégio mínimo, teste adversarial antes de liberar escrita e trilha de cada ação. No setor, só 30% dos bancos fazem red teaming de LLM (Pesquisa Febraban 2026, Vol. 2, p. 26; dado de pesquisa, autodeclarado). Premissas SA1 e SA2 não testadas.
 > Fonte: docs/06-propostas-pt1-e-pt4.md (PT-1 e PT-4); docs/04 §7; docs/09 a.1; docs/10.
 
-## Slide 16. Compra por agente muda o dado de fraude e de oferta
+## Slide 20. Compra por agente muda o dado de fraude e de oferta
 
 *Riscos e lacunas*
 
@@ -470,7 +604,7 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 > O que não sabemos: docs/01 §6. Depois da revisão de 10/12: o status do ACP foi resolvido (binding MCP confirmado); no cartão Visa o portador responde pelo agente (regra de 24/10/2026); no Pix e no MED segue em aberto. Sobre 'se algum assistente lê as APIs do Open Finance': o teste de 10/12 (docs/10) mostra que modelos abertos com ferramenta, sem dica, não foram até elas.
 > Fonte: docs/01-banco-encontravel-por-agentes.md §5 e §6; docs/09 (b) fato 14; docs/10.
 
-## Slide 17. Instrumentos reprodutíveis, só com dado público
+## Slide 21. Instrumentos reprodutíveis, só com dado público
 
 *O que já roda*
 
@@ -480,13 +614,13 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
   - Placar por assistente, produto e instituição, refeito com um comando
 - Três fontes de resposta, da mais barata à mais fiel
 - api
-- modelos abertos, sem busca: o placar de 02/12/2026
+- modelos abertos, sem busca: 117 respostas de 02/12/2026
 - api_web
-- APIs oficiais com busca: perto do app, sem memória
+- APIs oficiais com busca: ChatGPT em 10/12/2026
 - app
 - colada à mão: o que o cliente vê
-- TESTADO SÓ COM SIMULAÇÃO
-- A coleta com busca ainda não rodou contra as APIs reais
+- RODOU DE VERDADE SÓ NA OPENAI
+- Claude, Gemini, Perplexity e Grok: só com respostas simuladas
 - Dados abertos do Open Finance
 - Script (of_dados_abertos.py)
 - Lê as APIs públicas de nove instituições, sem login; placar de taxa, certificado e conformidade. Cerca de 20 minutos; foto de 02/12/2026.
@@ -494,43 +628,49 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 - Modelos com ferramenta decidem sozinhos que endereços abrir para responder ao cliente. 18 execuções em 10/12/2026.
 - PRELIMINAR
 
-**Rodapé (fonte):** Fontes: README.md ('Como usar o monitor'; 'Limites'), monitor/assistentes.json, monitor/pedidos.json; docs/04 ('Como refazer'); docs/10 ('Como repetir'). Estado do repositório em 10/12/2026.
+**Rodapé (fonte):** Fontes: README.md ('Como usar o monitor'; 'Limites'), monitor/assistentes.json, monitor/pedidos.json; docs/04 ('Como refazer'); docs/10 ('Como repetir'; 'E o ChatGPT'). Estado em 10/12/2026.
 
 **Notas do apresentador:**
 
-> Monitor (monitor/): perguntas em pedidos.json, editáveis pela planilha ('perguntas exportar' e 'perguntas importar') ou uma a uma; mudar um texto cria versão nova, porque quebra a comparação no tempo. Coleta automática: 'monitor.py coletar' pergunta a cada assistente pela API oficial do provedor, com busca na web (assistentes.json: Claude já com modelo; ChatGPT, Gemini, Perplexity e Grok com o modelo em branco, a preencher). Três fontes: api (modelos abertos, sem busca: o placar de 02/12/2026), api_web (APIs oficiais com busca: perto do app, mas sem instruções, memória e personalização) e app (colado à mão pela página coleta.html). Placar: 'monitor.py apurar'.
-> Limite importante: a coleta automática foi testada só com respostas simuladas; contra as APIs reais ainda não rodou (faltavam as chaves). Cada chamada tem custo.
+> Monitor (monitor/): perguntas em pedidos.json, editáveis pela planilha ('perguntas exportar' e 'perguntas importar') ou uma a uma; mudar um texto cria versão nova, porque quebra a comparação no tempo. Coleta automática: 'monitor.py coletar' pergunta a cada assistente pela API oficial do provedor, com busca na web (assistentes.json: Claude e dois modelos do ChatGPT, gpt-6.2-sol e gpt-6.2-astra, com modelo preenchido; Gemini, Perplexity e Grok com o modelo em branco, a preencher). Três fontes: api (modelos abertos, sem busca: 117 respostas de 02/12/2026), api_web (APIs oficiais com busca: perto do app, mas sem instruções, memória e personalização; ChatGPT em 10/12/2026) e app (colado à mão pela página coleta.html). Placar: 'monitor.py apurar'.
+> Limite importante: a coleta automática rodou de verdade só na OpenAI (ChatGPT, dois modelos, 10/12/2026, 84 respostas); Claude, Gemini, Perplexity e Grok foram testados apenas com respostas simuladas, e o formato pode pedir ajuste na primeira execução. Cada chamada tem custo.
 > Dados abertos (dados-abertos/): 'of_dados_abertos.py' coleta e analisa; cerca de 20 minutos; foto de 02/12/2026. 'agente_of.py rodar' repete o teste com agente (cerca de US$ 1 nesta configuração) e 'agente_of.py apurar' refaz resumo.md e resumo.csv; preliminar, 18 execuções em 10/12/2026.
 > Fontes: README.md 'Como usar o monitor' e 'Limites'; monitor/assistentes.json; docs/04 'Como refazer'; docs/10 'Como repetir'.
 
-## Slide 18. O que dá para fazer junto
+## Slide 22. O que dá para fazer junto
 
-*Como colaborar*
+*Leitura: docs/11 ('O que isso diz para a tese'), 10/12/2026. Instrumentos: README.md, docs/10. Premissas: docs/01 §4. Nada aqui é recomendação.*
 
+- Leitura do estudo
+- AMOSTRA PEQUENA, NÃO TESTADA
+- Estar na memória do modelo vem antes de estar na busca
+- Para o assistente de hoje, página pública clara vale mais que a API
+- A API serve ao agente que chama ferramentas (conector, MCP)
 - Usar
-- As perguntas e o placar do monitor
-  - O script e o teste com agente dos dados abertos
-  - Os levantamentos: protocolos, bancos, seguradoras, regras
+- Perguntas e placar do monitor
+  - Script e teste com agente
+  - Levantamentos e rastros
 - Testar
 - As perguntas de vocês, pela planilha
-  - A coleta com busca, conferida contra uma amostra do app
-  - Uma nova foto dos dados abertos
+  - Busca nos outros assistentes
+  - Nova foto dos dados abertos
 - Contestar
-- O método: citar não é recomendar
+- Citar não é recomendar
   - A leitura das normas
   - As premissas AG01 a AG06
 - Próximos passos possíveis
 - Pré-registrar perguntas
-- Primeira coleta com busca
+- Busca nos outros assistentes
 - Nova foto dos dados abertos
 - Ler o resultado juntos
 
-**Rodapé (fonte):** Instrumentos: README.md, docs/10. Método e premissas: docs/01 §4 e §4.1. Nada aqui é recomendação: são possibilidades condicionais.
+**Rodapé (fonte):** 
 
 **Notas do apresentador:**
 
-> O que a outra iniciativa pode usar já: o monitor (perguntas, coleta, placar), o script de dados abertos, o teste com agente e os levantamentos (docs/01 a 05, 09 e 10).
-> O que dá para testar: colocar as perguntas de vocês na planilha; rodar a coleta com busca pela primeira vez contra as APIs reais e conferir uma amostra contra o app (README: se api_web e app derem parecido, a coleta automática basta); repetir a foto dos dados abertos para ver o que mudou desde 02/12/2026.
+> Leitura do estudo, de uma amostra pequena e não testada como hipótese (docs/11): estar na memória do modelo vem antes de estar na busca (se a marca não está entre as que o modelo nomeia, a busca não a traz de volta); página feita para gente é o que o buscador lê, então para o assistente de hoje uma página pública clara, com produto, preço e condição, vale mais que a API; a API serve a outro tipo de agente, o que chama ferramentas (conector, MCP), em que o obstáculo foi achar o endereço e o dado zerado (docs/10).
+> O que a outra iniciativa pode usar já: o monitor (perguntas, coleta, placar), o script de dados abertos, o teste com agente, os rastros de busca do ChatGPT e os levantamentos (docs/01 a 05, 09, 10 e 11).
+> O que dá para testar: colocar as perguntas de vocês na planilha; rodar a coleta com busca nos assistentes que ainda não rodaram de verdade (Claude, Gemini, Perplexity, Grok) e conferir uma amostra contra o app (README: se api_web e app derem parecido, a coleta automática basta); repetir a foto dos dados abertos para ver o que mudou desde 02/12/2026.
 > O que contestar: o método de contagem (citar não é recomendar), a leitura das normas (não é parecer) e as premissas AG01 a AG06 da PC-13.
-> Próximos passos, todos condicionais: pré-registro (como no §4.1, semanas 1 e 2), primeira coleta com busca, nova foto dos dados abertos, leitura conjunta.
+> Próximos passos, todos condicionais: pré-registro (como no §4.1, semanas 1 e 2), coleta com busca nos outros assistentes, nova foto dos dados abertos, leitura conjunta.
 > Fontes: README.md; docs/01 §4 e §4.1; docs/10.

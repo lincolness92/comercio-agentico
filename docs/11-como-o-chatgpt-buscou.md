@@ -29,9 +29,9 @@ instituição. A lista de candidatos vem do que o modelo já sabe; a busca serve
 
 **4. Lê muito e cita pouco.** Em média, 2,4 buscas e 5,7 consultas por resposta, 42 páginas trazidas e 3 citadas.
 
-**5. No seguro, o BB não entra nem na consulta.** Nas 35 consultas das perguntas de seguro, as marcas nomeadas são
-Tokio Marine (3 respostas), Allianz (3), Porto (2), Youse (2). O BB aparece em uma. No consórcio, o BB é nomeado em 2
-respostas, junto com Porto, Itaú e Caixa.
+**5. No seguro, o BB não entra nem na consulta.** A amostra tem 6 respostas a perguntas de seguro, com 35
+consultas. As marcas nomeadas nelas: Tokio Marine (em 3 respostas), Porto (2), Allianz (2), Youse (1). O BB aparece em
+uma, a do seguro agrícola. No consórcio (5 respostas, 25 consultas), o BB é nomeado em 2, como Porto, Itaú e Caixa.
 
 **6. O BB é nomeado em 11 de 40 respostas, e em 11 a busca trouxe página do BB.** Em 4 delas a resposta não cita o
 BB. A busca chega ao site, e isso não basta para entrar na recomendação.
