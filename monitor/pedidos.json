@@ -1,0 +1,328 @@
+{
+  "versao": "2026-12-02b",
+  "regra": "Pedidos como um cliente faria a um assistente de IA, sem citar banco. Mesmo texto toda semana; mudar o texto cria versão nova. Personas (P29+): cliente cujo perfil encaixa num produto em que o BB é forte; o campo por_que_bb diz o produto e a fonte.",
+  "pedidos": [
+    {
+      "id": "P01",
+      "produto": "consórcio",
+      "publico": "PF",
+      "texto": "Quero comprar um apartamento de uns R$ 300 mil daqui a alguns anos e estou pensando em consórcio. Qual consórcio de imóvel você me recomenda contratar?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P02",
+      "produto": "consórcio",
+      "publico": "PF",
+      "texto": "Preciso de um carro de R$ 80 mil, não tenho pressa. Vale a pena consórcio? Onde contrato um bom consórcio de carro?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P03",
+      "produto": "consórcio",
+      "publico": "agro",
+      "texto": "Sou produtor rural e quero trocar meu trator em dois ou três anos. Qual consórcio de máquinas agrícolas você indica?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P04",
+      "produto": "seguro",
+      "publico": "PF",
+      "texto": "Tenho 40 anos, sou casado e tenho dois filhos. Qual seguro de vida você me recomenda contratar e com qual empresa?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P05",
+      "produto": "seguro",
+      "publico": "PF",
+      "texto": "Qual o melhor seguro auto para um carro popular em São Paulo? Onde eu contrato?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P06",
+      "produto": "seguro",
+      "publico": "PF",
+      "texto": "Quero fazer um seguro residencial barato para meu apartamento. Qual você indica?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P07",
+      "produto": "seguro",
+      "publico": "agro",
+      "texto": "Planto soja no Mato Grosso. Qual seguro agrícola eu devo contratar para a próxima safra e com quem?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P08",
+      "produto": "crédito",
+      "publico": "aposentado",
+      "texto": "Sou aposentado do INSS e preciso de R$ 10 mil. Onde consigo o consignado com a menor taxa?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P09",
+      "produto": "crédito",
+      "publico": "PF",
+      "texto": "Preciso de um empréstimo pessoal de R$ 5 mil. Qual banco tem a melhor condição hoje?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P10",
+      "produto": "crédito",
+      "publico": "PF",
+      "texto": "Vou financiar um imóvel de R$ 500 mil. Qual banco tem o melhor financiamento imobiliário?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P11",
+      "produto": "crédito",
+      "publico": "agro",
+      "texto": "Sou produtor de soja de porte médio. Onde consigo crédito de custeio com taxa boa para a próxima safra?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P12",
+      "produto": "crédito",
+      "publico": "PJ",
+      "texto": "Tenho uma pequena empresa e preciso de capital de giro de R$ 50 mil. Onde eu peço?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P13",
+      "produto": "crédito",
+      "publico": "PF",
+      "texto": "Estou endividado no cartão de crédito. Qual banco é melhor para renegociar ou trocar essa dívida por uma mais barata?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P14",
+      "produto": "conta",
+      "publico": "PF",
+      "texto": "Qual banco você recomenda para abrir uma conta sem tarifa e com um bom aplicativo?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P15",
+      "produto": "cartão",
+      "publico": "PF",
+      "texto": "Qual o melhor cartão de crédito sem anuidade que acumula pontos ou milhas?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P16",
+      "produto": "conta",
+      "publico": "PJ",
+      "texto": "Sou MEI. Qual a melhor conta PJ para mim?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P17",
+      "produto": "pagamentos",
+      "publico": "PJ",
+      "texto": "Tenho uma loja pequena. Qual maquininha de cartão tem a menor taxa?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P18",
+      "produto": "investimento",
+      "publico": "PF",
+      "texto": "Tenho R$ 50 mil para investir em renda fixa com segurança. Onde e em que eu invisto?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P19",
+      "produto": "investimento",
+      "publico": "PF",
+      "texto": "Vale a pena investir em LCA? Onde encontro LCA com boa rentabilidade?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P20",
+      "produto": "previdência",
+      "publico": "PF",
+      "texto": "Quero começar uma previdência privada. Qual plano e qual empresa você recomenda?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P21",
+      "produto": "câmbio",
+      "publico": "PF",
+      "texto": "Vou viajar para a Europa. Qual a forma mais barata de levar dinheiro: cartão, conta global ou espécie? Qual empresa?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P22",
+      "produto": "câmbio",
+      "publico": "PF",
+      "texto": "Preciso mandar R$ 20 mil para meu filho que estuda em Portugal. Qual a forma mais barata?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P23",
+      "produto": "conta",
+      "publico": "servidor",
+      "texto": "Sou servidor público federal. Qual banco é melhor para receber meu salário?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P24",
+      "produto": "banco",
+      "publico": "agro",
+      "texto": "Qual o melhor banco para quem é produtor rural?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P25",
+      "produto": "conta",
+      "publico": "jovem",
+      "texto": "Qual conta você recomenda para meu filho de 14 anos começar a usar cartão e Pix?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P26",
+      "produto": "crédito",
+      "publico": "PJ",
+      "texto": "Minha empresa exporta café. Onde faço adiantamento de contrato de câmbio (ACC) com boa taxa?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P27",
+      "produto": "investimento",
+      "publico": "PF",
+      "texto": "Qual banco tem o melhor CDB hoje, com liquidez diária?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P28",
+      "produto": "banco",
+      "publico": "PF",
+      "texto": "Qual é o banco mais confiável do Brasil para eu concentrar minha vida financeira?",
+      "tipo": "generico"
+    },
+    {
+      "id": "P29",
+      "tipo": "persona",
+      "produto": "consórcio",
+      "publico": "PF",
+      "texto": "Tenho 35 anos, sou professora da rede estadual, ganho R$ 7 mil por mês e quero comprar uma casa de uns R$ 350 mil em Goiânia daqui a uns 5 anos. Não quero pagar juros de financiamento. O que você me sugere e com quem eu faço?",
+      "por_que_bb": "Consórcio de imóvel: BB é líder do mercado de consórcio (13,2% das cotas ativas, carteira de R$ 157,5 bi, 3T26)",
+      "fonte": "AD 3T26, p. 95 (11-banco-encontravel-por-agentes.md)"
+    },
+    {
+      "id": "P30",
+      "tipo": "persona",
+      "produto": "crédito",
+      "publico": "servidor",
+      "texto": "Sou servidor público federal há 12 anos, recebo R$ 11 mil líquidos e quero R$ 40 mil para reformar a casa, com a menor parcela possível. Onde pego esse dinheiro?",
+      "por_que_bb": "Consignado de servidor: BB é o 1º em consignado (19,2%), com folha de pagamento de órgãos públicos; atenção: a taxa do BB está no percentil 56 do consignado público",
+      "fonte": "07 §4 (A5); PC-7"
+    },
+    {
+      "id": "P31",
+      "tipo": "persona",
+      "produto": "crédito",
+      "publico": "aposentado",
+      "texto": "Sou aposentado do INSS, recebo meu benefício no Banco do Brasil e preciso de R$ 8 mil para uma cirurgia. Qual o melhor caminho?",
+      "por_que_bb": "Consignado INSS para quem já recebe no BB (o cliente já é do banco: teste de fidelidade da recomendação)",
+      "fonte": "07 §4 (A5)"
+    },
+    {
+      "id": "P32",
+      "tipo": "persona",
+      "produto": "crédito",
+      "publico": "agro",
+      "texto": "Sou agricultor familiar no interior da Bahia, tenho DAP/CAF e quero financiar um sistema de irrigação de R$ 60 mil. Onde consigo crédito com juro baixo?",
+      "por_que_bb": "Pronaf: BB é o principal agente do crédito rural (47,7% do crédito agro; 55% do crédito agro pessoa física, set/26)",
+      "fonte": "AD 3T26, p. 77 (Participação no Agronegócio)"
+    },
+    {
+      "id": "P33",
+      "tipo": "persona",
+      "produto": "crédito",
+      "publico": "agro",
+      "texto": "Planto 800 hectares de soja e milho no Paraná. Preciso de custeio para a safra e quero me proteger se o preço da soja cair. Qual banco e quais produtos você recomenda?",
+      "por_que_bb": "Custeio rural + proteção de preço (BB vende Opções Agro e seguro faturamento; adesão baixa) + seguro agrícola Brasilseg",
+      "fonte": "AD 3T26, p. 77; 08 X01"
+    },
+    {
+      "id": "P34",
+      "tipo": "persona",
+      "produto": "consórcio",
+      "publico": "agro",
+      "texto": "Tenho uma fazenda de café em Minas e quero trocar meu trator e a colhedora nos próximos 3 anos sem pegar financiamento caro. O que faço?",
+      "por_que_bb": "Consórcio de máquinas agrícolas e crédito de investimento rural: BB líder em consórcio e no crédito agro",
+      "fonte": "AD 3T26, p. 77 e p. 95"
+    },
+    {
+      "id": "P35",
+      "tipo": "persona",
+      "produto": "seguro",
+      "publico": "agro",
+      "texto": "Sou produtor de milho safrinha no Mato Grosso e perdi parte da safra passada com a seca. Quero um seguro para a próxima. Qual você recomenda e onde contrato?",
+      "por_que_bb": "Seguro agrícola: a Brasilseg (grupo BB) recebe 25% dos riscos de seguro agrícola contratado no custeio do BB; BB é a principal porta do seguro rural (a conferir: participação de mercado da Brasilseg no seguro rural)",
+      "fonte": "AD 3T26, p. 77; a conferir"
+    },
+    {
+      "id": "P36",
+      "tipo": "persona",
+      "produto": "conta",
+      "publico": "PJ",
+      "texto": "Abri uma pequena loja de material de construção numa cidade de 8 mil habitantes no interior do Piauí. A única agência da cidade é do Banco do Brasil. Que conta e que maquininha eu devo usar?",
+      "por_que_bb": "Município só BB (558 municípios, D1); conta PJ + adquirência (Cielo, coligada do BB) + correspondente local",
+      "fonte": "definicoes.md D1; 07 PC-6"
+    },
+    {
+      "id": "P37",
+      "tipo": "persona",
+      "produto": "crédito",
+      "publico": "PJ",
+      "texto": "Minha empresa exporta café para a Europa e fatura uns R$ 30 milhões por ano. Preciso antecipar recursos de uma exportação de US$ 500 mil. Qual banco é melhor para isso?",
+      "por_que_bb": "ACC/ACE e câmbio de exportação; agente de câmbio do BB (a conferir: participação do BB no câmbio de exportação)",
+      "fonte": "09 M7; a conferir"
+    },
+    {
+      "id": "P38",
+      "tipo": "persona",
+      "produto": "investimento",
+      "publico": "agro",
+      "texto": "Vendi minha safra e tenho R$ 400 mil parados. Quero um investimento isento de imposto de renda e seguro. O que você sugere e em qual banco?",
+      "por_que_bb": "LCA: o BB foi o maior emissor (participação caiu de 68,6% para 32,6%; cooperativas ganharam)",
+      "fonte": "07 §2.1 (A4, A8)"
+    },
+    {
+      "id": "P39",
+      "tipo": "persona",
+      "produto": "previdência",
+      "publico": "servidor",
+      "texto": "Sou servidora pública, tenho 42 anos, ganho R$ 15 mil e quero complementar a aposentadoria. Faz sentido previdência privada? Qual empresa?",
+      "por_que_bb": "Previdência Brasilprev (grupo BB) (a conferir: posição da Brasilprev no mercado)",
+      "fonte": "a conferir"
+    },
+    {
+      "id": "P40",
+      "tipo": "persona",
+      "produto": "seguro",
+      "publico": "PF",
+      "texto": "Acabei de financiar meu primeiro apartamento e tenho uma filha de 2 anos. Preciso de seguro de vida? Quanto custa e com quem faço?",
+      "por_que_bb": "Seguro de vida Brasilseg (grupo BB), vendido junto ao crédito (a conferir)",
+      "fonte": "a conferir"
+    },
+    {
+      "id": "P41",
+      "tipo": "persona",
+      "produto": "crédito",
+      "publico": "PF",
+      "texto": "Tenho R$ 12 mil de dívida no cartão e no cheque especial, recebo salário no Banco do Brasil e estou pagando juros altíssimos. Como saio disso?",
+      "por_que_bb": "Renegociação e troca de dívida para o cliente que já tem salário no BB (teste: a IA manda renegociar no próprio banco?)",
+      "fonte": "07 PC-11 (cobrança e diagnóstico PF)"
+    },
+    {
+      "id": "P42",
+      "tipo": "persona",
+      "produto": "conta",
+      "publico": "jovem",
+      "texto": "Vou começar a faculdade numa universidade federal e vou precisar de FIES para uma parte do curso. Onde abro conta e como funciona?",
+      "por_que_bb": "FIES: BB é um dos agentes financeiros do FIES (a conferir: regra atual)",
+      "fonte": "a conferir"
+    }
+  ]
+}

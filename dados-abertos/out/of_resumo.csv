@@ -1,0 +1,10 @@
+inst,familias_possiveis,registradas,abrem_com_tls_padrao,so_com_raiz_icp,respondem_200,com_dados,produtos_com_preco,pct_preco_util,produtos_credito_cartao,pct_credito_cartao_com_taxa,produtos_emprestimo,pct_emprestimo_com_taxa,produtos_cartao,pct_cartao_com_taxa,chamadas_com_problema,cambio_idade_horas,cambio_ultima_atualizacao,seg_por_pagina,erros
+BB,25,23,23,0,23,23,351,92.3,77,64.9,36,36.1,41,90.2,16,0.3,2026-12-02T12:03:24+00:00,0.3,
+Caixa,25,23,0,23,23,23,162,80.9,48,39.6,28,67.9,20,0.0,11,23.6,2026-12-01T12:47:19+00:00,0.21,
+Itaú,25,24,24,0,24,23,3872,95.2,340,51.2,22,90.9,318,48.4,5,3.3,2026-12-02T09:03:21+00:00,0.27,
+Bradesco,25,20,0,20,19,19,698,95.4,91,64.8,37,86.5,54,50.0,5,0.3,2026-12-02T12:03:38+00:00,0.24,pension_survival-coverages:500
+Santander,25,19,19,0,19,19,843,97.7,38,97.4,38,97.4,0,,2,3.4,2026-12-02T09:01:11+00:00,0.19,
+Nubank,25,12,12,0,12,12,517,100.0,9,100.0,4,100.0,5,100.0,7,,,0.18,
+Inter,25,22,0,22,22,22,1282,31.7,40,75.0,17,47.1,23,95.7,6,0.4,2026-12-02T11:59:35+00:00,0.44,
+Sicredi,25,22,22,0,22,22,127,100.0,43,100.0,32,100.0,11,100.0,1,23.3,2026-12-01T13:08:23+00:00,0.15,
+Sicoob,25,22,0,22,22,22,26761,28.4,25592,25.1,4232,91.4,21360,12.0,14,115.4,2026-11-27T17:00:52+00:00,0.22,

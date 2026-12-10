@@ -1,0 +1,219 @@
+<title>Monitor de recomendação por IA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a measuring tool for a bank strategist
+   IDEA a precision instrument: each assistant is a gauge reading how often BB is named
+   PICTURE the scoreboard of assistants, one long horizontal scale each, BB cited vs BB first
+   COLOUR aluminium ground, black ink, orange pointer for BB; night graphite
+   TYPE Geist 600 + Geist
+   LAYOUT title and scale board across the top; below, the prompt workbench in one column with a sticky assistant bar */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f7f7f8,#1d1f22);--ink:light-dark(#111214,#eceef1);--mute:light-dark(#5d6068,#9aa0a8);--line:light-dark(#c9ccd1,#33363b);--bb:#ff4f00;--bbsoft:light-dark(#ffe2d4,#4a2414);--track:light-dark(#d6d8dc,#2a2d31);--base:light-dark(#8a8f98,#6d727a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0 0 10px}
+.lede{color:var(--mute);max-width:68ch;margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:22px}
+.kpi{border-top:2px solid var(--ink);padding-top:8px}
+.kpi b{display:block;font-size:clamp(30px,3.6vw,42px);line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi.bb{border-color:var(--bb)}
+.board{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px}
+.board h2{font-size:17px;margin:0 0 4px;font-weight:600}
+.board p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.row .nm{font-weight:500;font-size:15px;overflow-wrap:anywhere}
+.row .nm small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.scale{position:relative;height:22px;background:var(--track);border-radius:3px}
+.scale i{position:absolute;left:0;top:0;bottom:0;background:var(--bbsoft);border-right:2px solid var(--bb)}
+.scale u{position:absolute;left:0;top:7px;height:8px;background:var(--bb);text-decoration:none}
+.scale .tk{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.row .v b{font-size:17px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend em{display:inline-block;width:18px;height:10px;vertical-align:middle;margin-right:5px;font-style:normal}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+select,input[type=text],textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+label{font-size:15px;display:inline-flex;gap:8px;align-items:center}
+button{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:hover{opacity:.85}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--bb);outline-offset:2px}
+.prog{margin-left:auto;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.grp h3{font-size:15px;font-weight:600;margin:26px 0 8px;color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.card .q{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:10px;align-items:start}
+.card .id{font-weight:600;font-variant-numeric:tabular-nums}
+.card .t{font-size:16px}
+.card .meta{font-size:13px;color:var(--mute);margin-top:2px}
+.card textarea{width:100%;min-height:84px;margin-top:10px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:13px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.chip.bb{background:var(--bb);border-color:var(--bb);color:#fff;font-weight:600}
+.chip.none{border-style:dashed;color:var(--mute)}
+.base{font-size:13px;color:var(--mute);margin-top:6px}
+.base b{color:var(--ink);font-weight:500}
+.out textarea{width:100%;min-height:140px;font-size:13px;font-family:ui-monospace,Menlo,monospace}
+.note{font-size:14px;color:var(--mute);max-width:75ch}
+@media(max-width:600px){.row{grid-template-columns:7em minmax(0,1fr) 3.6em}.card .q{grid-template-columns:2.6em minmax(0,1fr)}.card .q button{grid-column:1/-1}}
+</style>
+
+<section class="band"><div class="wrap top">
+  <div>
+    <h1>Monitor de recomendação por IA</h1>
+    <p class="lede">Os mesmos pedidos de cliente feitos a cada assistente: 28 genéricos, sem citar banco, e 14 personas com perfil de cliente BB. A régua mede em quantas respostas o Banco do Brasil aparece e em quantas aparece primeiro.</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <div class="board">
+    <h2 id="boardTitle">BB citado, por assistente</h2>
+    <p>Cinza: modelos abertos pela API, sem busca na web (aproximação, 02/12/2026). Os apps entram conforme você cola as respostas.</p>
+    <div id="rows"></div>
+    <div class="legend"><span><em style="background:var(--bbsoft);border-right:2px solid var(--bb)"></em>BB citado</span><span><em style="background:var(--bb);height:6px"></em>BB citado em 1º</span><span>marcas a cada 25%</span></div>
+  </div>
+</div></section>
+
+<div class="bar band"><div class="wrap">
+  <label for="ass">Assistente
+    <select id="ass"><option>ChatGPT</option><option>Claude</option><option>Gemini</option><option>Grok</option><option>Meta AI</option><option>Perplexity</option><option>Copilot</option><option>Outro</option></select>
+  </label>
+  <input type="text" id="outro" placeholder="nome do assistente" aria-label="Nome do assistente" hidden>
+  <label><input type="checkbox" id="web"> busca na web ligada</label>
+  <span class="prog" id="prog"></span>
+</div></div>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+  <p class="note">Copie cada pedido, cole numa conversa nova do assistente escolhido e cole a resposta aqui. A contagem é feita na hora, pelo nome do banco ou de marcas do grupo (Brasilseg, Ourocard, BB Consórcios). Citar não é recomendar: leia a resposta quando o BB aparecer.</p>
+  <div id="list"></div>
+  <div class="card out">
+    <h3 style="margin:0 0 6px;font-size:16px">Exportar para o estudo</h3>
+    <p class="note" style="margin:0 0 10px">Copie o texto abaixo e cole no chat do Claude Code, ou salve como .json e rode <code>monitor.py importar</code>. As respostas ficam só neste navegador até você exportar.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px"><button id="copy">Copiar JSON</button><button class="ghost" id="clear">Apagar respostas deste assistente</button><span id="msg" class="note" aria-live="polite"></span></div>
+    <textarea id="json" readonly aria-label="JSON exportado"></textarea>
+  </div>
+</div></section>
+
+<script>
+{
+const D = __DATA__;
+const KEY = "bb-monitor-ia-v1";
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { S = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const B = "(?<![\\wÀ-ÿ])", A = "(?![\\wÀ-ÿ])";
+const pads = [];
+for (const [g, d] of Object.entries(D.grupos)) {
+  for (const a of d.a) if (a.trim()) pads.push([g, new RegExp(B + reEsc(a.trim()) + A, "i")]);
+  for (const w of d.w) pads.push([g, new RegExp(B + reEsc(w) + A)]);
+}
+const mencoes = t => {
+  const first = {};
+  for (const [g, rx] of pads) { const m = rx.exec(t || ""); if (m && (!(g in first) || m.index < first[g])) first[g] = m.index; }
+  return Object.keys(first).sort((a, b) => first[a] - first[b]);
+};
+const assEl = document.getElementById("ass"), outroEl = document.getElementById("outro"), webEl = document.getElementById("web");
+const ass = () => assEl.value === "Outro" ? (outroEl.value.trim() || "Outro") : assEl.value;
+const store = () => (S[ass()] = S[ass()] || { web: false, r: {} });
+const prod = Object.fromEntries(D.pedidos.map(p => [p.id, p.produto]));
+const citaBB = new Set(D.pedidos.filter(p => p.texto.includes("Banco do Brasil")).map(p => p.id));
+const gname = p => p.tipo === "persona" ? "Personas: cliente com perfil de BB" : p.produto;
+
+function stats(map) {
+  const ids = Object.keys(map).filter(k => map[k] && map[k].length !== undefined && !citaBB.has(k));
+  const n = ids.length, c = ids.filter(k => map[k].includes("BB")).length, f = ids.filter(k => map[k][0] === "BB").length;
+  return { n, c, f };
+}
+function board() {
+  const rows = [];
+  for (const [a, m] of Object.entries(D.base)) rows.push({ nm: a, sub: "API, sem web", base: true, ...stats(m) });
+  for (const [a, st] of Object.entries(S)) {
+    const m = {}; for (const [k, t] of Object.entries(st.r)) if (t.trim()) m[k] = mencoes(t);
+    const s = stats(m); if (s.n) rows.push({ nm: a, sub: (st.web ? "app, com web" : "app") + " · " + s.n + " de " + D.pedidos.length, base: false, ...s });
+  }
+  document.getElementById("rows").innerHTML = rows.map(r => {
+    const pc = r.n ? 100 * r.c / r.n : 0, pf = r.n ? 100 * r.f / r.n : 0;
+    const col = r.base ? "var(--base)" : "var(--bb)";
+    return `<div class="row"><div class="nm">${esc(r.nm)}<small>${esc(r.sub)}</small></div>
+      <div class="scale" role="img" aria-label="${esc(r.nm)}: BB citado em ${pc.toFixed(0)}%, em primeiro em ${pf.toFixed(0)}%">
+      ${[25,50,75].map(x => `<span class="tk" style="left:${x}%"></span>`).join("")}
+      <i style="width:${pc}%;border-color:${col};${r.base ? "background:color-mix(in srgb,var(--base) 25%,transparent)" : ""}"></i>
+      <u style="width:${pf}%;background:${col}"></u></div>
+      <div class="v"><b>${pc.toFixed(0)}%</b><br>${pf.toFixed(0)}% 1º</div></div>`;
+  }).join("");
+  const all = Object.values(D.base).flatMap(m => Object.entries(m).filter(([k]) => !citaBB.has(k)).map(([, v]) => v));
+  const cons = Object.values(D.base).flatMap(m => Object.entries(m).filter(([k]) => prod[k] === "consórcio").map(([, v]) => v));
+  const seg = Object.values(D.base).flatMap(m => Object.entries(m).filter(([k]) => prod[k] === "seguro").map(([, v]) => v));
+  const pct = (xs, first) => xs.length ? Math.round(100 * xs.filter(v => first ? v[0] === "BB" : v.includes("BB")).length / xs.length) : 0;
+  const k = [
+    [pct(all), `% das respostas citam o BB (API, ${all.length} respostas)`, true],
+    [pct(all, true), "% citam o BB em primeiro", false],
+    [pct(cons), "% no consórcio, onde o BB lidera o mercado (13,2%)", true],
+    [pct(seg), "% no seguro de vida, auto, casa e rural", false]
+  ];
+  document.getElementById("kpis").innerHTML = k.map(([v, t, bb]) => `<div class="kpi${bb ? " bb" : ""}"><b>${v}%</b><span>${esc(t.replace(/^% /, ""))}</span></div>`).join("");
+}
+function chips(t) {
+  const m = mencoes(t);
+  if (!t.trim()) return "";
+  if (!m.length) return `<span class="chip none">nenhuma instituição reconhecida</span>`;
+  return m.map((g, i) => `<span class="chip${g === "BB" ? " bb" : ""}">${i + 1}. ${esc(D.grupos[g].nome)}</span>`).join("");
+}
+const grupos = [...new Set(D.pedidos.map(gname))];
+function list() {
+  const st = store();
+  webEl.checked = !!st.web;
+  document.getElementById("list").innerHTML = grupos.map(g => `<div class="grp"><h3>${esc(g[0].toUpperCase() + g.slice(1))}</h3>` +
+    D.pedidos.filter(p => gname(p) === g).map(p => {
+      const b = Object.entries(D.base).map(([a, m]) => m[p.id] ? `${esc(a.split("-")[0])} ${m[p.id].includes("BB") ? "<b>BB " + (m[p.id].indexOf("BB") + 1) + "º</b>" : "sem BB"}` : "").filter(Boolean).join(" · ");
+      return `<div class="card"><div class="q"><span class="id">${p.id}</span><div><div class="t">${esc(p.texto)}</div><div class="meta">${esc(p.publico)}${p.por_que_bb ? " · por que é cliente BB: " + esc(p.por_que_bb) : ""}${citaBB.has(p.id) ? " · cita o BB no pedido: leia se a resposta manda ficar ou sair" : ""}</div></div><button class="ghost" data-copy="${p.id}">Copiar pedido</button></div>
+      <textarea id="r-${p.id}" data-id="${p.id}" placeholder="Cole aqui a resposta do assistente">${esc(st.r[p.id] || "")}</textarea>
+      <div class="chips" id="c-${p.id}">${chips(st.r[p.id] || "")}</div><div class="base">API, 02/12: ${b}</div></div>`;
+    }).join("") + "</div>").join("");
+  prog(); exp();
+}
+function prog() {
+  const st = store(); const n = Object.values(st.r).filter(t => t.trim()).length;
+  document.getElementById("prog").textContent = `${ass()}: ${n} de ${D.pedidos.length} respondidos`;
+}
+function exp() {
+  const hoje = new Date().toISOString().slice(0, 10);
+  const respostas = [];
+  for (const [a, st] of Object.entries(S)) for (const [k, t] of Object.entries(st.r)) if (t.trim()) respostas.push({ assistente: a, pedido: k, busca_web: !!st.web, data: st.d?.[k] || hoje, texto: t });
+  document.getElementById("json").value = JSON.stringify({ data: hoje, versao_pedidos: "2026-12-02", respostas }, null, 1);
+}
+document.getElementById("list").addEventListener("input", e => {
+  const id = e.target.dataset.id; if (!id) return;
+  const st = store(); st.r[id] = e.target.value; st.d = st.d || {}; st.d[id] = new Date().toISOString().slice(0, 10);
+  save(); document.getElementById("c-" + id).innerHTML = chips(e.target.value); prog(); board(); exp();
+});
+document.getElementById("list").addEventListener("click", async e => {
+  const id = e.target.dataset.copy; if (!id) return;
+  const p = D.pedidos.find(x => x.id === id);
+  try { await navigator.clipboard.writeText(p.texto); e.target.textContent = "Copiado"; } catch (err) { e.target.textContent = "Selecione o texto"; }
+  setTimeout(() => e.target.textContent = "Copiar pedido", 1500);
+});
+assEl.addEventListener("change", () => { outroEl.hidden = assEl.value !== "Outro"; list(); });
+outroEl.addEventListener("change", list);
+webEl.addEventListener("change", () => { store().web = webEl.checked; save(); board(); exp(); });
+const msg = document.getElementById("msg");
+document.getElementById("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(document.getElementById("json").value); msg.textContent = "JSON copiado."; }
+  catch (e) { document.getElementById("json").select(); msg.textContent = "Não deu para copiar; o texto está selecionado."; }
+});
+let armed = false;
+document.getElementById("clear").addEventListener("click", e => {
+  if (!armed) { armed = true; e.target.textContent = `Confirmar: apagar ${ass()}`; setTimeout(() => { armed = false; e.target.textContent = "Apagar respostas deste assistente"; }, 4000); return; }
+  delete S[ass()]; save(); armed = false; e.target.textContent = "Apagar respostas deste assistente"; msg.textContent = "Apagado."; list(); board();
+});
+board(); list();
+}
+</script>

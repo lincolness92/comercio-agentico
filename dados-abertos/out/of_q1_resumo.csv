@@ -1,0 +1,19 @@
+inst,tipo,registros,com_taxa,menor_mediana_faixa_pct,maior_mediana_faixa_pct,valores_de_exemplo,bcb_modalidade,bcb_taxa_am_pct,bcb_posicao,bcb_periodo
+BB,EMPRESTIMO_CREDITO_PESSOAL_SEM_CONSIGNACAO,1,0,,,False,Crédito pessoal não consignado - Prefixado,3.62,27,2026-11-11 a 2026-11-17
+BB,EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO,1,0,,,False,Crédito pessoal consignado INSS - Prefixado,1.81,16,2026-11-11 a 2026-11-17
+Caixa,EMPRESTIMO_CREDITO_PESSOAL_SEM_CONSIGNACAO,1,1,2.19,6.86,False,Crédito pessoal não consignado - Prefixado,2.97,22,2026-11-11 a 2026-11-17
+Caixa,EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO,1,1,0.45,2.42,False,Crédito pessoal consignado INSS - Prefixado,1.83,22,2026-11-11 a 2026-11-17
+Itaú,EMPRESTIMO_CREDITO_PESSOAL_SEM_CONSIGNACAO,2,2,0.1,9.01,False,Crédito pessoal não consignado - Prefixado,4.68,32,2026-11-11 a 2026-11-17
+Itaú,EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO,2,1,1.43,3.29,False,Crédito pessoal consignado INSS - Prefixado,1.8,15,2026-11-11 a 2026-11-17
+Bradesco,EMPRESTIMO_CREDITO_PESSOAL_SEM_CONSIGNACAO,2,2,0.32,15.13,False,Crédito pessoal não consignado - Prefixado,5.34,40,2026-11-11 a 2026-11-17
+Bradesco,EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO,1,1,1.33,4.79,False,Crédito pessoal consignado INSS - Prefixado,1.84,23,2026-11-11 a 2026-11-17
+Santander,EMPRESTIMO_CREDITO_PESSOAL_SEM_CONSIGNACAO,3,3,1.6,9.99,False,Crédito pessoal não consignado - Prefixado,3.33,24,2026-11-11 a 2026-11-17
+Santander,EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO,2,2,2.14,10.43,False,Crédito pessoal consignado INSS - Prefixado,1.86,25,2026-11-11 a 2026-11-17
+Nubank,EMPRESTIMO_CREDITO_PESSOAL_SEM_CONSIGNACAO,1,1,1.9,15.93,False,Crédito pessoal não consignado - Prefixado,6.42,43,2026-11-11 a 2026-11-17
+Nubank,EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO,1,1,1.55,5.7,False,Crédito pessoal consignado INSS - Prefixado,1.57,3,2026-11-11 a 2026-11-17
+Inter,EMPRESTIMO_CREDITO_PESSOAL_SEM_CONSIGNACAO,0,0,,,False,Crédito pessoal não consignado - Prefixado,1.75,5,2026-11-11 a 2026-11-17
+Inter,EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO,1,0,,,True,Crédito pessoal consignado INSS - Prefixado,1.72,10,2026-11-11 a 2026-11-17
+Sicredi,EMPRESTIMO_CREDITO_PESSOAL_SEM_CONSIGNACAO,3,3,0.5,12.71,False,Crédito pessoal não consignado - Prefixado,,,
+Sicredi,EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO,1,1,1.67,4.5,False,Crédito pessoal consignado INSS - Prefixado,1.75,12,2026-11-11 a 2026-11-17
+Sicoob,EMPRESTIMO_CREDITO_PESSOAL_SEM_CONSIGNACAO,386,382,0.1,13.0,False,Crédito pessoal não consignado - Prefixado,,,
+Sicoob,EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO,254,254,1.21,5.0,False,Crédito pessoal consignado INSS - Prefixado,1.76,13,2026-11-11 a 2026-11-17

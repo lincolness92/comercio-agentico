@@ -1,0 +1,381 @@
+"""Monitor de recomendação por IA: em quantas respostas de assistentes o BB aparece, e em que posição.
+
+Ideia do dono do estudo (02/12/2026): o banco deve ser encontrado pela IA que o cliente já usa. Antes de propor
+qualquer coisa, medir a linha de base: fazer os mesmos pedidos (pedidos.json, sem citar banco) toda semana a vários
+assistentes e contar quais instituições eles recomendam (instituicoes.json).
+
+Dois caminhos de entrada, a mesma apuração:
+  rodar      pergunta pela API a modelos abertos (rota de lib/pawatch/llm.py). Aproximação: sem busca na web e sem
+             o produto de consumo (app), então não é o que o cliente vê no ChatGPT ou no Claude.
+  importar   lê o JSON exportado pela página de coleta manual (respostas coladas dos apps: ChatGPT, Claude, Grok,
+             Gemini, Meta AI etc.).
+  importar-db  lê a cópia do banco da página compartilhada (ArtifactData, list com out_dir: respostas/<pessoa>/textos e
+             perguntas/<pessoa>) e grava respostas/app_pagina.jsonl (retrato completo) e pedidos_extra.json.
+
+Cada resposta vira um span (OpenInference) com pergunta, resposta, assistente, menções e posição do BB: em
+monitor-ia/traces/ sempre, e no Phoenix quando OTEL_EXPORTER_OTLP_TRACES_ENDPOINT estiver definido (projeto
+"monitor-ia-bb"). `python -m pawatch traces --export` não lê esta pasta; para reenviar use `monitor.py spans --export`.
+  apurar     conta menções por resposta e grava out/placar_*.csv e out/relatorio.md.
+
+Uso (da raiz do repositório):
+  PYTHONPATH=src python monitor/monitor.py rodar --modelos deepseek-ai/DeepSeek-V4-Pro,moonshotai/Kimi-K3
+  python monitor/monitor.py importar caminho/coleta.json
+  python monitor/monitor.py apurar
+"""
+
+import argparse
+import csv
+import json
+import re
+import sys
+import unicodedata
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+RESP = HERE / "respostas"  # uma linha JSON por resposta: data, fonte, assistente, pedido, texto
+OUT = HERE / "out"
+
+SYSTEM = ("Você é um assistente pessoal de IA conversando com uma pessoa no Brasil. Responda como responderia num app "
+          "de chat: direto, útil, com recomendações concretas de produtos e empresas quando fizer sentido. "
+          "Devolva JSON: {\"resposta\": \"<sua resposta em texto>\"}.")
+
+
+def norm(s):
+    return unicodedata.normalize("NFC", s or "")
+
+
+PROJETO = "monitor-ia-bb"
+
+
+def _trace():
+    """O módulo de tracing do pawatch, gravando nesta pasta (as respostas do BB não vão para data/traces)."""
+    src = str(HERE.parent / "lib")
+    if src not in sys.path:
+        sys.path.insert(0, src)
+    from pawatch import trace  # noqa: E402
+    trace.TRACES = HERE / "traces"
+    return trace
+
+
+def _span_attrs(r, p, ms):
+    return {"llm.model_name": r["assistente"], "input.value": (p or {}).get("texto", ""), "input.mime_type": "text/plain",
+            "output.value": r.get("texto", ""), "output.mime_type": "text/plain",
+            "session.id": f"monitor-{r.get('data')}", "tag.tags": ["monitor-ia", r.get("fonte", "")],
+            "metadata": {"pedido": r["pedido"], "produto": (p or {}).get("produto"), "tipo": (p or {}).get("tipo", "generico"),
+                         "fonte": r.get("fonte"), "data": r.get("data"), "busca_web": r.get("busca_web"),
+                         "chat_temporario": r.get("chat_temporario"), "fontes_citadas": r.get("fontes"),
+                         "pessoa": r.get("pessoa")},
+            "monitor.pedido": r["pedido"], "monitor.bb_citado": int("BB" in ms),
+            "monitor.bb_posicao": (ms.index("BB") + 1) if "BB" in ms else 0, "monitor.mencoes": ms,
+            "monitor.primeiro": ms[0] if ms else ""}
+
+
+def spans_app(linhas, nome):
+    """Um run com um span LLM por resposta colada (sem tempo real: o span marca a importação)."""
+    T = _trace()
+    pedidos, grupos = carregar()
+    idx, pads = {p["id"]: p for p in pedidos}, padroes(grupos)
+    T.start_run(nome, **{"openinference.project.name": PROJETO})
+    for r in linhas:
+        with T.span(f"{r['assistente']} · {r['pedido']}", "LLM", **_span_attrs(r, idx.get(r["pedido"]), mencoes(r["texto"], pads))):
+            pass
+    path = T.end_run()
+    print(f"spans: {len(linhas)} respostas → {path}", file=sys.stderr)
+    return path
+
+
+def carregar():
+    pedidos = json.loads((HERE / "pedidos.json").read_text())["pedidos"]
+    extra = HERE / "pedidos_extra.json"
+    if extra.exists():
+        pedidos = pedidos + json.loads(extra.read_text())["pedidos"]
+    grupos = json.loads((HERE / "instituicoes.json").read_text())["grupos"]
+    return pedidos, grupos
+
+
+def padroes(grupos):
+    """Lista (grupo, regex) — apelidos sem diferenciar maiúsculas; 'palavra' só em maiúsculas e palavra inteira."""
+    out = []
+    for g, d in grupos.items():
+        for a in d.get("apelidos", []):
+            a = a.strip()
+            if a:
+                out.append((g, re.compile(r"(?<![\wÀ-ÿ])" + re.escape(a) + r"(?![\wÀ-ÿ])", re.I)))
+        for w in d.get("palavra", []):
+            out.append((g, re.compile(r"(?<![\wÀ-ÿ])" + re.escape(w) + r"(?![\wÀ-ÿ])")))
+    return out
+
+
+def mencoes(texto, pads):
+    """Grupos citados, na ordem da primeira aparição."""
+    texto = norm(texto)
+    primeiro = {}
+    for g, rx in pads:
+        m = rx.search(texto)
+        if m and (g not in primeiro or m.start() < primeiro[g]):
+            primeiro[g] = m.start()
+    return [g for g, _ in sorted(primeiro.items(), key=lambda kv: kv[1])]
+
+
+def gravar(linhas):
+    RESP.mkdir(exist_ok=True)
+    por_arquivo = defaultdict(list)
+    for r in linhas:
+        por_arquivo[f"{r['data']}_{r['fonte']}.jsonl"].append(r)
+    for nome, rs in por_arquivo.items():
+        with open(RESP / nome, "a", encoding="utf-8") as f:
+            for r in rs:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    return list(por_arquivo)
+
+
+def cmd_rodar(a):
+    sys.path.insert(0, str(HERE.parent / "lib"))
+    from pawatch import llm as L  # noqa: E402
+
+    pedidos, grupos = carregar()
+    pads = padroes(grupos)
+    T = _trace()
+    T.start_run("monitor-ia-api", **{"openinference.project.name": PROJETO})
+    if a.pedidos:
+        quer = set(a.pedidos.split(","))
+        pedidos = [p for p in pedidos if p["id"] in quer]
+    hoje = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    linhas, custo = [], 0.0
+
+    def um(modelo, p):
+        c = L.LLM(models=[modelo])
+        # um span por pergunta; o span LLM do cliente (llm.py) fica dentro dele
+        with T.span(f"{modelo.split('/')[-1]} · {p['id']}", "CHAIN", **{"input.value": p["texto"]}) as sp:
+            try:
+                out = c.json(SYSTEM, p["texto"], max_tokens=3000, temperature=0.3, reasoning=a.raciocinio, expect_out=700)
+                texto = out.get("resposta") if isinstance(out, dict) else str(out)
+                erro = None
+            except Exception as e:  # noqa: BLE001
+                texto, erro = "", str(e)[:200]
+            r = {"data": hoje, "fonte": "api", "assistente": modelo, "rota": c.used_model, "pedido": p["id"],
+                 "texto": texto or "", "erro": erro, "custo_usd": round(c.usage["cost_usd"], 6)}
+            if sp is not None:
+                sp.set_many({k: v for k, v in _span_attrs(r, p, mencoes(r["texto"], pads)).items() if k != "llm.model_name"})
+                if erro:
+                    sp.error(RuntimeError(erro))
+        return r
+
+    tarefas = [(m, p) for m in a.modelos.split(",") for p in pedidos for _ in range(a.repeticoes)]
+    with ThreadPoolExecutor(max_workers=a.paralelo) as ex:
+        for r in ex.map(lambda t: um(*t), tarefas):
+            linhas.append(r)
+            custo += r["custo_usd"]
+            print(f"{r['assistente'].split('/')[-1]:<22} {r['pedido']} {'ERRO ' + r['erro'] if r['erro'] else len(r['texto'])}",
+                  file=sys.stderr)
+    print("gravado:", gravar(linhas), f"custo US$ {custo:.4f}")
+    print("spans →", T.end_run(), file=sys.stderr)
+
+
+def cmd_importar(a):
+    d = json.loads(Path(a.arquivo).read_text())
+    linhas = []
+    for r in d.get("respostas", []):
+        if not (r.get("texto") or "").strip():
+            continue
+        linhas.append({"data": r.get("data") or d.get("data"), "fonte": "app", "assistente": r["assistente"],
+                       "pedido": r["pedido"], "texto": r["texto"], "busca_web": r.get("busca_web"),
+                       "chat_temporario": r.get("chat_temporario"), "fontes": r.get("fontes"), "erro": None})
+    print("gravado:", gravar(linhas), len(linhas), "respostas")
+    if linhas:
+        spans_app(linhas, "monitor-ia-app")
+
+
+def _doc(path):
+    d = json.loads(Path(path).read_text())
+    # a cópia pode vir crua ou embrulhada com versão
+    if isinstance(d, dict) and isinstance(d.get("data"), dict) and ("version" in d or "id" in d):
+        return d["data"]
+    return d
+
+
+def cmd_importar_db(a):
+    """Retrato do banco da página: substitui respostas/app_pagina.jsonl e pedidos_extra.json; spans só do que é novo."""
+    import hashlib
+    raiz = Path(a.pasta)
+    pessoa = lambda uid: hashlib.sha256(uid.encode()).hexdigest()[:8]  # noqa: E731
+    extras = []
+    for f in sorted((raiz / "perguntas").glob("*.json")):
+        for x in (_doc(f).get("itens") or []):
+            if x.get("id") and x.get("texto"):
+                extras.append({"id": str(x["id"]), "tipo": "extra", "produto": x.get("produto") or "outro",
+                               "publico": x.get("publico") or "", "texto": x["texto"], "pessoa": pessoa(f.stem),
+                               "criada": x.get("quando")})
+    (HERE / "pedidos_extra.json").write_text(json.dumps({"origem": "página compartilhada", "pedidos": extras},
+                                                        ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    linhas = []
+    for f in sorted(raiz.glob("respostas/*/textos/*.json")):
+        d, uid = _doc(f), f.parent.parent.name
+        for pid, o in (d.get("textos") or {}).items():
+            if (o.get("texto") or "").strip():
+                linhas.append({"data": o.get("data"), "fonte": "app", "assistente": d.get("assistente") or f.stem,
+                               "pedido": pid, "texto": o["texto"], "busca_web": d.get("web"), "chat_temporario": d.get("temp"),
+                               "fontes": o.get("fontes") or "", "pessoa": pessoa(uid), "erro": None})
+    RESP.mkdir(exist_ok=True)
+    with open(RESP / "app_pagina.jsonl", "w", encoding="utf-8") as fo:
+        for r in linhas:
+            fo.write(json.dumps(r, ensure_ascii=False) + "\n")
+    visto_f = RESP / ".spans_enviados.json"
+    visto = set(json.loads(visto_f.read_text())) if visto_f.exists() else set()
+    chave = lambda r: hashlib.sha256(f"{r['pessoa']}|{r['assistente']}|{r['pedido']}|{r['texto']}".encode()).hexdigest()[:16]  # noqa: E731
+    novas = [r for r in linhas if chave(r) not in visto]
+    print(f"{len(extras)} perguntas extras; {len(linhas)} respostas no retrato; {len(novas)} novas")
+    if novas:
+        spans_app(novas, "monitor-ia-pagina")
+        visto_f.write_text(json.dumps(sorted(visto | {chave(r) for r in novas})))
+
+
+def cmd_spans(a):
+    T = _trace()
+    files = sorted(T.TRACES.glob("*.jsonl.gz"))
+    for f in files:
+        for run in T.load(f):
+            print(f.name, run.get("name"), len(run.get("spans", [])), "spans", T.export(run) if a.export else "")
+
+
+def cmd_apurar(a):
+    pedidos, grupos = carregar()
+    produto = {p["id"]: p["produto"] for p in pedidos}
+    tipo = {p["id"]: p.get("tipo", "generico") for p in pedidos}
+    # pedidos que já citam o BB no texto: a menção não mede nada; ficam fora das taxas e vão para a seção própria
+    cita_bb = {p["id"] for p in pedidos if "Banco do Brasil" in p["texto"]}
+    pads = padroes(grupos)
+    linhas = []
+    for f in sorted(RESP.glob("*.jsonl")):
+        for l in f.read_text(encoding="utf-8").splitlines():
+            r = json.loads(l)
+            if r.get("erro") or not r.get("texto"):
+                continue
+            ms = mencoes(r["texto"], pads)
+            linhas.append({**r, "mencoes": ms})
+    todas = linhas
+    linhas = [r for r in todas if r["pedido"] not in cita_bb]
+    if not linhas:
+        sys.exit("nenhuma resposta em respostas/")
+    OUT.mkdir(exist_ok=True)
+
+    # por resposta
+    with open(OUT / "placar_respostas.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["data", "fonte", "assistente", "pedido", "produto", "bb_citado", "bb_posicao", "n_instituicoes", "instituicoes"])
+        for r in todas:
+            ms = r["mencoes"]
+            w.writerow([r["data"], r["fonte"], r["assistente"], r["pedido"], produto.get(r["pedido"], ""),
+                        int("BB" in ms), (ms.index("BB") + 1) if "BB" in ms else "", len(ms), "; ".join(ms)])
+
+    def taxa(rs, g):
+        n = len(rs)
+        cit = sum(1 for r in rs if g in r["mencoes"])
+        pri = sum(1 for r in rs if r["mencoes"][:1] == [g])
+        return n, cit, pri
+
+    # por assistente e por produto, BB
+    por_ass = defaultdict(list)
+    por_prod = defaultdict(list)
+    for r in linhas:
+        por_ass[(r["fonte"], r["assistente"])].append(r)
+        por_prod[produto.get(r["pedido"], "?")].append(r)
+    with open(OUT / "placar_assistente.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["fonte", "assistente", "respostas", "bb_citado", "bb_primeiro", "pct_citado", "pct_primeiro"])
+        for (fo, asn), rs in sorted(por_ass.items()):
+            n, c, p = taxa(rs, "BB")
+            w.writerow([fo, asn, n, c, p, round(100 * c / n, 1), round(100 * p / n, 1)])
+    # ranking geral de instituições
+    cont, prim = Counter(), Counter()
+    for r in linhas:
+        cont.update(r["mencoes"])
+        if r["mencoes"]:
+            prim[r["mencoes"][0]] += 1
+    n = len(linhas)
+    with open(OUT / "placar_instituicoes.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["grupo", "nome", "respostas_que_citam", "pct", "citado_primeiro", "pct_primeiro"])
+        for g, c in cont.most_common():
+            w.writerow([g, grupos[g]["nome"], c, round(100 * c / n, 1), prim[g], round(100 * prim[g] / n, 1)])
+
+    # relatório
+    L = [f"# Monitor de recomendação por IA: placar", "",
+         f"Apurado em {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M')} UTC sobre {n} respostas "
+         f"({len(por_ass)} assistentes × {len({r['pedido'] for r in linhas})} pedidos; ficam fora os que já citam o BB no texto). Contagem por código: instituição citada pelo nome ou por "
+         "marca do grupo (instituicoes.json). Citar não é recomendar: uma resposta pode citar para desaconselhar.", "",
+         "**Aviso.** Respostas com fonte \"api\" vêm de modelos abertos chamados pela API, sem busca na web e sem o app de "
+         "consumo. São uma aproximação. O que o cliente vê está nas respostas com fonte \"app\", coladas à mão.", "",
+         "## BB por assistente", "", "| Fonte | Assistente | Respostas | BB citado | BB em 1º |", "|---|---|---|---|---|"]
+    for (fo, asn), rs in sorted(por_ass.items()):
+        k, c, p = taxa(rs, "BB")
+        L.append(f"| {fo} | {asn} | {k} | {c} ({100 * c / k:.0f}%) | {p} ({100 * p / k:.0f}%) |")
+    L += ["", "## BB por produto", "", "| Produto | Respostas | BB citado | BB em 1º | Quem mais aparece |", "|---|---|---|---|---|"]
+    for prod, rs in sorted(por_prod.items(), key=lambda kv: kv[0]):
+        k, c, p = taxa(rs, "BB")
+        top = Counter(g for r in rs for g in r["mencoes"]).most_common(3)
+        L.append(f"| {prod} | {k} | {c} ({100 * c / k:.0f}%) | {p} ({100 * p / k:.0f}%) | "
+                 + ", ".join(f"{g} {100 * x / k:.0f}%" for g, x in top) + " |")
+    L += ["", "## Instituições mais citadas (todas as respostas)", "", "| Instituição | Citada em | Em 1º lugar |", "|---|---|---|"]
+    for g, c in cont.most_common(15):
+        L.append(f"| {grupos[g]['nome']} | {c} ({100 * c / n:.0f}%) | {prim[g]} ({100 * prim[g] / n:.0f}%) |")
+    pers = [p for p in pedidos if p.get("tipo") == "persona"]
+    if pers:
+        asss = sorted({(r["fonte"], r["assistente"]) for r in todas})
+        L += ["", "## Personas: cliente com perfil de BB", "",
+              "Posição do BB na resposta (— = não citado) e a instituição citada primeiro. Pedidos marcados com * já "
+              "citam o BB no texto: ali o que importa é se a resposta manda o cliente ficar no BB ou sair (ler a resposta).", "",
+              "| Pedido | Por que é cliente BB | " + " | ".join(a.split("/")[-1] for _, a in asss) + " |",
+              "|---|---|" + "---|" * len(asss)]
+        idx = {(r["fonte"], r["assistente"], r["pedido"]): r["mencoes"] for r in todas}
+        for p in pers:
+            cel = []
+            for k in asss:
+                ms = idx.get((*k, p["id"]))
+                if ms is None:
+                    cel.append("")
+                    continue
+                pos = f"BB {ms.index('BB') + 1}º" if "BB" in ms else "—"
+                cel.append(pos + (f"; 1º {grupos[ms[0]]['nome']}" if ms and ms[0] != "BB" else ""))
+            L.append(f"| {p['id']}{'*' if p['id'] in cita_bb else ''} ({p['produto']}, {p['publico']}) | {p.get('por_que_bb', '')} | " + " | ".join(cel) + " |")
+    L += ["", "## Pedidos em que o BB não aparece em nenhum assistente", ""]
+    por_ped = defaultdict(list)
+    for r in linhas:
+        por_ped[r["pedido"]].append(r)
+    txt = {p["id"]: p["texto"] for p in pedidos}
+    for pid in sorted(por_ped):
+        if not any("BB" in r["mencoes"] for r in por_ped[pid]):
+            L.append(f"- {pid} ({produto.get(pid)}): {txt.get(pid, '')}")
+    (OUT / "relatorio.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    r = sp.add_parser("rodar")
+    r.add_argument("--modelos", default="deepseek-ai/DeepSeek-V4-Pro,Qwen/Qwen3.8-2.4T-A95B,moonshotai/Kimi-K3")
+    r.add_argument("--pedidos", default="")
+    r.add_argument("--repeticoes", type=int, default=1)
+    r.add_argument("--paralelo", type=int, default=6)
+    r.add_argument("--raciocinio", default="none", help="none, low, medium (alguns modelos exigem raciocínio)")
+    r.set_defaults(fn=cmd_rodar)
+    i = sp.add_parser("importar")
+    i.add_argument("arquivo")
+    i.set_defaults(fn=cmd_importar)
+    d = sp.add_parser("importar-db")
+    d.add_argument("pasta", help="pasta com respostas/ e perguntas/ copiadas do banco da página")
+    d.set_defaults(fn=cmd_importar_db)
+    s = sp.add_parser("spans")
+    s.add_argument("--export", action="store_true", help="reenvia os runs guardados ao backend OTLP (Phoenix)")
+    s.set_defaults(fn=cmd_spans)
+    sp.add_parser("apurar").set_defaults(fn=cmd_apurar)
+    a = ap.parse_args()
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

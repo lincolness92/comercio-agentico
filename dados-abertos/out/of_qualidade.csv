@@ -1,0 +1,188 @@
+inst,familia,versao,status,tls,registros,com_preco_util,pct_preco_util,tipos,problemas
+BB,accounts_personal-accounts,1.1.0,200,padrão (certifi/Mozilla),3,3,100.0,CONTA_DEPOSITO_A_VISTA;CONTA_PAGAMENTO_PRE_PAGA;CONTA_POUPANCA,ignora page-size (=1.0 por página)
+BB,accounts_business-accounts,1.1.0,200,padrão (certifi/Mozilla),3,3,100.0,CONTA_DEPOSITO_A_VISTA;CONTA_PAGAMENTO_PRE_PAGA;CONTA_POUPANCA,ignora page-size (=1.0 por página)
+BB,creditcards_personal-credit-cards,1.1.0,200,padrão (certifi/Mozilla),31,31,100.0,CARTAO  DOTZ INTERNACIONAL VISA;CARTAO ALTUS;CARTAO AME GOLD MASTERCARD;CARTAO DOTZ PLATINUM VISA;KABUM VISA GOLD;OUROCARD AGRONEGOCIO PLATINUM VISA;OUROCARD BONUS CELULAR VISA INTERNATIONA;OUROCARD COOPERATIVO INTERNATIONAL VISA;OUROCARD ELO;OUROCAR,ignora page-size (=1.0 por página)
+BB,creditcards_business-credit-cards,1.1.0,200,padrão (certifi/Mozilla),10,6,60.0,CARTAO DE PAGAMENTO FEDERAL ELO;CARTAO DE PAGAMENTO SETOR PÚBLICO ELO;CARTAO PAGAMENTO GOVERNO FEDERAL VISA;CARTAO PAGAMENTO SETOR PUBLICO VISA;OUROCARD CORPORATIVO ELO;OUROCARD CORPORATIVO VISA;OUROCARD EMPRESARIAL ELO;OUROCARD EMPRESARIAL VISA;OURO,ignora page-size (=1.0 por página); 4 de 10 produtos sem taxa (tudo zero)
+BB,loans_personal-loans,1.1.0,200,padrão (certifi/Mozilla),5,2,40.0,EMPRESTIMO_CHEQUE_ESPECIAL;EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO;EMPRESTIMO_CREDITO_PESSOAL_SEM_CONSIGNAC;EMPRESTIMO_HOME_EQUITY;EMPRESTIMO_MICROCREDITO_PRODUTIVO_ORIENT,ignora page-size (=1.0 por página); 3 de 5 produtos sem taxa (tudo zero)
+BB,loans_business-loans,1.1.0,200,padrão (certifi/Mozilla),5,4,80.0,EMPRESTIMO_CAPITAL_GIRO_PRAZO_VENCIMENTO;EMPRESTIMO_CAPITAL_GIRO_ROTATIVO;EMPRESTIMO_CHEQUE_ESPECIAL;EMPRESTIMO_CONTA_GARANTIDA;EMPRESTIMO_MICROCREDITO_PRODUTIVO_ORIENT,ignora page-size (=1.0 por página); 1 de 5 produtos sem taxa (tudo zero)
+BB,financings_personal-financings,1.1.0,200,padrão (certifi/Mozilla),9,1,11.1,FINANCIAMENTO_AQUISICAO_BENS_OUTROS_BENS;FINANCIAMENTO_AQUISICAO_BENS_VEICULOS_AU;FINANCIAMENTO_IMOBILIARIO_SISTEMA_FINANC;FINANCIAMENTO_MICROCREDITO;FINANCIAMENTO_RURAL_COMERCIALIZACAO;FINANCIAMENTO_RURAL_CUSTEIO;FINANCIAMENTO_RURAL_INDUSTRIALIZACAO,ignora page-size (=1.0 por página); 8 de 9 produtos sem taxa (tudo zero)
+BB,financings_business-financings,1.1.0,200,padrão (certifi/Mozilla),7,2,28.6,FINANCIAMENTO_AQUISICAO_BENS_OUTROS_BENS;FINANCIAMENTO_IMOBILIARIO_SISTEMA_FINANC;FINANCIAMENTO_RURAL_COMERCIALIZACAO;FINANCIAMENTO_RURAL_CUSTEIO;FINANCIAMENTO_RURAL_INDUSTRIALIZACAO;FINANCIAMENTO_RURAL_INVESTIMENTO,ignora page-size (=1.0 por página); 5 de 7 produtos sem taxa (tudo zero)
+BB,invoicefinancings_personal-invoice-financings,1.1.0,200,padrão (certifi/Mozilla),3,0,0.0,ANTECIPACAO_FATURA_CARTAO_CREDITO;DESCONTO_CHEQUES;OUTROS_TITULOS_DESCONTADOS,ignora page-size (=1.0 por página); 3 de 3 produtos sem taxa (tudo zero)
+BB,invoicefinancings_business-invoice-financings,1.1.0,200,padrão (certifi/Mozilla),5,2,40.0,ANTECIPACAO_FATURA_CARTAO_CREDITO;DESCONTO_CHEQUES;DESCONTO_DUPLICATAS;OUTROS_DIREITOS_CREDITORIOS_DESCONTADOS;OUTROS_TITULOS_DESCONTADOS,ignora page-size (=1.0 por página); 3 de 5 produtos sem taxa (tudo zero)
+BB,unarranged_personal-unarranged-account-overdraft,1.1.0,200,padrão (certifi/Mozilla),1,1,100.0,,participant.cnpjNumber inválido: BCODOBRASIL191
+BB,unarranged_business-unarranged-account-overdraft,1.1.0,200,padrão (certifi/Mozilla),1,1,100.0,,participant.cnpjNumber inválido: BCODOBRASIL191
+BB,investments_bank-fixed-incomes,1.1.0,200,padrão (certifi/Mozilla),21,21,100.0,CDB;LCA;LCI,
+BB,investments_credit-fixed-incomes,1.1.0,200,padrão (certifi/Mozilla),6,,,CRA;CRI;DEBENTURES,
+BB,investments_funds,1.1.0,200,padrão (certifi/Mozilla),247,247,100.0,BB AÇÕES ALOCAÇÃO ETF FUNDO DE INVESTIME;BB AÇÕES BOLSAS ASIÁTICAS EX-JAPÃO FUNDO;BB AÇÕES DUAL STRATEGY PRIVATE FUNDO DE ;BB AÇÕES EXPORTAÇÃO FIC FIF RESPONSABILI;BB AÇÕES FX NORDEA GLOBAL CLIMATE  AND  ;BB AÇÕES GAMES FUNDO DE INVESTIMENTO EM ;BB A,
+BB,investments_treasure-titles,1.1.0,200,padrão (certifi/Mozilla),1,,,TESOURO_DIRETO,
+BB,investments_variable-incomes,1.1.0,200,padrão (certifi/Mozilla),4,,,ACOES;FUNDO_INDICES,
+BB,exchange_online-rates,1.1.0,200,padrão (certifi/Mozilla),68,,,,
+BB,exchange_vet-values,1.1.0,200,padrão (certifi/Mozilla),241,,,,
+BB,insurance_personals,2.1.0,200,padrão (certifi/Mozilla),1,,,,participant.cnpjNumber inválido: BCODOBRASIL191
+BB,pension_risk-coverages,2.1.0,200,padrão (certifi/Mozilla),1,,,,participant.cnpjNumber inválido: BCODOBRASIL191
+BB,pension_survival-coverages,2.1.0,200,padrão (certifi/Mozilla),1,,,,participant.cnpjNumber inválido: BCODOBRASIL191
+BB,capitalization_bonds,2.1.0,200,padrão (certifi/Mozilla),1,,,,participant.cnpjNumber inválido: BCODOBRASIL191
+Caixa,accounts_personal-accounts,1.1.0,200,só com raiz ICP-Brasil,2,2,100.0,CONTA_DEPOSITO_A_VISTA;CONTA_POUPANCA,
+Caixa,accounts_business-accounts,1.1.0,200,só com raiz ICP-Brasil,2,2,100.0,CONTA_DEPOSITO_A_VISTA;CONTA_POUPANCA,
+Caixa,creditcards_personal-credit-cards,1.1.0,200,só com raiz ICP-Brasil,16,0,0.0,CAIXA Elo Grafite;CAIXA Elo Grafite Mulher;CAIXA Elo Mais;CAIXA Elo Nanquim;CAIXA Elo Sim;CAIXA Elo Sim Mulher;CAIXA TEM Elo;CAIXA TEM Visa;CAIXA Visa Gold;CAIXA Visa Infinite;CAIXA Visa Infinite Investidor;CAIXA Visa Platinum;CAIXA Visa Platinum Mul,16 de 16 produtos sem taxa (tudo zero)
+Caixa,creditcards_business-credit-cards,1.1.0,200,só com raiz ICP-Brasil,4,0,0.0,CAIXA Elo Empresarial;CAIXA Elo Empresarial Grafite;CAIXA Elo Empresarial Mais;CAIXA Visa Empresarial,4 de 4 produtos sem taxa (tudo zero)
+Caixa,loans_personal-loans,1.1.0,200,só com raiz ICP-Brasil,5,3,60.0,EMPRESTIMO_CHEQUE_ESPECIAL;EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO;EMPRESTIMO_CREDITO_PESSOAL_SEM_CONSIGNAC;EMPRESTIMO_HOME_EQUITY;EMPRESTIMO_MICROCREDITO_PRODUTIVO_ORIENT,2 de 5 produtos sem taxa (tudo zero)
+Caixa,loans_business-loans,1.1.0,200,só com raiz ICP-Brasil,6,4,66.7,EMPRESTIMO_CAPITAL_GIRO_PRAZO_VENCIMENTO;EMPRESTIMO_CHEQUE_ESPECIAL;EMPRESTIMO_CONTA_GARANTIDA;EMPRESTIMO_MICROCREDITO_PRODUTIVO_ORIENT,2 de 6 produtos sem taxa (tudo zero)
+Caixa,financings_personal-financings,1.1.0,200,só com raiz ICP-Brasil,6,6,100.0,FINANCIAMENTO_AQUISICAO_BENS_VEICULOS_AU;FINANCIAMENTO_IMOBILIARIO_SISTEMA_FINANC;FINANCIAMENTO_RURAL_COMERCIALIZACAO;FINANCIAMENTO_RURAL_CUSTEIO;FINANCIAMENTO_RURAL_INVESTIMENTO,
+Caixa,financings_business-financings,1.1.0,200,só com raiz ICP-Brasil,6,4,66.7,FINANCIAMENTO_AQUISICAO_BENS_VEICULOS_AU;FINANCIAMENTO_MICROCREDITO;FINANCIAMENTO_RURAL_COMERCIALIZACAO;FINANCIAMENTO_RURAL_CUSTEIO;FINANCIAMENTO_RURAL_INDUSTRIALIZACAO;FINANCIAMENTO_RURAL_INVESTIMENTO,2 de 6 produtos sem taxa (tudo zero)
+Caixa,invoicefinancings_personal-invoice-financings,1.1.0,200,só com raiz ICP-Brasil,1,0,0.0,OUTROS_TITULOS_DESCONTADOS,1 de 1 produtos sem taxa (tudo zero)
+Caixa,invoicefinancings_business-invoice-financings,1.1.0,200,só com raiz ICP-Brasil,2,2,100.0,DESCONTO_CHEQUES;DESCONTO_DUPLICATAS,
+Caixa,unarranged_personal-unarranged-account-overdraft,1.1.0,200,só com raiz ICP-Brasil,1,0,0.0,,1 de 1 produtos sem taxa (tudo zero)
+Caixa,unarranged_business-unarranged-account-overdraft,1.1.0,200,só com raiz ICP-Brasil,1,0,0.0,,1 de 1 produtos sem taxa (tudo zero)
+Caixa,investments_bank-fixed-incomes,1.1.0,200,só com raiz ICP-Brasil,38,36,94.7,CDB;LCA;LCI,
+Caixa,investments_credit-fixed-incomes,1.1.0,200,só com raiz ICP-Brasil,2,,,DEBENTURES,
+Caixa,investments_funds,1.1.0,200,só com raiz ICP-Brasil,72,72,100.0,CAIXA BRASIL 2027 TP X FIF RF LP - RESP ;CAIXA FI ACOES BDR NIVEL I;CAIXA FI ACOES BRASIL IBX-50;CAIXA FI ACOES DIVIDENDOS;CAIXA FI ACOES IBOVESPA ATIVO;CAIXA FI ACOES IBRX ATIVO;CAIXA FI ACOES INSTITUCIONAL BDR NIVEL I;CAIXA FI BRASIL 2024 X TP RF;C,meta.totalRecords=172 mas vieram 72
+Caixa,investments_treasure-titles,1.1.0,200,só com raiz ICP-Brasil,1,,,TESOURO_DIRETO,
+Caixa,investments_variable-incomes,1.1.0,200,só com raiz ICP-Brasil,8,,,ACOES;FUNDO_INDICES,
+Caixa,exchange_online-rates,1.1.0,200,só com raiz ICP-Brasil,30,,,,meta.totalRecords=130 mas vieram 30
+Caixa,exchange_vet-values,1.1.0,200,só com raiz ICP-Brasil,26,,,,meta.totalRecords=126 mas vieram 26
+Caixa,insurance_personals,2.1.0,200,só com raiz ICP-Brasil,3,,,,
+Caixa,pension_risk-coverages,2.1.0,200,só com raiz ICP-Brasil,94,,,,
+Caixa,pension_survival-coverages,2.1.0,200,só com raiz ICP-Brasil,5,,,,
+Caixa,capitalization_bonds,2.1.0,200,só com raiz ICP-Brasil,21,,,,
+Itaú,accounts_personal-accounts,1.1.0,200,padrão (certifi/Mozilla),7,7,100.0,CONTA_DEPOSITO_A_VISTA;CONTA_PAGAMENTO_PRE_PAGA;CONTA_POUPANCA,
+Itaú,accounts_business-accounts,1.1.0,200,padrão (certifi/Mozilla),1,1,100.0,CONTA_DEPOSITO_A_VISTA,
+Itaú,creditcards_personal-credit-cards,1.1.0,200,padrão (certifi/Mozilla),273,150,54.9,AZUL ITAU MASTERCARD GOLD;AZUL ITAU MASTERCARD PLATINUM;AZUL ITAU MASTERCARD SKYLINE;AZUL ITAU MC INTERNACIONAL;AZUL ITAU VISA GOLD;AZUL ITAU VISA INFINITE;AZUL ITAU VISA INTERNACIONAL;AZUL ITAU VISA PLATINUM;Azul Itaú Mastercard Gold;Azul Itaú Maste,123 de 273 produtos sem taxa (tudo zero)
+Itaú,creditcards_business-credit-cards,1.1.0,200,padrão (certifi/Mozilla),45,4,8.9,CARTAO ITAU CORPORATE MASTERCARD;CARTAO ITAU CORPORATE VISA;CARTAO ITAU CORPORATE VISA INFINITE;CARTAO ITAU CTA MASTERCARD;CARTAO ITAU CTA VISA;CARTAO ITAU CTAH MASTERCARD;CARTAO ITAU CTAH VISA;CARTAO ITAU PURCHASING MASTERCARD;CARTAO ITAU PURCHASING,41 de 45 produtos sem taxa (tudo zero)
+Itaú,loans_personal-loans,1.1.0,200,padrão (certifi/Mozilla),5,4,80.0,EMPRESTIMO_CHEQUE_ESPECIAL;EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO;EMPRESTIMO_CREDITO_PESSOAL_SEM_CONSIGNAC;EMPRESTIMO_HOME_EQUITY,1 de 5 produtos sem taxa (tudo zero)
+Itaú,loans_business-loans,1.1.0,200,padrão (certifi/Mozilla),4,4,100.0,EMPRESTIMO_CAPITAL_GIRO_PRAZO_VENCIMENTO;EMPRESTIMO_CHEQUE_ESPECIAL;EMPRESTIMO_CONTA_GARANTIDA,
+Itaú,financings_personal-financings,1.1.0,200,padrão (certifi/Mozilla),7,7,100.0,FINANCIAMENTO_AQUISICAO_BENS_VEICULOS_AU;FINANCIAMENTO_IMOBILIARIO_SISTEMA_FINANC;FINANCIAMENTO_MICROCREDITO;FINANCIAMENTO_RURAL_COMERCIALIZACAO;FINANCIAMENTO_RURAL_CUSTEIO;FINANCIAMENTO_RURAL_INVESTIMENTO,
+Itaú,financings_business-financings,1.1.0,200,padrão (certifi/Mozilla),0,0,,,
+Itaú,invoicefinancings_business-invoice-financings,1.1.0,200,padrão (certifi/Mozilla),4,3,75.0,ANTECIPACAO_FATURA_CARTAO_CREDITO;DESCONTO_CHEQUES;DESCONTO_DUPLICATAS;OUTROS_DIREITOS_CREDITORIOS_DESCONTADOS,1 de 4 produtos sem taxa (tudo zero)
+Itaú,unarranged_personal-unarranged-account-overdraft,1.1.0,200,padrão (certifi/Mozilla),1,1,100.0,,
+Itaú,unarranged_business-unarranged-account-overdraft,1.1.0,200,padrão (certifi/Mozilla),1,1,100.0,,
+Itaú,investments_bank-fixed-incomes,1.1.0,200,padrão (certifi/Mozilla),1723,1704,98.9,CDB;LCA;LCI,
+Itaú,investments_credit-fixed-incomes,1.1.0,200,padrão (certifi/Mozilla),9,,,CRA;CRI;DEBENTURES,
+Itaú,investments_funds,1.1.0,200,padrão (certifi/Mozilla),1801,1801,100.0, ITAÚ SIRIUS OFF PREV AÇÕES INVESTIMENTO; MASTER PRIVATE MULTI AÇÕES FUNDO DE INV;2FLY FUNDO DE INVESTIMENTO FINANCEIRO MU;3 ILHAS A FUNDO DE INVESTIMENTO FINANCEI;3I ITAÚ IDEIAS DE INVESTIMENTO E-SPORTS ;3I ITAÚ IDEIAS DE INVESTIMENTO HEALTH CA;A1 H,
+Itaú,investments_treasure-titles,1.1.0,200,padrão (certifi/Mozilla),1,,,TESOURO_DIRETO,
+Itaú,investments_variable-incomes,1.1.0,200,padrão (certifi/Mozilla),2,,,ACOES;FUNDO_INDICES,
+Itaú,exchange_online-rates,1.1.0,200,padrão (certifi/Mozilla),160,,,,
+Itaú,exchange_vet-values,1.1.0,200,padrão (certifi/Mozilla),56,,,,
+Itaú,acquiring-services_personals,1.1.0,200,padrão (certifi/Mozilla),2,,,,
+Itaú,acquiring-services_businesses,1.1.0,200,padrão (certifi/Mozilla),2,,,,
+Itaú,insurance_personals,2.1.0,200,padrão (certifi/Mozilla),6,,,,participant.cnpjNumber inválido: 6BJWLZCN000150
+Itaú,pension_risk-coverages,2.1.0,200,padrão (certifi/Mozilla),2,,,,
+Itaú,pension_survival-coverages,2.1.0,200,padrão (certifi/Mozilla),1385,,,,
+Itaú,capitalization_bonds,2.1.0,200,padrão (certifi/Mozilla),21,,,,
+Bradesco,accounts_personal-accounts,1.1.0,200,só com raiz ICP-Brasil,2,2,100.0,CONTA_DEPOSITO_A_VISTA;CONTA_POUPANCA,
+Bradesco,accounts_business-accounts,1.1.0,200,só com raiz ICP-Brasil,3,3,100.0,CONTA_DEPOSITO_A_VISTA;CONTA_PAGAMENTO_PRE_PAGA;CONTA_POUPANCA,
+Bradesco,creditcards_personal-credit-cards,1.1.0,200,só com raiz ICP-Brasil,21,20,95.2,AMEX GOLD CARD;AMEX GREEN;ELO DINERS CLUB;ELO GRAFITE;ELO INTERNACIONAL;ELO INTERNACIONAL BASICO;ELO MAIS;ELO NANQUIM;GOL SMILES VISA GOLD;GOL SMILES VISA INFINITE;GOL SMILES VISA PLATINUM;LIKE VISA SIGNATURE;MASTERCARD BLACK;NEO VISA PLATINUM;UNIVER,1 de 21 produtos sem taxa (tudo zero)
+Bradesco,creditcards_business-credit-cards,1.1.0,200,só com raiz ICP-Brasil,33,7,21.2,AMERICAN EXPRESS BUSINESS;AMERICAN EXPRESS BUSINESS PLATINUM;AMERICAN EXPRESS CONTA EBTA;AMERICAN EXPRESS CONTA HOTEL;AMERICAN EXPRESS CORPORATE;AMERICAN EXPRESS CORPORATE EVENTOS;AMERICAN EXPRESS CORPORATE PURCHASING;AMERICAN EXPRESS GOLD CORPORATE;,26 de 33 produtos sem taxa (tudo zero)
+Bradesco,loans_personal-loans,1.1.0,200,só com raiz ICP-Brasil,6,6,100.0,EMPRESTIMO_CHEQUE_ESPECIAL;EMPRESTIMO_CONTA_GARANTIDA;EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO;EMPRESTIMO_CREDITO_PESSOAL_SEM_CONSIGNAC;EMPRESTIMO_HOME_EQUITY;EMPRESTIMO_MICROCREDITO_PRODUTIVO_ORIENT,
+Bradesco,loans_business-loans,1.1.0,200,só com raiz ICP-Brasil,6,5,83.3,EMPRESTIMO_CAPITAL_GIRO_PRAZO_VENCIMENTO;EMPRESTIMO_CAPITAL_GIRO_ROTATIVO;EMPRESTIMO_CHEQUE_ESPECIAL;EMPRESTIMO_CONTA_GARANTIDA;EMPRESTIMO_MICROCREDITO_PRODUTIVO_ORIENT,1 de 6 produtos sem taxa (tudo zero)
+Bradesco,financings_personal-financings,1.1.0,200,só com raiz ICP-Brasil,8,7,87.5,FINANCIAMENTO_AQUISICAO_BENS_OUTROS_BENS;FINANCIAMENTO_AQUISICAO_BENS_VEICULOS_AU;FINANCIAMENTO_IMOBILIARIO_SISTEMA_FINANC;FINANCIAMENTO_RURAL_COMERCIALIZACAO;FINANCIAMENTO_RURAL_CUSTEIO;FINANCIAMENTO_RURAL_INDUSTRIALIZACAO;FINANCIAMENTO_RURAL_INVEST,1 de 8 produtos sem taxa (tudo zero)
+Bradesco,financings_business-financings,1.1.0,200,só com raiz ICP-Brasil,8,8,100.0,FINANCIAMENTO_AQUISICAO_BENS_OUTROS_BENS;FINANCIAMENTO_AQUISICAO_BENS_VEICULOS_AU;FINANCIAMENTO_IMOBILIARIO_SISTEMA_FINANC;FINANCIAMENTO_RURAL_COMERCIALIZACAO;FINANCIAMENTO_RURAL_CUSTEIO;FINANCIAMENTO_RURAL_INDUSTRIALIZACAO;FINANCIAMENTO_RURAL_INVEST,
+Bradesco,invoicefinancings_personal-invoice-financings,1.1.0,200,só com raiz ICP-Brasil,4,1,25.0,ANTECIPACAO_FATURA_CARTAO_CREDITO;DESCONTO_CHEQUES;DESCONTO_DUPLICATAS;OUTROS_TITULOS_DESCONTADOS,3 de 4 produtos sem taxa (tudo zero)
+Bradesco,invoicefinancings_business-invoice-financings,1.1.0,200,só com raiz ICP-Brasil,3,3,100.0,ANTECIPACAO_FATURA_CARTAO_CREDITO;DESCONTO_CHEQUES;DESCONTO_DUPLICATAS,
+Bradesco,unarranged_personal-unarranged-account-overdraft,1.1.0,200,só com raiz ICP-Brasil,1,1,100.0,,
+Bradesco,unarranged_business-unarranged-account-overdraft,1.1.0,200,só com raiz ICP-Brasil,1,1,100.0,,
+Bradesco,investments_bank-fixed-incomes,1.1.0,200,só com raiz ICP-Brasil,143,143,100.0,CDB;LCA;LCI,
+Bradesco,investments_funds,1.1.0,200,só com raiz ICP-Brasil,459,459,100.0,A1 HEDGE FUNDO DE INVESTIMENTO EM COTAS ;ABSOLUTE ALPHA GLOBAL FUNDO DE INVESTIME;ABSOLUTE ALPHA MARB FUNDO DE INVESTIMENT;ABSOLUTE HEDGE FUNDO DE INVESTIMENTO EM ;ABSOLUTE PACE LONG BIASED FUNDO DE INVES;ABSOLUTE VERTEX BP FUNDO DE INVESTIMENTO;ABSO,
+Bradesco,exchange_online-rates,1.1.0,200,só com raiz ICP-Brasil,240,,,,
+Bradesco,exchange_vet-values,1.1.0,200,só com raiz ICP-Brasil,88,,,,
+Bradesco,insurance_personals,2.1.0,200,só com raiz ICP-Brasil,1,,,,
+Bradesco,pension_risk-coverages,2.1.0,200,só com raiz ICP-Brasil,1,,,,
+Bradesco,pension_survival-coverages,2.1.0,500,só com raiz ICP-Brasil,0,,,,
+Bradesco,capitalization_bonds,2.1.0,200,só com raiz ICP-Brasil,1,,,,
+Santander,accounts_personal-accounts,1.1.0,200,padrão (certifi/Mozilla),1,1,100.0,CONTA_DEPOSITO_A_VISTA,
+Santander,accounts_business-accounts,1.1.0,200,padrão (certifi/Mozilla),1,1,100.0,CONTA_DEPOSITO_A_VISTA,
+Santander,loans_personal-loans,1.1.0,200,padrão (certifi/Mozilla),7,7,100.0,EMPRESTIMO_CHEQUE_ESPECIAL;EMPRESTIMO_CONTA_GARANTIDA;EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO;EMPRESTIMO_CREDITO_PESSOAL_SEM_CONSIGNAC;EMPRESTIMO_HOME_EQUITY,
+Santander,loans_business-loans,1.1.0,200,padrão (certifi/Mozilla),4,4,100.0,EMPRESTIMO_CAPITAL_GIRO_PRAZO_VENCIMENTO;EMPRESTIMO_CHEQUE_ESPECIAL;EMPRESTIMO_CONTA_GARANTIDA,
+Santander,financings_personal-financings,1.1.0,200,padrão (certifi/Mozilla),9,9,100.0,FINANCIAMENTO_IMOBILIARIO_SISTEMA_FINANC;FINANCIAMENTO_MICROCREDITO;FINANCIAMENTO_RURAL_COMERCIALIZACAO;FINANCIAMENTO_RURAL_CUSTEIO;FINANCIAMENTO_RURAL_INDUSTRIALIZACAO;FINANCIAMENTO_RURAL_INVESTIMENTO,
+Santander,financings_business-financings,1.1.0,200,padrão (certifi/Mozilla),12,12,100.0,FINANCIAMENTO_AQUISICAO_BENS_OUTROS_BENS;FINANCIAMENTO_AQUISICAO_BENS_VEICULOS_AU;FINANCIAMENTO_IMOBILIARIO_SISTEMA_FINANC;FINANCIAMENTO_RURAL_COMERCIALIZACAO;FINANCIAMENTO_RURAL_CUSTEIO;FINANCIAMENTO_RURAL_INDUSTRIALIZACAO;FINANCIAMENTO_RURAL_INVEST,
+Santander,invoicefinancings_personal-invoice-financings,1.1.0,200,padrão (certifi/Mozilla),1,1,100.0,DESCONTO_DUPLICATAS,
+Santander,invoicefinancings_business-invoice-financings,1.1.0,200,padrão (certifi/Mozilla),3,2,66.7,ANTECIPACAO_FATURA_CARTAO_CREDITO;DESCONTO_CHEQUES;DESCONTO_DUPLICATAS,1 de 3 produtos sem taxa (tudo zero)
+Santander,unarranged_personal-unarranged-account-overdraft,1.1.0,200,padrão (certifi/Mozilla),1,1,100.0,,
+Santander,unarranged_business-unarranged-account-overdraft,1.1.0,200,padrão (certifi/Mozilla),1,1,100.0,,
+Santander,investments_bank-fixed-incomes,1.1.0,200,padrão (certifi/Mozilla),56,38,67.9,CDB;LCA;LCI;RDB,
+Santander,investments_credit-fixed-incomes,1.1.0,200,padrão (certifi/Mozilla),6,,,CRA;CRI;DEBENTURES,
+Santander,investments_funds,1.1.0,200,padrão (certifi/Mozilla),747,747,100.0,20 I MULTIMERCADO CREDITO PRIVADO CIC;20 II MULTIMERCADO CREDITO PRIVADO CIC;49 I MULTIMERCADO CREDITO PRIVADO CIC;49 II MULTIMERCADO CRED PRIV CIC;ABS TOTAL MULT - CIC FIF RESP LIM VERTIC;ABSOLUTE CIC FIF MULT VERTICE S;ACE ACTION VERTICE S MULT - C,ignora page-size (=373.5 por página)
+Santander,exchange_online-rates,1.1.0,200,padrão (certifi/Mozilla),160,,,,
+Santander,exchange_vet-values,1.1.0,200,padrão (certifi/Mozilla),55,,,,
+Santander,insurance_personals,2.1.0,200,padrão (certifi/Mozilla),1,,,,
+Santander,pension_risk-coverages,2.1.0,200,padrão (certifi/Mozilla),1,,,,
+Santander,pension_survival-coverages,2.1.0,200,padrão (certifi/Mozilla),1,,,,
+Santander,capitalization_bonds,2.1.0,200,padrão (certifi/Mozilla),1,,,,
+Nubank,accounts_personal-accounts,1.1.0,200,padrão (certifi/Mozilla),1,1,100.0,CONTA_PAGAMENTO_PRE_PAGA,
+Nubank,accounts_business-accounts,1.1.0,200,padrão (certifi/Mozilla),1,1,100.0,CONTA_PAGAMENTO_PRE_PAGA,
+Nubank,creditcards_personal-credit-cards,1.1.0,200,padrão (certifi/Mozilla),4,4,100.0,Croma;Roxinho;Ultravioleta,meta.totalRecords=1 mas vieram 4
+Nubank,creditcards_business-credit-cards,1.1.0,200,padrão (certifi/Mozilla),1,1,100.0,Roxinho,
+Nubank,loans_personal-loans,1.1.0,200,padrão (certifi/Mozilla),2,2,100.0,EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO;EMPRESTIMO_CREDITO_PESSOAL_SEM_CONSIGNAC,meta.totalRecords=1 mas vieram 2
+Nubank,loans_business-loans,1.1.0,200,padrão (certifi/Mozilla),2,2,100.0,EMPRESTIMO_CAPITAL_GIRO_PRAZO_VENCIMENTO,meta.totalRecords=1 mas vieram 2
+Nubank,investments_bank-fixed-incomes,1.1.0,200,padrão (certifi/Mozilla),26,26,100.0,CDB;LCA;LCI,meta.totalRecords=1 mas vieram 26
+Nubank,investments_credit-fixed-incomes,1.1.0,200,padrão (certifi/Mozilla),3,,,CRA;CRI;DEBENTURES,meta.totalRecords=1 mas vieram 3
+Nubank,investments_funds,1.1.0,200,padrão (certifi/Mozilla),480,480,100.0, BTG PACTUAL HEDGE SIGMA FUNDO DE INVEST;3R CEDAR II LB FUNDO DE INVESTIMENTO FIN;3R GENUS HEDGE FUNDO DE INVESTIMENTO FIN;3R QUERCUS FUNDO DE INVESTIMENTO FINANCE;A1 HEDGE FUNDO DE INVESTIMENTO FINANCEIR;ABSOLUTE ALPHA GLOBAL FUNDO DE INVESTIME;ABSO,meta.totalRecords=1 mas vieram 480
+Nubank,investments_treasure-titles,1.1.0,200,padrão (certifi/Mozilla),1,,,TESOURO_DIRETO,
+Nubank,investments_variable-incomes,1.1.0,200,padrão (certifi/Mozilla),2,,,ACOES;FUNDO_INDICES,meta.totalRecords=1 mas vieram 2
+Nubank,insurance_personals,2.1.0,200,padrão (certifi/Mozilla),1,,,,
+Inter,accounts_personal-accounts,1.1.0,200,só com raiz ICP-Brasil,1,1,100.0,CONTA_DEPOSITO_A_VISTA,
+Inter,accounts_business-accounts,1.1.0,200,só com raiz ICP-Brasil,1,1,100.0,CONTA_DEPOSITO_A_VISTA,
+Inter,creditcards_personal-credit-cards,1.1.0,200,só com raiz ICP-Brasil,13,13,100.0,BLACK;BLACK TIME CAP;BLACK TIME FORTALEZA;GOLD;GOLD TIME CAP;GOLD TIME FORTALEZA;GOLD TIME SPFC;PLATINUM;PLATINUM TIME CAP;PLATINUM TIME FORTALEZA;STANDARD;STANDARD TIME SPFC;WIN,
+Inter,creditcards_business-credit-cards,1.1.0,200,só com raiz ICP-Brasil,10,9,90.0,BLACK;CDPRO;CDPRO TIME CAP;CORPORATE;GOLD;GOLD TIME SPFC;MEI;MEI TIME CAP;PLATINUM;WIN,1 de 10 produtos sem taxa (tudo zero)
+Inter,loans_personal-loans,1.1.0,200,só com raiz ICP-Brasil,3,0,0.0,EMPRESTIMO_CONTA_GARANTIDA;EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO;EMPRESTIMO_HOME_EQUITY,3 de 3 produtos sem taxa (tudo zero); 3 taxas com os valores de exemplo da especificação (0.045600 a 0.686500)
+Inter,loans_business-loans,1.1.0,200,só com raiz ICP-Brasil,2,0,0.0,EMPRESTIMO_MICROCREDITO_PRODUTIVO_ORIENT,2 de 2 produtos sem taxa (tudo zero); 2 taxas com os valores de exemplo da especificação (0.045600 a 0.686500)
+Inter,financings_personal-financings,1.1.0,200,só com raiz ICP-Brasil,4,3,75.0,FINANCIAMENTO_AQUISICAO_BENS_VEICULOS_AU;FINANCIAMENTO_IMOBILIARIO_SISTEMA_FINANC,1 de 4 produtos sem taxa (tudo zero)
+Inter,financings_business-financings,1.1.0,200,só com raiz ICP-Brasil,5,3,60.0,FINANCIAMENTO_AQUISICAO_BENS_OUTROS_BENS;FINANCIAMENTO_AQUISICAO_BENS_VEICULOS_AU;FINANCIAMENTO_IMOBILIARIO_SISTEMA_FINANC,2 de 5 produtos sem taxa (tudo zero)
+Inter,invoicefinancings_personal-invoice-financings,1.1.0,200,só com raiz ICP-Brasil,1,0,0.0,OUTROS_DIREITOS_CREDITORIOS_DESCONTADOS,1 de 1 produtos sem taxa (tudo zero)
+Inter,unarranged_personal-unarranged-account-overdraft,1.1.0,200,só com raiz ICP-Brasil,1,1,100.0,,
+Inter,unarranged_business-unarranged-account-overdraft,1.1.0,200,só com raiz ICP-Brasil,1,1,100.0,,
+Inter,investments_bank-fixed-incomes,1.1.0,200,só com raiz ICP-Brasil,865,0,0.0,CDB;LCA;LCI,
+Inter,investments_credit-fixed-incomes,1.1.0,200,só com raiz ICP-Brasil,795,,,CRA;CRI;DEBENTURES,
+Inter,investments_funds,1.1.0,200,só com raiz ICP-Brasil,375,375,100.0,A1 CP High Grade FIRF;A1 Hedge FIC FIM;ARX Denali FIC FIRF CP;ARX Elbrus FI-Infra RF;ARX Everest FIC FIRF CP;ARX Extra FIC FIM;ARX Fuji FIC FIF RF CP RL;ARX Income FIA;ARX Long Term FIC FIA;ARX Macro FIC FIM;ARX Vinson FIRF CP;AZ Quest Altro FIC FIM ,
+Inter,investments_treasure-titles,1.1.0,200,só com raiz ICP-Brasil,1,,,TESOURO_DIRETO,
+Inter,investments_variable-incomes,1.1.0,200,só com raiz ICP-Brasil,4,,,ACOES;FUNDO_INDICES,
+Inter,exchange_online-rates,1.1.0,200,só com raiz ICP-Brasil,120,,,,
+Inter,exchange_vet-values,1.1.0,200,só com raiz ICP-Brasil,84,,,,
+Inter,insurance_personals,2.1.0,200,só com raiz ICP-Brasil,8,,,,
+Inter,pension_risk-coverages,2.1.0,200,só com raiz ICP-Brasil,1,,,,
+Inter,pension_survival-coverages,2.1.0,200,só com raiz ICP-Brasil,1,,,,
+Inter,capitalization_bonds,2.1.0,200,só com raiz ICP-Brasil,3,,,,
+Sicredi,accounts_personal-accounts,1.1.0,200,padrão (certifi/Mozilla),2,2,100.0,CONTA_DEPOSITO_A_VISTA;CONTA_POUPANCA,
+Sicredi,accounts_business-accounts,1.1.0,200,padrão (certifi/Mozilla),2,2,100.0,CONTA_DEPOSITO_A_VISTA;CONTA_POUPANCA,
+Sicredi,creditcards_personal-credit-cards,1.1.0,200,padrão (certifi/Mozilla),10,10,100.0,SICREDI MASTERCARD BLACK;SICREDI MASTERCARD GOLD;SICREDI MASTERCARD INTERNACIONAL;SICREDI MASTERCARD PLATINUM;SICREDI TOUCH VISA INTERNACIONAL;SICREDI VISA GOLD;SICREDI VISA INFINITE;SICREDI VISA INTERNACIONAL;SICREDI VISA PLATINUM;WOOP VISA GOLD,
+Sicredi,creditcards_business-credit-cards,1.1.0,200,padrão (certifi/Mozilla),1,1,100.0,SICREDI VISA EMPRESARIAL,
+Sicredi,loans_personal-loans,1.1.0,200,padrão (certifi/Mozilla),6,6,100.0,EMPRESTIMO_CHEQUE_ESPECIAL;EMPRESTIMO_CONTA_GARANTIDA;EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO;EMPRESTIMO_CREDITO_PESSOAL_SEM_CONSIGNAC;EMPRESTIMO_HOME_EQUITY;EMPRESTIMO_MICROCREDITO_PRODUTIVO_ORIENT,
+Sicredi,loans_business-loans,1.1.0,200,padrão (certifi/Mozilla),5,5,100.0,EMPRESTIMO_CAPITAL_GIRO_PRAZO_VENCIMENTO;EMPRESTIMO_CHEQUE_ESPECIAL;EMPRESTIMO_CONTA_GARANTIDA;EMPRESTIMO_MICROCREDITO_PRODUTIVO_ORIENT,
+Sicredi,financings_personal-financings,1.1.0,200,padrão (certifi/Mozilla),8,8,100.0,FINANCIAMENTO_AQUISICAO_BENS_OUTROS_BENS;FINANCIAMENTO_AQUISICAO_BENS_VEICULOS_AU;FINANCIAMENTO_IMOBILIARIO_SISTEMA_FINANC;FINANCIAMENTO_RURAL_COMERCIALIZACAO;FINANCIAMENTO_RURAL_CUSTEIO;FINANCIAMENTO_RURAL_INDUSTRIALIZACAO;FINANCIAMENTO_RURAL_INVEST,
+Sicredi,financings_business-financings,1.1.0,200,padrão (certifi/Mozilla),6,6,100.0,FINANCIAMENTO_AQUISICAO_BENS_OUTROS_BENS;FINANCIAMENTO_AQUISICAO_BENS_VEICULOS_AU;FINANCIAMENTO_RURAL_COMERCIALIZACAO;FINANCIAMENTO_RURAL_CUSTEIO;FINANCIAMENTO_RURAL_INDUSTRIALIZACAO;FINANCIAMENTO_RURAL_INVESTIMENTO,
+Sicredi,invoicefinancings_personal-invoice-financings,1.1.0,200,padrão (certifi/Mozilla),2,2,100.0,DESCONTO_CHEQUES;OUTROS_TITULOS_DESCONTADOS,
+Sicredi,invoicefinancings_business-invoice-financings,1.1.0,200,padrão (certifi/Mozilla),3,3,100.0,DESCONTO_CHEQUES;DESCONTO_DUPLICATAS;OUTROS_TITULOS_DESCONTADOS,
+Sicredi,unarranged_personal-unarranged-account-overdraft,1.1.0,200,padrão (certifi/Mozilla),1,1,100.0,,
+Sicredi,unarranged_business-unarranged-account-overdraft,1.1.0,200,padrão (certifi/Mozilla),1,1,100.0,,
+Sicredi,investments_bank-fixed-incomes,1.1.0,200,padrão (certifi/Mozilla),50,50,100.0,LCA;RDB,meta.totalRecords=25 mas vieram 50; ignora page-size (=25.0 por página)
+Sicredi,investments_funds,1.1.0,200,padrão (certifi/Mozilla),30,30,100.0,BAHIA AM MARAÚ FIC FIM;FIC DE FUNDO DE INVESTIMENTO DE AÇÕES SU;FUNDO DE INVESTIMENTO RENDA FIXA SOBERAN;IBIUNA LONG SHORT STLS FIC FIM;SICREDI - FUNDO DE INVEST. MULTIMERCADO ;SICREDI ESTRATÉGIA ARROJADA FIC DE FIRF ;SICREDI ESTRATÉGIA CONSERVADORA ,
+Sicredi,investments_variable-incomes,1.1.0,200,padrão (certifi/Mozilla),1,,,ACOES,
+Sicredi,exchange_online-rates,1.1.0,200,padrão (certifi/Mozilla),4,,,,
+Sicredi,exchange_vet-values,1.1.0,200,padrão (certifi/Mozilla),2,,,,
+Sicredi,acquiring-services_personals,1.1.0,200,padrão (certifi/Mozilla),2,,,,
+Sicredi,acquiring-services_businesses,1.1.0,200,padrão (certifi/Mozilla),2,,,,
+Sicredi,insurance_personals,2.1.0,200,padrão (certifi/Mozilla),3,,,,
+Sicredi,pension_risk-coverages,2.1.0,200,padrão (certifi/Mozilla),1,,,,
+Sicredi,pension_survival-coverages,2.1.0,200,padrão (certifi/Mozilla),1,,,,
+Sicoob,accounts_personal-accounts,1.1.0,200,só com raiz ICP-Brasil,296,296,100.0,CONTA_DEPOSITO_A_VISTA;CONTA_POUPANCA,ignora page-size (=24.7 por página)
+Sicoob,accounts_business-accounts,1.1.0,200,só com raiz ICP-Brasil,296,296,100.0,CONTA_DEPOSITO_A_VISTA;CONTA_POUPANCA,ignora page-size (=24.7 por página)
+Sicoob,creditcards_personal-credit-cards,1.1.0,200,só com raiz ICP-Brasil,19107,1244,6.5,Ailos Cabal Essencial;Ailos Mastercard Black Pro;Ailos Mastercard Classico Pro;Ailos Mastercard Gold Pro;Ailos Mastercard Now Personalizado Pro;Ailos Mastercard Platinum Pro;Cooperativo Mastercard Gold Pro;Cooperativo Mastercard Platinum Pro;Cresol M,17863 de 19107 produtos sem taxa (tudo zero)
+Sicoob,creditcards_business-credit-cards,1.1.0,200,só com raiz ICP-Brasil,2253,1322,58.7,Ailos Mastercard Empresas Pro;Cooperativo Mastercard Empresarial Pro;Cresol Mastercard Empresarial Pro;Sicoob Cabal Empresarial (Inat.);Sicoob Mastercard Corporativo Pro (Inat.;Sicoob Mastercard Empresarial Pro;Sicoob Mastercard Minha Empresa Pro;Sic,931 de 2253 produtos sem taxa (tudo zero)
+Sicoob,loans_personal-loans,1.1.0,200,só com raiz ICP-Brasil,571,571,100.0,EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO;EMPRESTIMO_CREDITO_PESSOAL_SEM_CONSIGNAC;EMPRESTIMO_HOME_EQUITY;EMPRESTIMO_MICROCREDITO_PRODUTIVO_ORIENT,ignora page-size (=24.8 por página)
+Sicoob,loans_business-loans,1.1.0,200,só com raiz ICP-Brasil,747,744,99.6,EMPRESTIMO_CAPITAL_GIRO_PRAZO_VENCIMENTO;EMPRESTIMO_CAPITAL_GIRO_ROTATIVO;EMPRESTIMO_CONTA_GARANTIDA;EMPRESTIMO_MICROCREDITO_PRODUTIVO_ORIENT,ignora page-size (=24.9 por página); 3 de 747 produtos sem taxa (tudo zero)
+Sicoob,financings_personal-financings,1.1.0,200,só com raiz ICP-Brasil,830,830,100.0,FINANCIAMENTO_AQUISICAO_BENS_OUTROS_BENS;FINANCIAMENTO_AQUISICAO_BENS_VEICULOS_AU;FINANCIAMENTO_MICROCREDITO;FINANCIAMENTO_RURAL_COMERCIALIZACAO;FINANCIAMENTO_RURAL_CUSTEIO;FINANCIAMENTO_RURAL_INDUSTRIALIZACAO;FINANCIAMENTO_RURAL_INVESTIMENTO,ignora page-size (=24.4 por página)
+Sicoob,financings_business-financings,1.1.0,200,só com raiz ICP-Brasil,462,461,99.8,FINANCIAMENTO_AQUISICAO_BENS_OUTROS_BENS;FINANCIAMENTO_AQUISICAO_BENS_VEICULOS_AU;FINANCIAMENTO_MICROCREDITO;FINANCIAMENTO_RURAL_COMERCIALIZACAO;FINANCIAMENTO_RURAL_CUSTEIO;FINANCIAMENTO_RURAL_INDUSTRIALIZACAO;FINANCIAMENTO_RURAL_INVESTIMENTO,ignora page-size (=24.3 por página); 1 de 462 produtos sem taxa (tudo zero)
+Sicoob,invoicefinancings_personal-invoice-financings,1.1.0,200,só com raiz ICP-Brasil,388,388,100.0,DESCONTO_CHEQUES;DESCONTO_DUPLICATAS,ignora page-size (=24.2 por página)
+Sicoob,invoicefinancings_business-invoice-financings,1.1.0,200,só com raiz ICP-Brasil,525,525,100.0,ANTECIPACAO_FATURA_CARTAO_CREDITO;DESCONTO_CHEQUES;DESCONTO_DUPLICATAS,ignora page-size (=25.0 por página)
+Sicoob,unarranged_personal-unarranged-account-overdraft,1.1.0,200,só com raiz ICP-Brasil,352,348,98.9,,ignora page-size (=23.5 por página); 4 de 352 produtos sem taxa (tudo zero)
+Sicoob,unarranged_business-unarranged-account-overdraft,1.1.0,200,só com raiz ICP-Brasil,357,0,0.0,,ignora page-size (=23.8 por página); 357 de 357 produtos sem taxa (tudo zero)
+Sicoob,investments_bank-fixed-incomes,1.1.0,200,só com raiz ICP-Brasil,565,563,99.6,CDB;LCA;RDB,ignora page-size (=24.6 por página)
+Sicoob,investments_funds,1.1.0,200,só com raiz ICP-Brasil,12,12,100.0,SICOOB ANS FI RENDA FIXA - CREDITO PRIVA;SICOOB ANS FUNDO DE INVESTIMENTO RENDA F;SICOOB ASG FUNDO DE INVESTIMENTO FINANCE;SICOOB AÇÕES FUNDO DE INVESTIMENTO;SICOOB DI FUNDO DE INVESTIMENTO RENDA FI;SICOOB DIVIDENDOS FUNDO DE INVESTIMENTO ;SICOOB GLO,
+Sicoob,investments_treasure-titles,1.1.0,200,só com raiz ICP-Brasil,1,,,TESOURO_DIRETO,
+Sicoob,investments_variable-incomes,1.1.0,200,só com raiz ICP-Brasil,2,,,ACOES;FUNDO_INDICES,
+Sicoob,exchange_online-rates,1.1.0,200,só com raiz ICP-Brasil,3385,,,,
+Sicoob,exchange_vet-values,1.1.0,200,só com raiz ICP-Brasil,53,,,,ignora page-size (=17.7 por página)
+Sicoob,acquiring-services_personals,1.1.0,200,só com raiz ICP-Brasil,2,,,,
+Sicoob,acquiring-services_businesses,1.1.0,200,só com raiz ICP-Brasil,2,,,,
+Sicoob,insurance_personals,2.1.0,200,só com raiz ICP-Brasil,1,,,,
+Sicoob,pension_survival-coverages,2.1.0,200,só com raiz ICP-Brasil,1,,,,

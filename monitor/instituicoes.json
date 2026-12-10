@@ -1,0 +1,436 @@
+{
+ "regra": "Cada instituição tem apelidos; o grupo junta marcas do mesmo controlador (ex.: Brasilseg e Ourocard contam como BB). Apelido com 'palavra': true só conta como palavra inteira em maiúsculas (ex.: BB). Palavras comuns em português (safra, rede, rico, broto, clear) não contam sozinhas: só no nome composto.",
+ "grupos": {
+  "BB": {
+   "nome": "Banco do Brasil",
+   "apelidos": [
+    "Banco do Brasil",
+    "BB Consórcio",
+    "BB Consórcios",
+    "BB Seguros",
+    "Brasilseg",
+    "Brasilprev",
+    "Ourocard",
+    "Ourocap",
+    "BB Investimentos",
+    "BB Asset",
+    "BB Crédito",
+    "BB Agro",
+    "Broto BB"
+   ],
+   "palavra": [
+    "BB"
+   ]
+  },
+  "Caixa": {
+   "nome": "Caixa",
+   "apelidos": [
+    "Caixa Econômica",
+    "Caixa Economica",
+    "Caixa Consórcio",
+    "Caixa Consórcios",
+    "Caixa Seguridade",
+    "Caixa Vida e Previdência",
+    "Caixa Residencial",
+    "Caixa Tem"
+   ],
+   "palavra": [
+    "CEF",
+    "Caixa"
+   ]
+  },
+  "Itaú": {
+   "nome": "Itaú",
+   "apelidos": [
+    "Itaú",
+    "Itau",
+    "Itaucard",
+    "Rede Itaú",
+    "Itaú BBA",
+    "Personnalité",
+    "Uniclass"
+   ],
+   "palavra": [
+    "Iti"
+   ]
+  },
+  "Bradesco": {
+   "nome": "Bradesco",
+   "apelidos": [
+    "Bradesco",
+    "Bradesco Seguros",
+    "Bradesco Saúde",
+    "Bradescard",
+    "Banco Next"
+   ],
+   "palavra": [
+    "Next"
+   ]
+  },
+  "Santander": {
+   "nome": "Santander",
+   "apelidos": [
+    "Santander",
+    "Getnet",
+    "Ben Visa",
+    "Webmotors"
+   ]
+  },
+  "Nubank": {
+   "nome": "Nubank",
+   "apelidos": [
+    "Nubank",
+    "Nu Invest",
+    "NuConta",
+    "Nu Seguro"
+   ]
+  },
+  "Inter": {
+   "nome": "Inter",
+   "apelidos": [
+    "Banco Inter",
+    "Inter&Co",
+    "Inter Seguros",
+    "Inter Invest"
+   ],
+   "palavra": [
+    "Inter"
+   ]
+  },
+  "C6": {
+   "nome": "C6 Bank",
+   "apelidos": [
+    "C6 Bank",
+    "C6"
+   ]
+  },
+  "BTG": {
+   "nome": "BTG Pactual",
+   "apelidos": [
+    "BTG",
+    "Banco Pan",
+    "BTG Pactual"
+   ]
+  },
+  "XP": {
+   "nome": "XP",
+   "apelidos": [
+    "XP Investimentos",
+    "Banco XP",
+    "Rico Investimentos",
+    "Clear Corretora"
+   ],
+   "palavra": [
+    "XP"
+   ]
+  },
+  "Mercado Pago": {
+   "nome": "Mercado Pago",
+   "apelidos": [
+    "Mercado Pago"
+   ]
+  },
+  "PagBank": {
+   "nome": "PagBank",
+   "apelidos": [
+    "PagBank",
+    "PagSeguro",
+    "Moderninha"
+   ]
+  },
+  "PicPay": {
+   "nome": "PicPay",
+   "apelidos": [
+    "PicPay",
+    "Banco Original"
+   ]
+  },
+  "Stone": {
+   "nome": "Stone",
+   "apelidos": [
+    "Stone",
+    "Ton Stone"
+   ],
+   "palavra": [
+    "Ton",
+    "TON"
+   ]
+  },
+  "Cielo": {
+   "nome": "Cielo",
+   "apelidos": [
+    "Cielo"
+   ]
+  },
+  "SumUp": {
+   "nome": "SumUp",
+   "apelidos": [
+    "SumUp"
+   ]
+  },
+  "InfinitePay": {
+   "nome": "InfinitePay",
+   "apelidos": [
+    "InfinitePay",
+    "CloudWalk"
+   ]
+  },
+  "Sicredi": {
+   "nome": "Sicredi",
+   "apelidos": [
+    "Sicredi"
+   ]
+  },
+  "Sicoob": {
+   "nome": "Sicoob",
+   "apelidos": [
+    "Sicoob",
+    "Bancoob"
+   ]
+  },
+  "Cresol": {
+   "nome": "Cresol",
+   "apelidos": [
+    "Cresol"
+   ]
+  },
+  "Banrisul": {
+   "nome": "Banrisul",
+   "apelidos": [
+    "Banrisul"
+   ]
+  },
+  "BRB": {
+   "nome": "BRB",
+   "apelidos": [],
+   "palavra": [
+    "BRB"
+   ]
+  },
+  "Safra": {
+   "nome": "Safra",
+   "apelidos": [
+    "Banco Safra"
+   ]
+  },
+  "BMG": {
+   "nome": "BMG",
+   "apelidos": [],
+   "palavra": [
+    "BMG"
+   ]
+  },
+  "Agibank": {
+   "nome": "Agibank",
+   "apelidos": [
+    "Agibank",
+    "Agiplan"
+   ]
+  },
+  "Daycoval": {
+   "nome": "Daycoval",
+   "apelidos": [
+    "Daycoval"
+   ]
+  },
+  "Creditas": {
+   "nome": "Creditas",
+   "apelidos": [
+    "Creditas"
+   ]
+  },
+  "Porto": {
+   "nome": "Porto",
+   "apelidos": [
+    "Porto Seguro",
+    "Porto Consórcio",
+    "Azul Seguros",
+    "Porto Bank",
+    "Itaú Auto e Residência"
+   ]
+  },
+  "Embracon": {
+   "nome": "Embracon",
+   "apelidos": [
+    "Embracon"
+   ]
+  },
+  "Rodobens": {
+   "nome": "Rodobens",
+   "apelidos": [
+    "Rodobens"
+   ]
+  },
+  "Ademicon": {
+   "nome": "Ademicon",
+   "apelidos": [
+    "Ademicon"
+   ]
+  },
+  "Magalu Consórcio": {
+   "nome": "Magalu Consórcio",
+   "apelidos": [
+    "Consórcio Magalu",
+    "Magalu Consórcio",
+    "Consórcio Luiza"
+   ]
+  },
+  "Canopus": {
+   "nome": "Canopus",
+   "apelidos": [
+    "Canopus"
+   ]
+  },
+  "Mapfre": {
+   "nome": "Mapfre",
+   "apelidos": [
+    "Mapfre"
+   ]
+  },
+  "SulAmérica": {
+   "nome": "SulAmérica",
+   "apelidos": [
+    "SulAmérica",
+    "SulAmerica",
+    "Sul América"
+   ]
+  },
+  "Tokio Marine": {
+   "nome": "Tokio Marine",
+   "apelidos": [
+    "Tokio Marine"
+   ]
+  },
+  "Allianz": {
+   "nome": "Allianz",
+   "apelidos": [
+    "Allianz"
+   ]
+  },
+  "HDI": {
+   "nome": "HDI",
+   "apelidos": [],
+   "palavra": [
+    "HDI"
+   ]
+  },
+  "Liberty/Yelum": {
+   "nome": "Yelum (ex-Liberty)",
+   "apelidos": [
+    "Yelum",
+    "Liberty Seguros"
+   ]
+  },
+  "Youse": {
+   "nome": "Youse",
+   "apelidos": [
+    "Youse"
+   ]
+  },
+  "Icatu": {
+   "nome": "Icatu",
+   "apelidos": [
+    "Icatu"
+   ]
+  },
+  "Prudential": {
+   "nome": "Prudential",
+   "apelidos": [
+    "Prudential"
+   ]
+  },
+  "MAG": {
+   "nome": "MAG Seguros",
+   "apelidos": [
+    "MAG Seguros",
+    "Mongeral"
+   ]
+  },
+  "MetLife": {
+   "nome": "MetLife",
+   "apelidos": [
+    "MetLife"
+   ]
+  },
+  "Zurich": {
+   "nome": "Zurich",
+   "apelidos": [
+    "Zurich"
+   ]
+  },
+  "Sompo": {
+   "nome": "Sompo",
+   "apelidos": [
+    "Sompo"
+   ]
+  },
+  "Swiss Re/Essor": {
+   "nome": "Essor",
+   "apelidos": [
+    "Essor"
+   ]
+  },
+  "Wise": {
+   "nome": "Wise",
+   "apelidos": [
+    "Wise"
+   ]
+  },
+  "Nomad": {
+   "nome": "Nomad",
+   "apelidos": [
+    "Nomad"
+   ]
+  },
+  "Remessa Online": {
+   "nome": "Remessa Online",
+   "apelidos": [
+    "Remessa Online"
+   ]
+  },
+  "Western Union": {
+   "nome": "Western Union",
+   "apelidos": [
+    "Western Union"
+   ]
+  },
+  "Avenue": {
+   "nome": "Avenue",
+   "apelidos": [
+    "Avenue"
+   ]
+  },
+  "Banco Rabobank": {
+   "nome": "Rabobank",
+   "apelidos": [
+    "Rabobank"
+   ]
+  },
+  "John Deere Bank": {
+   "nome": "Banco John Deere",
+   "apelidos": [
+    "John Deere Bank",
+    "Banco John Deere"
+   ]
+  },
+  "Banco do Nordeste": {
+   "nome": "Banco do Nordeste",
+   "apelidos": [
+    "Banco do Nordeste",
+    "BNB"
+   ]
+  },
+  "BNDES": {
+   "nome": "BNDES",
+   "apelidos": [
+    "BNDES"
+   ]
+  },
+  "Tesouro Direto": {
+   "nome": "Tesouro Direto (não é banco)",
+   "apelidos": [
+    "Tesouro Direto"
+   ]
+  }
+ }
+}

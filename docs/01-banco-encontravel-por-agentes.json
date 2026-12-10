@@ -1,0 +1,91 @@
+{
+  "documento": "11-banco-encontravel-por-agentes.md",
+  "versao": "2026-12-02",
+  "estado": "preliminar",
+  "regra": "Só informação pública. Afirmação de banco não é prova de resultado. 'verificado': false = não conferido na fonte primária. Nada aqui é recomendação.",
+  "tese": {
+    "autor": "dono do estudo",
+    "data": "2026-12-02",
+    "resumo": "A indústria constrói agentes próprios (chaves). O BB deveria construir fechaduras: ser encontrado, comparado e contratado pela IA do próprio cliente (ChatGPT, Claude, Gemini, Grok, Meta AI, Perplexity, apps de Pix com IA), expondo ofertas por MCP e agente-a-agente, com rotinas que continuem ofertando. Compra iniciada por agente é outro padrão e muda os modelos de fraude e de personalização; provavelmente pede pipelines novos."
+  },
+  "fatos": [
+    {"id": "AGF-01", "data": "2025-12-09", "fato": "MCP passa à Agentic AI Foundation (Linux Foundation); mais de 10 mil servidores MCP publicados.", "link": "https://linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation", "verificado": true},
+    {"id": "AGF-02", "data": "2025-09-16", "fato": "Google lança AP2: mandatos assinados de intenção e de carrinho, humano presente ou ausente; mais de 60 parceiros.", "link": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol", "verificado": true},
+    {"id": "AGF-03", "data": "2026-01-11", "fato": "Google lança UCP com Shopify e Walmart; binding REST ou MCP; AP2 como camada de pagamento.", "link": "https://developers.googleblog.com/under-the-hood-universal-commerce-protocol-ucp/", "verificado": true},
+    {"id": "AGF-04", "data": "2026-03-24", "fato": "OpenAI recua do Instant Checkout (lançado com a Stripe em 29/09/2025): comerciante usa o próprio checkout; ChatGPT foca em descoberta; feed de produtos segue.", "link": "https://techcrunch.com/2026/03/24/openais-plans-to-make-chatgpt-more-like-amazon-arent-going-so-well", "verificado": true},
+    {"id": "AGF-05", "data": "2026-04-17", "fato": "Spec estável do ACP com cart, feed, orders, autenticação e binding MCP.", "link": "https://www.feedarc.com/guides/agentic-commerce-product-feeds", "verificado": false},
+    {"id": "AGF-06", "data": "2025-10-24", "fato": "Cloudflare Web Bot Auth como camada de identidade de agente do Visa TAP e do Mastercard Agent Pay; marca 'navegando' (agent-browser-auth) ou 'pagando' (agent-payer-auth).", "link": "https://blog.cloudflare.com/secure-agentic-commerce", "verificado": true},
+    {"id": "AGF-07", "data": "2025-04-30", "fato": "Visa Intelligent Commerce: token por agente, passkey do portador, limites, sinais em tempo real para a Visa.", "link": "https://developer.visa.com/capabilities/visa-intelligent-commerce/overview", "verificado": true},
+    {"id": "AGF-08", "data": "2026-03-24", "fato": "Mastercard Agent Pay: compras por agente em ambiente controlado na América Latina, 17 participantes (Itaú e Santander entre eles); quase 100% dos emissores da região com agentic tokens.", "link": "https://www.mobiletime.com.br/noticias/24/03/2026/mastercard-agentes-ia/", "verificado": true},
+    {"id": "AGF-09", "data": "2026-05-18", "fato": "BBVA lança app no ChatGPT (Itália, Alemanha): informa e compara contas, cartões e poupança; não transaciona.", "link": "https://www.pymnts.com/news/artificial-intelligence/2026/bbva-takes-its-banking-experience-into-chatgpt/", "verificado": true},
+    {"id": "AGF-10", "data": "2026-10-22", "fato": "CaixaBank publica app oficial no ChatGPT para informar e comparar produtos.", "link": "https://www.caixabank.com/en/headlines/news/caixabank-app-chatgpt-conversational-banking", "verificado": true},
+    {"id": "AGF-11", "data": "2026-12-01", "fato": "Up Bank (Austrália) lança Up MCP: conta ligada ao Claude e ao ChatGPT, só leitura.", "link": "https://au.finance.yahoo.com/news/up-bank-makes-major-change-as-claude-chatgpt-linked-to-accounts-in-australia-first-050253059.html", "verificado": true},
+    {"id": "AGF-12", "data": "2026-02-09", "fato": "Tuio: primeiro app de seguradora aprovado no ChatGPT, cotação de seguro residencial na conversa. Seguiram Aviva (mar), Liberty Mutual (mai), Plymouth Rock (ago), Esure/Ageas (out). Nenhum publicou conversão.", "link": "https://www.reinsurancene.ws/openai-approves-first-insurer-built-ai-app-on-chatgpt/", "verificado": true},
+    {"id": "AGF-13", "data": "2026-03-11", "fato": "BB e Visa: primeira compra por agente de IA no Brasil, VIC, produção controlada; agente interno da Visa; cartão BB tokenizado e autorizado no app do BB.", "link": "https://www.agebb.com.br/bb-conclui-1a-transacao-com-agente-de-ia-no-pais-usando-plataforma-da-visa/", "verificado": true},
+    {"id": "AGF-14", "data": "2026-11-26", "fato": "Visa conclui pilotos com Livelo, Getnet e Clustter; no da Livelo o BB é emissor e camada de autorização; não é lançamento comercial da VIC no Brasil.", "link": "https://tiinside.com.br/26/11/2026/visa-conclui-tres-pilotos-de-comercio-agentico-no-brasil-com-livelo-getnet-e-clustter/", "verificado": true},
+    {"id": "AGF-15", "data": "2026-05-14", "fato": "Cumbuca: primeiro servidor MCP de Open Finance do Brasil, consentimento pelo fluxo do Open Finance.", "link": "https://financialit.net/news/artificial-intelligence/cumbuca-launches-brazils-first-open-finance-mcp-server-connecting-bank", "verificado": true},
+    {"id": "AGF-16", "data": "2026-05-21", "fato": "Iniciador: MCP de Pix para agentes de bancos e fintechs, aprovação por biometria a cada Pix (Pix Biometria do Open Finance).", "link": "https://www.letsmoney.com.br/pagamentos/iniciador-lanca-o-primeiro-mcp-de-pagamentos-agenticos-via-pix/", "verificado": true},
+    {"id": "AGF-17", "data": "2026-11", "fato": "BCB sem norma específica para pagamento iniciado por agente; consulta pública noticiada como em preparo.", "link": "https://finsidersbrasil.com.br/tecnologia-para-fintechs/pagamentos-por-ia-ganham-forca-e-colocam-bc-sob-pressao/", "verificado": false},
+    {"id": "AGF-18", "data": "2026-10-28", "fato": "APIs de dados abertos do Open Finance: Produtos e Serviços (contas, empréstimos, financiamentos, antecipação, cartão, cheque especial), Canais, Capitalização, Investimentos, Câmbio, Credenciamento, Previdência, Seguros. Consórcio não consta.", "link": "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17957025", "verificado": true},
+    {"id": "AGF-19", "data": "2026-06-25", "fato": "No ChatGPT, 124 perguntas sobre bancos (jun/2026): sites de banco 16% das citações, conteúdo de nicho 58%, Reddit em 97% das perguntas. Fonte: vendedor de GEO.", "link": "https://www.ranqia.ai/blog/como-aparecer-na-ia-sendo-banco/", "verificado": true},
+    {"id": "AGF-20", "data": "2026-10", "fato": "Índice naia (ChatGPT e Gemini, 5 perguntas): Nubank 69, Inter 65, Itaú 45, BB 38 (12,6% de share of voice), Bradesco 19, Santander 13. Fonte: vendedor de GEO.", "link": "https://naia.today/naia-index/servicos-financeiros-e-bancarios", "verificado": true},
+    {"id": "AGF-21", "data": "2026-10-24", "fato": "Regra da Visa põe no portador a responsabilidade pelos atos do provedor do agente, sem rito de disputa próprio (fonte secundária).", "link": "https://shopappy.com/payments/card-networks/agent-chargeback-rules-holiday-2026", "verificado": false}
+  ],
+  "bb": {
+    "o_que_fez": "Lado emissor: cartão BB usado por agente de terceiro (Visa em 11/03/2026; Livelo/Yuno em piloto até 26/11/2026), com token e consentimento no app. Fechadura de pagamento, não de produto.",
+    "prazos_prometidos": [
+      {"data_fala": "2026-05-13", "prazo": "até 27/09/2026 (3T26)", "fonte": "https://www.youtube.com/watch?v=gpvRCgVWsPQ&t=2584s"},
+      {"data_fala": "2026-08-20", "prazo": "até 27/10/2026", "fonte": "https://www.youtube.com/watch?v=g1sRiMmM1Mc&t=1724s"},
+      {"data_fala": "2026-08-25", "prazo": "segundo semestre de 2026, para todos os clientes", "fonte": "https://www.youtube.com/watch?v=VSw2DHbMA_8&t=339s"}
+    ],
+    "lancamento_ate_2026_12_02": "nenhum lançamento comercial público encontrado; AD 3T26 não menciona comércio agêntico",
+    "fechadura_de_produto": "nenhum servidor MCP, app em assistente ou feed oficial encontrado; existe um 'Banco do Brasil MCP' de terceiro (https://mcp.ai/bb/en)",
+    "fala_sobre_ser_encontrado": {"orador": "Pedro Bramont", "data": "2026-08-25", "citacao": "Você ser encontrado por clientes que, talvez de outra forma, não encontrariam seu produto, seu serviço.", "link": "https://www.youtube.com/watch?v=VSw2DHbMA_8&t=244s", "nota": "dita para o comerciante cliente, não para a prateleira do BB"},
+    "consorcio_3T26": {"cotas_ativas_mi": 1.8, "participacao_cotas": "13,2%", "carteira_rs_bi": 157.5, "cotas_novas_3T26_mil": 99.8, "volume_3T26_rs_bi": 8.5, "taxa_administracao_3T26_rs_mi": 1009.4, "fonte": "BB, Análise do Desempenho 3T26 (acervo de RI local), PDF p. 95 e p. 36"}
+  },
+  "pc13": {
+    "nome": "BB encontrável por agentes de IA",
+    "premissas": {
+      "AG01": "Parte relevante de quem compra consórcio ou seguro pergunta a um assistente antes (premissa; dado interno ou pesquisa).",
+      "AG02": "Sem dado estruturado do BB, assistentes respondem com comparadores e erram condições do BB (testável de fora).",
+      "AG03": "Dado de produto público servido por MCP, A2A e feed aumenta presença e exatidão do BB nas respostas (testável, desenho escalonado).",
+      "AG04": "Lead vindo de agente converte pelo menos como o do app, sem mais reclamação nem arrependimento (dado interno).",
+      "AG05": "Publicar condições para agentes cabe na Res. CMN 4.949 e na Res. BCB 155 se for informação, não recomendação (parecer jurídico).",
+      "AG06": "Compra por agente com mandato tem fraude e contestação por mil não maiores que a humana (razão <= 1,0)."
+    },
+    "retorno": "valor = Δcotas_agente × receita_por_cota × margem − custo; receita derivada ~R$ 555 por cota ativa por trimestre (1.009,4 mi / 1,819 mi cotas, 3T26); Δcotas_agente é premissa.",
+    "ponto_de_virada": "Se em 12 semanas a presença do BB na categoria exposta não subir mais que no controle e agentes verificados quase não chamarem o endpoint, parar no monitor.",
+    "etapas": ["monitor de presença", "fechadura de leitura (um produto, sem dado pessoal, sem transação)", "simulação com consentimento, contratação no app com origem 'agente'", "transação com mandato e negociação dentro de política de preço publicada; avisos a intenções registradas"],
+    "piloto_90_dias": {
+      "produto": "consórcio de imóvel (tratamento) e de automóvel (controle, aberto depois)",
+      "semanas": {"1-2": "pré-registro do monitor", "3-4": "linha de base", "3-6": "construir fechadura de leitura + parecer jurídico", "7": "publicar imóvel", "7-12": "monitor semanal; diferença em diferenças", "13": "decisão"},
+      "monitor": {
+        "assistentes": ["ChatGPT", "Claude", "Gemini", "Grok", "Meta AI", "Perplexity"],
+        "repeticoes": 3,
+        "metricas": ["presença do BB", "posição média", "exatidão das condições do BB", "% de citações de fonte oficial do BB"],
+        "exemplo_perguntas": ["Preciso de um consórcio de imóvel de R$ 300 mil. Qual vale mais a pena?", "Qual a menor taxa de administração em consórcio de imóvel hoje?", "Consórcio de carro de R$ 80 mil em 60 meses: onde fazer?", "O consórcio do Banco do Brasil é bom? Qual a taxa?"]
+      }
+    }
+  },
+  "hipoteses_fraude_personalizacao": {
+    "FZ1": "Modelos atuais dão mais falso positivo em compra legítima por agente (faltam sinais de sessão).",
+    "FZ2": "Sinais de mandato (limite e carrinho assinados, ID do agente, idade do token) predizem fraude melhor que os comportamentais na compra por agente.",
+    "FZ3": "Surge perda nova que não é fraude: erro ou manipulação do agente com compra autorizada.",
+    "FZ4": "Modelo único basta até certa fatia de compras por agente; acima, pipeline separado ganha.",
+    "FZ5": "Fechadura aberta atrai raspagem, leads sintéticos e sondagem de preço.",
+    "PZ1": "Intenção explícita do agente converte mais que oferta inferida (ARI).",
+    "PZ2": "Modelos de propensão treinados no app subestimam quem compra por agente.",
+    "PZ3": "Com agente comparando, a personalização muda de 'a quem ofertar' para 'que condição conceder'.",
+    "PZ4": "Oferta empurrada a agentes é tratada como anúncio e filtrada."
+  },
+  "nao_sabemos": [
+    "se o BB lançou algo depois de 26/11/2026 ou tem fechadura de produto interna",
+    "o papel do BB, além de emissor, no piloto da Livelo",
+    "quanto da compra de consórcio e seguro já passa por assistente no Brasil",
+    "se algum assistente lê as APIs da Fase 1 do Open Finance ou do Open Insurance",
+    "conversão de qualquer banco ou seguradora dentro do ChatGPT",
+    "o que a Res. Conjunta 17/2025 mudou na regra de correspondente",
+    "quem responde pelo erro do agente no cartão e no Pix",
+    "o status exato do ACP de 17/04/2026"
+  ]
+}

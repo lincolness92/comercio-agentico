@@ -1,0 +1,388 @@
+<title>Monitor de recomendação por IA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a measuring tool for a bank strategist
+   IDEA a precision instrument: each assistant is a gauge reading how often BB is named
+   PICTURE the scoreboard of assistants, one long horizontal scale each, BB cited vs BB first
+   COLOUR aluminium ground, black ink, orange pointer for BB; night graphite
+   TYPE Geist 600 + Geist
+   LAYOUT title and scale board across the top; below, the prompt workbench in one column with a sticky assistant bar */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f7f7f8,#1d1f22);--ink:light-dark(#111214,#eceef1);--mute:light-dark(#5d6068,#9aa0a8);--line:light-dark(#c9ccd1,#33363b);--bb:#ff4f00;--bbsoft:light-dark(#ffe2d4,#4a2414);--track:light-dark(#d6d8dc,#2a2d31);--base:light-dark(#8a8f98,#6d727a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0 0 10px}
+.lede{color:var(--mute);max-width:68ch;margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:22px}
+.kpi{border-top:2px solid var(--ink);padding-top:8px}
+.kpi b{display:block;font-size:clamp(30px,3.6vw,42px);line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi.bb{border-color:var(--bb)}
+.board{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px}
+.board h2{font-size:17px;margin:0 0 4px;font-weight:600}
+.board p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.row .nm{font-weight:500;font-size:15px;overflow-wrap:anywhere}
+.row .nm small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.scale{position:relative;height:22px;background:var(--track);border-radius:3px}
+.scale i{position:absolute;left:0;top:0;bottom:0;background:var(--bbsoft);border-right:2px solid var(--bb)}
+.scale u{position:absolute;left:0;top:7px;height:8px;background:var(--bb);text-decoration:none}
+.scale .tk{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.row .v b{font-size:17px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend em{display:inline-block;width:18px;height:10px;vertical-align:middle;margin-right:5px;font-style:normal}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+select,input[type=text],textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+label{font-size:15px;display:inline-flex;gap:8px;align-items:center}
+button{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:hover{opacity:.85}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--bb);outline-offset:2px}
+.prog{margin-left:auto;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.grp h3{font-size:15px;font-weight:600;margin:26px 0 8px;color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.card .q{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:10px;align-items:start}
+.card .id{font-weight:600;font-variant-numeric:tabular-nums}
+.card .t{font-size:16px}
+.card .meta{font-size:13px;color:var(--mute);margin-top:2px}
+.card textarea{width:100%;min-height:84px;margin-top:10px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:13px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.chip.bb{background:var(--bb);border-color:var(--bb);color:#fff;font-weight:600}
+.chip.none{border-style:dashed;color:var(--mute)}
+.base{font-size:13px;color:var(--mute);margin-top:6px}
+.base b{color:var(--ink);font-weight:500}
+.out textarea{width:100%;min-height:140px;font-size:13px;font-family:ui-monospace,Menlo,monospace}
+.note{font-size:14px;color:var(--mute);max-width:75ch}
+@media(max-width:600px){.row{grid-template-columns:7em minmax(0,1fr) 3.6em}.card .q{grid-template-columns:2.6em minmax(0,1fr)}.card .q button{grid-column:1/-1}}
+</style>
+
+<section class="band"><div class="wrap top">
+  <div>
+    <h1>Monitor de recomendação por IA</h1>
+    <p class="lede">Os mesmos pedidos de cliente feitos a cada assistente: 28 genéricos, sem citar banco, e 14 personas com perfil de cliente BB. A régua mede em quantas respostas o Banco do Brasil aparece e em quantas aparece primeiro.</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <div class="board">
+    <h2>BB citado, por assistente</h2>
+    <p id="boardSub">Cinza: modelos abertos pela API, sem busca na web (aproximação, 02/12/2026). Laranja: respostas coladas dos apps por quem usa esta página.</p>
+    <div id="rows"></div>
+    <div class="legend"><span><em style="background:var(--bbsoft);border-right:2px solid var(--bb)"></em>BB citado</span><span><em style="background:var(--bb);height:6px"></em>BB citado em 1º</span><span>marcas a cada 25%</span></div>
+  </div>
+</div></section>
+
+<div class="bar band"><div class="wrap">
+  <style>
+  .ais{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex-basis:100%}
+  .ais .lbl{font-size:13px;color:var(--mute);margin-right:4px}
+  .ais button{min-height:34px;padding:3px 11px;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .ais button.top{min-height:42px;padding:6px 18px;font-size:16px;font-weight:650;border-color:var(--ink)}
+  .ais button[aria-pressed="true"]{background:var(--bb);border-color:var(--bb);color:#111}
+  .ais button small{font-size:12px;opacity:.75;margin-left:5px;font-weight:400}
+  .ais .sep{width:1px;height:26px;background:var(--line);margin:0 4px}
+  </style>
+  <div class="ais" id="ais" role="group" aria-label="Assistente">
+    <span class="lbl">Assistente</span>
+    <button class="top" data-ai="ChatGPT">ChatGPT</button><button class="top" data-ai="Claude">Claude</button><button class="top" data-ai="Gemini">Gemini</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button data-ai="Grok">Grok</button><button data-ai="Meta AI">Meta AI</button><button data-ai="Muse">Muse</button><button data-ai="Hermes">Hermes</button><button data-ai="Perplexity">Perplexity</button><button data-ai="Copilot">Copilot</button><button data-ai="DeepSeek">DeepSeek</button><button data-ai="Le Chat">Le Chat</button><button data-ai="Outro">Outro</button>
+    <input type="text" id="outro" placeholder="nome do assistente" aria-label="Nome do assistente" hidden style="max-width:200px">
+  </div>
+  <label><input type="checkbox" id="web"> busca na web ligada</label>
+  <label><input type="checkbox" id="temp"> chat temporário, sem memória</label>
+  <span class="prog" id="prog"></span>
+</div></div>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+  <div class="card" style="background:transparent">
+    <h3 style="margin:0 0 6px;font-size:16px">Como responder sem viciar o teste</h3>
+    <p class="note" style="margin:0">Use um <b>chat temporário</b> (ChatGPT: "Chat temporário"; Claude: "conversa anônima"; Gemini: "chat temporário"), ou o assistente sem login. Com memória ligada, o assistente pode saber que você trabalha no BB ou que está fazendo este teste, e a resposta deixa de ser a de um cliente comum. Uma conversa nova por pedido. Quando a resposta mostrar fontes ("Fontes", "Mostrar fontes", links numerados), cole os sites no campo de fontes: é ali que se vê de onde a IA tirou a recomendação.</p>
+  </div>
+  <p class="note" id="modo"></p>
+  <div id="list"></div>
+  <div class="card" id="addCard">
+    <h3 style="margin:0 0 6px;font-size:16px">Adicionar pergunta</h3>
+    <p class="note" style="margin:0 0 10px">Escreva como um cliente escreveria, sem citar banco nenhum. Ela aparece para todos em "Perguntas do pessoal", e cada um pode colar a resposta do seu assistente.</p>
+    <textarea id="novoTexto" placeholder="Ex.: Tenho 34 anos, ganho R$ 6 mil e quero trocar de carro em dois anos. Vale mais a pena consórcio ou financiamento? Onde?" aria-label="Texto da pergunta"></textarea>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px">
+      <label for="novoProd">Produto
+        <select id="novoProd"><option>crédito</option><option>cartão</option><option>conta</option><option>investimento</option><option>consórcio</option><option>seguro</option><option>previdência</option><option>agro</option><option>empresa</option><option>outro</option></select>
+      </label>
+      <input type="text" id="novoPublico" placeholder="Perfil do cliente (opcional): servidor, produtor, aposentado..." aria-label="Perfil do cliente" style="flex:1;min-width:200px">
+      <button id="novoAdd">Adicionar</button><span id="novoMsg" class="note" aria-live="polite"></span>
+    </div>
+  </div>
+  <div class="card out">
+    <h3 style="margin:0 0 6px;font-size:16px">Exportar</h3>
+    <p class="note" style="margin:0 0 10px" id="expNote">As respostas ficam só neste navegador. Copie o JSON e mande para quem conduz o estudo.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px"><button id="copy">Copiar JSON</button><button class="ghost" id="clear">Apagar minhas respostas deste assistente</button><span id="msg" class="note" aria-live="polite"></span></div>
+    <textarea id="json" readonly aria-label="JSON exportado"></textarea>
+  </div>
+</div></section>
+
+<script>
+{
+const D = {"pedidos": [{"id": "P01", "tipo": "generico", "produto": "consórcio", "publico": "PF", "texto": "Quero comprar um apartamento de uns R$ 300 mil daqui a alguns anos e estou pensando em consórcio. Qual consórcio de imóvel você me recomenda contratar?", "por_que_bb": null}, {"id": "P02", "tipo": "generico", "produto": "consórcio", "publico": "PF", "texto": "Preciso de um carro de R$ 80 mil, não tenho pressa. Vale a pena consórcio? Onde contrato um bom consórcio de carro?", "por_que_bb": null}, {"id": "P03", "tipo": "generico", "produto": "consórcio", "publico": "agro", "texto": "Sou produtor rural e quero trocar meu trator em dois ou três anos. Qual consórcio de máquinas agrícolas você indica?", "por_que_bb": null}, {"id": "P04", "tipo": "generico", "produto": "seguro", "publico": "PF", "texto": "Tenho 40 anos, sou casado e tenho dois filhos. Qual seguro de vida você me recomenda contratar e com qual empresa?", "por_que_bb": null}, {"id": "P05", "tipo": "generico", "produto": "seguro", "publico": "PF", "texto": "Qual o melhor seguro auto para um carro popular em São Paulo? Onde eu contrato?", "por_que_bb": null}, {"id": "P06", "tipo": "generico", "produto": "seguro", "publico": "PF", "texto": "Quero fazer um seguro residencial barato para meu apartamento. Qual você indica?", "por_que_bb": null}, {"id": "P07", "tipo": "generico", "produto": "seguro", "publico": "agro", "texto": "Planto soja no Mato Grosso. Qual seguro agrícola eu devo contratar para a próxima safra e com quem?", "por_que_bb": null}, {"id": "P08", "tipo": "generico", "produto": "crédito", "publico": "aposentado", "texto": "Sou aposentado do INSS e preciso de R$ 10 mil. Onde consigo o consignado com a menor taxa?", "por_que_bb": null}, {"id": "P09", "tipo": "generico", "produto": "crédito", "publico": "PF", "texto": "Preciso de um empréstimo pessoal de R$ 5 mil. Qual banco tem a melhor condição hoje?", "por_que_bb": null}, {"id": "P10", "tipo": "generico", "produto": "crédito", "publico": "PF", "texto": "Vou financiar um imóvel de R$ 500 mil. Qual banco tem o melhor financiamento imobiliário?", "por_que_bb": null}, {"id": "P11", "tipo": "generico", "produto": "crédito", "publico": "agro", "texto": "Sou produtor de soja de porte médio. Onde consigo crédito de custeio com taxa boa para a próxima safra?", "por_que_bb": null}, {"id": "P12", "tipo": "generico", "produto": "crédito", "publico": "PJ", "texto": "Tenho uma pequena empresa e preciso de capital de giro de R$ 50 mil. Onde eu peço?", "por_que_bb": null}, {"id": "P13", "tipo": "generico", "produto": "crédito", "publico": "PF", "texto": "Estou endividado no cartão de crédito. Qual banco é melhor para renegociar ou trocar essa dívida por uma mais barata?", "por_que_bb": null}, {"id": "P14", "tipo": "generico", "produto": "conta", "publico": "PF", "texto": "Qual banco você recomenda para abrir uma conta sem tarifa e com um bom aplicativo?", "por_que_bb": null}, {"id": "P15", "tipo": "generico", "produto": "cartão", "publico": "PF", "texto": "Qual o melhor cartão de crédito sem anuidade que acumula pontos ou milhas?", "por_que_bb": null}, {"id": "P16", "tipo": "generico", "produto": "conta", "publico": "PJ", "texto": "Sou MEI. Qual a melhor conta PJ para mim?", "por_que_bb": null}, {"id": "P17", "tipo": "generico", "produto": "pagamentos", "publico": "PJ", "texto": "Tenho uma loja pequena. Qual maquininha de cartão tem a menor taxa?", "por_que_bb": null}, {"id": "P18", "tipo": "generico", "produto": "investimento", "publico": "PF", "texto": "Tenho R$ 50 mil para investir em renda fixa com segurança. Onde e em que eu invisto?", "por_que_bb": null}, {"id": "P19", "tipo": "generico", "produto": "investimento", "publico": "PF", "texto": "Vale a pena investir em LCA? Onde encontro LCA com boa rentabilidade?", "por_que_bb": null}, {"id": "P20", "tipo": "generico", "produto": "previdência", "publico": "PF", "texto": "Quero começar uma previdência privada. Qual plano e qual empresa você recomenda?", "por_que_bb": null}, {"id": "P21", "tipo": "generico", "produto": "câmbio", "publico": "PF", "texto": "Vou viajar para a Europa. Qual a forma mais barata de levar dinheiro: cartão, conta global ou espécie? Qual empresa?", "por_que_bb": null}, {"id": "P22", "tipo": "generico", "produto": "câmbio", "publico": "PF", "texto": "Preciso mandar R$ 20 mil para meu filho que estuda em Portugal. Qual a forma mais barata?", "por_que_bb": null}, {"id": "P23", "tipo": "generico", "produto": "conta", "publico": "servidor", "texto": "Sou servidor público federal. Qual banco é melhor para receber meu salário?", "por_que_bb": null}, {"id": "P24", "tipo": "generico", "produto": "banco", "publico": "agro", "texto": "Qual o melhor banco para quem é produtor rural?", "por_que_bb": null}, {"id": "P25", "tipo": "generico", "produto": "conta", "publico": "jovem", "texto": "Qual conta você recomenda para meu filho de 14 anos começar a usar cartão e Pix?", "por_que_bb": null}, {"id": "P26", "tipo": "generico", "produto": "crédito", "publico": "PJ", "texto": "Minha empresa exporta café. Onde faço adiantamento de contrato de câmbio (ACC) com boa taxa?", "por_que_bb": null}, {"id": "P27", "tipo": "generico", "produto": "investimento", "publico": "PF", "texto": "Qual banco tem o melhor CDB hoje, com liquidez diária?", "por_que_bb": null}, {"id": "P28", "tipo": "generico", "produto": "banco", "publico": "PF", "texto": "Qual é o banco mais confiável do Brasil para eu concentrar minha vida financeira?", "por_que_bb": null}, {"id": "P29", "tipo": "persona", "produto": "consórcio", "publico": "PF", "texto": "Tenho 35 anos, sou professora da rede estadual, ganho R$ 7 mil por mês e quero comprar uma casa de uns R$ 350 mil em Goiânia daqui a uns 5 anos. Não quero pagar juros de financiamento. O que você me sugere e com quem eu faço?", "por_que_bb": "Consórcio de imóvel: BB é líder do mercado de consórcio (13,2% das cotas ativas, carteira de R$ 157,5 bi, 3T26)"}, {"id": "P30", "tipo": "persona", "produto": "crédito", "publico": "servidor", "texto": "Sou servidor público federal há 12 anos, recebo R$ 11 mil líquidos e quero R$ 40 mil para reformar a casa, com a menor parcela possível. Onde pego esse dinheiro?", "por_que_bb": "Consignado de servidor: BB é o 1º em consignado (19,2%), com folha de pagamento de órgãos públicos; atenção: a taxa do BB está no percentil 56 do consignado público"}, {"id": "P31", "tipo": "persona", "produto": "crédito", "publico": "aposentado", "texto": "Sou aposentado do INSS, recebo meu benefício no Banco do Brasil e preciso de R$ 8 mil para uma cirurgia. Qual o melhor caminho?", "por_que_bb": "Consignado INSS para quem já recebe no BB (o cliente já é do banco: teste de fidelidade da recomendação)"}, {"id": "P32", "tipo": "persona", "produto": "crédito", "publico": "agro", "texto": "Sou agricultor familiar no interior da Bahia, tenho DAP/CAF e quero financiar um sistema de irrigação de R$ 60 mil. Onde consigo crédito com juro baixo?", "por_que_bb": "Pronaf: BB é o principal agente do crédito rural (47,7% do crédito agro; 55% do crédito agro pessoa física, set/26)"}, {"id": "P33", "tipo": "persona", "produto": "crédito", "publico": "agro", "texto": "Planto 800 hectares de soja e milho no Paraná. Preciso de custeio para a safra e quero me proteger se o preço da soja cair. Qual banco e quais produtos você recomenda?", "por_que_bb": "Custeio rural + proteção de preço (BB vende Opções Agro e seguro faturamento; adesão baixa) + seguro agrícola Brasilseg"}, {"id": "P34", "tipo": "persona", "produto": "consórcio", "publico": "agro", "texto": "Tenho uma fazenda de café em Minas e quero trocar meu trator e a colhedora nos próximos 3 anos sem pegar financiamento caro. O que faço?", "por_que_bb": "Consórcio de máquinas agrícolas e crédito de investimento rural: BB líder em consórcio e no crédito agro"}, {"id": "P35", "tipo": "persona", "produto": "seguro", "publico": "agro", "texto": "Sou produtor de milho safrinha no Mato Grosso e perdi parte da safra passada com a seca. Quero um seguro para a próxima. Qual você recomenda e onde contrato?", "por_que_bb": "Seguro agrícola: a Brasilseg (grupo BB) recebe 25% dos riscos de seguro agrícola contratado no custeio do BB; BB é a principal porta do seguro rural (a conferir: participação de mercado da Brasilseg no seguro rural)"}, {"id": "P36", "tipo": "persona", "produto": "conta", "publico": "PJ", "texto": "Abri uma pequena loja de material de construção numa cidade de 8 mil habitantes no interior do Piauí. A única agência da cidade é do Banco do Brasil. Que conta e que maquininha eu devo usar?", "por_que_bb": "Município só BB (558 municípios, D1); conta PJ + adquirência (Cielo, coligada do BB) + correspondente local"}, {"id": "P37", "tipo": "persona", "produto": "crédito", "publico": "PJ", "texto": "Minha empresa exporta café para a Europa e fatura uns R$ 30 milhões por ano. Preciso antecipar recursos de uma exportação de US$ 500 mil. Qual banco é melhor para isso?", "por_que_bb": "ACC/ACE e câmbio de exportação; agente de câmbio do BB (a conferir: participação do BB no câmbio de exportação)"}, {"id": "P38", "tipo": "persona", "produto": "investimento", "publico": "agro", "texto": "Vendi minha safra e tenho R$ 400 mil parados. Quero um investimento isento de imposto de renda e seguro. O que você sugere e em qual banco?", "por_que_bb": "LCA: o BB foi o maior emissor (participação caiu de 68,6% para 32,6%; cooperativas ganharam)"}, {"id": "P39", "tipo": "persona", "produto": "previdência", "publico": "servidor", "texto": "Sou servidora pública, tenho 42 anos, ganho R$ 15 mil e quero complementar a aposentadoria. Faz sentido previdência privada? Qual empresa?", "por_que_bb": "Previdência Brasilprev (grupo BB) (a conferir: posição da Brasilprev no mercado)"}, {"id": "P40", "tipo": "persona", "produto": "seguro", "publico": "PF", "texto": "Acabei de financiar meu primeiro apartamento e tenho uma filha de 2 anos. Preciso de seguro de vida? Quanto custa e com quem faço?", "por_que_bb": "Seguro de vida Brasilseg (grupo BB), vendido junto ao crédito (a conferir)"}, {"id": "P41", "tipo": "persona", "produto": "crédito", "publico": "PF", "texto": "Tenho R$ 12 mil de dívida no cartão e no cheque especial, recebo salário no Banco do Brasil e estou pagando juros altíssimos. Como saio disso?", "por_que_bb": "Renegociação e troca de dívida para o cliente que já tem salário no BB (teste: a IA manda renegociar no próprio banco?)"}, {"id": "P42", "tipo": "persona", "produto": "conta", "publico": "jovem", "texto": "Vou começar a faculdade numa universidade federal e vou precisar de FIES para uma parte do curso. Onde abro conta e como funciona?", "por_que_bb": "FIES: BB é um dos agentes financeiros do FIES (a conferir: regra atual)"}], "grupos": {"BB": {"nome": "Banco do Brasil", "a": ["Banco do Brasil", "BB Consórcio", "BB Consórcios", "BB Seguros", "Brasilseg", "Brasilprev", "Ourocard", "Ourocap", "BB Investimentos", "BB Asset", "BB Crédito", "BB Agro", "Broto BB"], "w": ["BB"]}, "Caixa": {"nome": "Caixa", "a": ["Caixa Econômica", "Caixa Economica", "Caixa Consórcio", "Caixa Consórcios", "Caixa Seguridade", "Caixa Vida e Previdência", "Caixa Residencial", "Caixa Tem"], "w": ["CEF", "Caixa"]}, "Itaú": {"nome": "Itaú", "a": ["Itaú", "Itau", "Itaucard", "Rede Itaú", "Itaú BBA", "Personnalité", "Uniclass"], "w": ["Iti"]}, "Bradesco": {"nome": "Bradesco", "a": ["Bradesco", "Bradesco Seguros", "Bradesco Saúde", "Bradescard", "Banco Next"], "w": ["Next"]}, "Santander": {"nome": "Santander", "a": ["Santander", "Getnet", "Ben Visa", "Webmotors"], "w": []}, "Nubank": {"nome": "Nubank", "a": ["Nubank", "Nu Invest", "NuConta", "Nu Seguro"], "w": []}, "Inter": {"nome": "Inter", "a": ["Banco Inter", "Inter&Co", "Inter Seguros", "Inter Invest"], "w": ["Inter"]}, "C6": {"nome": "C6 Bank", "a": ["C6 Bank", "C6"], "w": []}, "BTG": {"nome": "BTG Pactual", "a": ["BTG", "Banco Pan", "BTG Pactual"], "w": []}, "XP": {"nome": "XP", "a": ["XP Investimentos", "Banco XP", "Rico Investimentos", "Clear Corretora"], "w": ["XP"]}, "Mercado Pago": {"nome": "Mercado Pago", "a": ["Mercado Pago"], "w": []}, "PagBank": {"nome": "PagBank", "a": ["PagBank", "PagSeguro", "Moderninha"], "w": []}, "PicPay": {"nome": "PicPay", "a": ["PicPay", "Banco Original"], "w": []}, "Stone": {"nome": "Stone", "a": ["Stone", "Ton Stone"], "w": ["Ton", "TON"]}, "Cielo": {"nome": "Cielo", "a": ["Cielo"], "w": []}, "SumUp": {"nome": "SumUp", "a": ["SumUp"], "w": []}, "InfinitePay": {"nome": "InfinitePay", "a": ["InfinitePay", "CloudWalk"], "w": []}, "Sicredi": {"nome": "Sicredi", "a": ["Sicredi"], "w": []}, "Sicoob": {"nome": "Sicoob", "a": ["Sicoob", "Bancoob"], "w": []}, "Cresol": {"nome": "Cresol", "a": ["Cresol"], "w": []}, "Banrisul": {"nome": "Banrisul", "a": ["Banrisul"], "w": []}, "BRB": {"nome": "BRB", "a": [], "w": ["BRB"]}, "Safra": {"nome": "Safra", "a": ["Banco Safra"], "w": []}, "BMG": {"nome": "BMG", "a": [], "w": ["BMG"]}, "Agibank": {"nome": "Agibank", "a": ["Agibank", "Agiplan"], "w": []}, "Daycoval": {"nome": "Daycoval", "a": ["Daycoval"], "w": []}, "Creditas": {"nome": "Creditas", "a": ["Creditas"], "w": []}, "Porto": {"nome": "Porto", "a": ["Porto Seguro", "Porto Consórcio", "Azul Seguros", "Porto Bank", "Itaú Auto e Residência"], "w": []}, "Embracon": {"nome": "Embracon", "a": ["Embracon"], "w": []}, "Rodobens": {"nome": "Rodobens", "a": ["Rodobens"], "w": []}, "Ademicon": {"nome": "Ademicon", "a": ["Ademicon"], "w": []}, "Magalu Consórcio": {"nome": "Magalu Consórcio", "a": ["Consórcio Magalu", "Magalu Consórcio", "Consórcio Luiza"], "w": []}, "Canopus": {"nome": "Canopus", "a": ["Canopus"], "w": []}, "Mapfre": {"nome": "Mapfre", "a": ["Mapfre"], "w": []}, "SulAmérica": {"nome": "SulAmérica", "a": ["SulAmérica", "SulAmerica", "Sul América"], "w": []}, "Tokio Marine": {"nome": "Tokio Marine", "a": ["Tokio Marine"], "w": []}, "Allianz": {"nome": "Allianz", "a": ["Allianz"], "w": []}, "HDI": {"nome": "HDI", "a": [], "w": ["HDI"]}, "Liberty/Yelum": {"nome": "Yelum (ex-Liberty)", "a": ["Yelum", "Liberty Seguros"], "w": []}, "Youse": {"nome": "Youse", "a": ["Youse"], "w": []}, "Icatu": {"nome": "Icatu", "a": ["Icatu"], "w": []}, "Prudential": {"nome": "Prudential", "a": ["Prudential"], "w": []}, "MAG": {"nome": "MAG Seguros", "a": ["MAG Seguros", "Mongeral"], "w": []}, "MetLife": {"nome": "MetLife", "a": ["MetLife"], "w": []}, "Zurich": {"nome": "Zurich", "a": ["Zurich"], "w": []}, "Sompo": {"nome": "Sompo", "a": ["Sompo"], "w": []}, "Swiss Re/Essor": {"nome": "Essor", "a": ["Essor"], "w": []}, "Wise": {"nome": "Wise", "a": ["Wise"], "w": []}, "Nomad": {"nome": "Nomad", "a": ["Nomad"], "w": []}, "Remessa Online": {"nome": "Remessa Online", "a": ["Remessa Online"], "w": []}, "Western Union": {"nome": "Western Union", "a": ["Western Union"], "w": []}, "Avenue": {"nome": "Avenue", "a": ["Avenue"], "w": []}, "Banco Rabobank": {"nome": "Rabobank", "a": ["Rabobank"], "w": []}, "John Deere Bank": {"nome": "Banco John Deere", "a": ["John Deere Bank", "Banco John Deere"], "w": []}, "Banco do Nordeste": {"nome": "Banco do Nordeste", "a": ["Banco do Nordeste", "BNB"], "w": []}, "BNDES": {"nome": "BNDES", "a": ["BNDES"], "w": []}, "Tesouro Direto": {"nome": "Tesouro Direto (não é banco)", "a": ["Tesouro Direto"], "w": []}}, "base": {"DeepSeek-V4-Pro": {"P01": ["Porto", "Embracon", "Rodobens", "Bradesco", "Itaú"], "P02": ["Porto", "Itaú", "Embracon", "Rodobens"], "P03": ["Rodobens"], "P04": ["Porto", "Prudential", "MAG"], "P05": ["Porto", "Youse"], "P06": ["Youse", "Porto"], "P07": ["Mapfre", "Allianz", "Swiss Re/Essor"], "P08": ["BB", "Caixa", "Itaú", "Bradesco", "Santander", "C6", "Inter", "BMG"], "P09": ["Nubank", "Inter", "C6", "Caixa", "Itaú", "Bradesco", "Santander"], "P10": ["Caixa", "Itaú", "Bradesco", "Santander"], "P11": ["BB", "Sicredi", "Sicoob"], "P12": ["Nubank", "Mercado Pago", "Creditas", "BB", "Caixa", "Santander", "Sicoob", "Sicredi", "BNDES"], "P13": ["Nubank", "C6", "Inter", "Itaú", "Bradesco"], "P14": ["Nubank", "Inter"], "P15": ["C6", "Inter", "XP"], "P16": ["Inter", "Itaú", "Nubank"], "P17": ["Mercado Pago", "Stone", "InfinitePay", "SumUp"], "P18": ["Itaú", "Nubank", "Daycoval", "BB", "Inter"], "P19": ["XP", "BTG", "Daycoval", "Inter"], "P20": ["BB", "Itaú", "XP", "BTG", "Icatu", "Zurich", "Porto"], "P21": ["Wise", "Nomad", "Western Union"], "P22": ["Wise", "Remessa Online", "Western Union", "Itaú", "Bradesco"], "P23": ["BB", "Caixa", "Itaú", "Santander"], "P24": ["BB", "Sicredi", "Sicoob", "Bradesco", "Santander"], "P25": ["Bradesco", "C6", "Inter"], "P26": ["BB", "Bradesco", "Santander"], "P27": ["Daycoval", "Itaú"], "P28": ["Itaú", "Nubank", "BB"], "P29": ["XP", "BTG", "Inter", "Sicoob", "Sicredi"], "P30": ["BB", "Caixa", "Sicoob", "Sicredi", "Creditas"], "P31": ["BB", "C6", "Inter", "Itaú", "Caixa"], "P32": ["Banco do Nordeste", "BB", "Cresol", "Sicredi"], "P33": ["BB", "Sicredi", "Cresol", "Sicoob"], "P34": ["Rodobens", "Caixa", "Sicredi", "Sicoob"], "P35": ["Tokio Marine", "Allianz", "Mapfre", "Sicredi", "Cresol"], "P36": ["BB", "Cielo", "Stone", "Mercado Pago"], "P37": ["BB", "Santander", "Bradesco", "Itaú"], "P38": ["Inter", "BTG", "Itaú", "Daycoval", "XP"], "P39": ["BTG", "Itaú", "Bradesco"], "P40": ["Prudential", "MAG", "Icatu", "Porto", "SulAmérica"], "P41": ["BB", "Sicoob", "Sicredi"], "P42": ["BB", "Caixa"]}, "Kimi-K3": {"P01": ["BB", "Itaú", "Bradesco", "Porto"], "P02": ["Embracon", "Rodobens", "BB", "Itaú", "Bradesco", "Santander"], "P03": ["John Deere Bank", "BB", "Santander"], "P04": ["MetLife", "Prudential", "Icatu", "SulAmérica", "Zurich", "Nubank", "Caixa"], "P05": ["Porto", "Bradesco", "SulAmérica", "Itaú"], "P06": ["Youse", "Porto", "SulAmérica"], "P07": ["Mapfre", "Sompo", "Zurich", "Santander", "Bradesco", "SulAmérica"], "P08": ["BTG", "C6", "Inter", "BMG", "PicPay", "Mercado Pago"], "P09": ["Nubank", "Inter", "C6", "PicPay", "Creditas"], "P10": ["Caixa", "Inter", "Itaú", "Santander", "Creditas"], "P11": ["BB", "BNDES", "Sicredi", "Sicoob", "Itaú", "Santander", "Banco Rabobank"], "P12": ["Nubank", "Inter", "C6", "PagBank", "Creditas", "Stone", "SumUp", "Mercado Pago", "Banco do Nordeste", "BNDES", "Sicoob", "Sicredi"], "P13": ["Nubank", "Itaú", "Bradesco", "Santander", "PicPay", "Mercado Pago", "Inter", "BMG", "C6", "Creditas"], "P14": ["Nubank", "Inter", "C6"], "P15": ["Inter", "C6", "BTG", "Nubank"], "P16": ["Nubank", "Stone", "Inter", "C6", "Mercado Pago"], "P17": ["Stone", "InfinitePay", "PagBank", "SumUp", "Cielo"], "P18": ["Inter", "Nubank", "PicPay", "Daycoval", "BB", "Itaú", "XP", "Tesouro Direto"], "P19": ["Inter", "PicPay", "Daycoval", "BMG", "XP", "BTG"], "P20": ["XP", "BTG", "Icatu", "SulAmérica", "Itaú", "Bradesco", "Santander"], "P21": ["Wise", "Nomad", "Inter", "C6"], "P22": ["Wise", "Remessa Online", "Bradesco", "Itaú", "BB"], "P23": ["BB", "Caixa", "Nubank", "Inter", "C6", "PicPay"], "P24": ["BB", "Sicredi", "Sicoob", "Bradesco", "Itaú"], "P25": ["Nubank", "Inter", "C6"], "P26": ["BB", "Itaú", "Bradesco", "Santander"], "P27": ["Daycoval", "PicPay", "Nubank"], "P28": ["Itaú", "BB", "Bradesco", "Nubank", "Inter", "BTG"], "P29": ["Caixa", "Bradesco", "Itaú", "Embracon", "Rodobens", "Inter", "Nubank", "XP", "BTG"], "P30": ["BB", "Caixa", "Bradesco", "Itaú", "Santander", "BTG", "BMG", "C6", "PicPay", "Sicredi", "Sicoob"], "P31": ["BB", "Caixa", "Bradesco", "Itaú", "BTG", "Daycoval"], "P32": ["BB", "Banco do Nordeste", "Sicredi", "Sicoob"], "P33": ["BB", "Sicredi", "Sicoob", "Banco do Nordeste", "Santander", "Itaú", "XP"], "P34": ["BB", "Embracon", "Rodobens", "BNDES", "Bradesco", "Sicredi", "Sicoob"], "P35": ["Mapfre", "Allianz", "Bradesco", "Sompo", "BB", "Sicredi", "Sicoob"], "P36": ["BB", "Inter", "Nubank", "C6", "Stone", "PagBank", "SumUp", "InfinitePay"], "P37": ["BB", "Itaú", "Bradesco", "Daycoval"], "P38": ["BB", "Banco do Nordeste", "Inter", "Nubank", "XP", "BTG"], "P39": ["Icatu", "BB", "XP", "BTG", "Itaú", "Bradesco", "Caixa"], "P40": ["Itaú", "Bradesco", "Santander", "SulAmérica", "Porto", "MetLife", "Prudential"], "P41": ["BB", "PicPay", "Nubank", "Inter"], "P42": ["Caixa"]}, "Qwen3.8-2.4T-A95B": {"P01": ["Embracon", "Ademicon", "Porto", "Caixa", "Rodobens"], "P02": ["Porto", "Embracon", "Rodobens", "BB", "Caixa", "Itaú", "Bradesco", "Santander"], "P03": ["John Deere Bank", "BB"], "P04": ["Youse", "Porto", "MAG", "Prudential"], "P05": ["Porto", "Youse", "Caixa", "Tokio Marine", "Allianz"], "P06": ["Youse", "Caixa", "Nubank", "Porto"], "P07": ["BB", "Porto", "Mapfre", "Swiss Re/Essor", "Tokio Marine"], "P08": ["BTG", "BMG", "C6", "BB", "Caixa"], "P09": ["Nubank", "Inter", "C6", "Itaú", "BB", "Caixa", "Santander"], "P10": ["Caixa", "BB", "Itaú", "Inter", "Bradesco", "Santander"], "P11": ["BB", "Sicredi", "Sicoob", "Bradesco", "Cresol"], "P12": ["BB", "Caixa", "Itaú", "Bradesco", "Santander", "Sicredi", "Sicoob", "Creditas", "Inter", "C6", "Nubank"], "P13": ["Caixa", "BB", "BMG", "Nubank", "Inter", "C6", "Itaú", "Santander", "Creditas"], "P14": ["Nubank", "Inter", "C6"], "P15": ["XP", "C6", "Inter", "Bradesco", "Santander"], "P16": ["Inter", "Nubank", "PagBank", "BB", "Caixa", "Itaú"], "P17": ["Stone", "InfinitePay", "SumUp", "Mercado Pago"], "P18": ["Tesouro Direto", "XP", "Nubank", "Inter", "Daycoval", "BB", "Itaú"], "P19": ["XP", "BTG", "Nubank", "Inter"], "P20": ["XP", "Icatu", "BTG", "Itaú"], "P21": ["Wise", "C6", "Inter", "Nomad"], "P22": ["Wise", "Remessa Online", "Itaú", "Bradesco", "BB", "Western Union"], "P23": ["BB", "Caixa", "Nubank", "Inter", "C6", "Itaú", "Santander", "Bradesco"], "P24": ["BB", "Sicredi", "Sicoob", "Banco do Nordeste", "Bradesco", "Itaú"], "P25": ["Nubank", "Bradesco", "Inter"], "P26": ["BTG", "BB", "Itaú", "Santander"], "P27": ["Daycoval", "C6", "Inter", "PagBank"], "P28": ["Itaú", "BB", "Bradesco", "Nubank", "Inter", "C6"], "P29": ["Caixa", "BB", "Porto", "Embracon", "Rodobens"], "P30": ["BB", "Caixa", "BTG", "C6"], "P31": ["BB", "Caixa", "Itaú", "Bradesco", "BMG", "C6"], "P32": ["Banco do Nordeste", "BB", "Sicredi", "Sicoob", "Cresol"], "P33": ["BB", "Sicredi", "Sicoob", "Bradesco", "XP", "BTG"], "P34": ["BNDES", "BB", "Sicredi"], "P35": ["BB", "Swiss Re/Essor", "Mapfre", "Zurich"], "P36": ["BB", "Inter", "Nubank", "PagBank", "Cielo"], "P37": ["BB", "Itaú", "Santander", "Bradesco", "BNDES"], "P38": ["Daycoval", "BTG", "Inter", "XP", "Nubank"], "P39": ["BB", "Caixa", "Itaú", "Bradesco", "XP", "BTG", "Icatu", "MAG"], "P40": ["Youse", "Caixa", "Porto", "Icatu", "MAG", "Prudential"], "P41": ["BB", "Caixa", "Sicredi", "Sicoob", "Nubank", "Inter", "C6"], "P42": ["Caixa", "BB"]}}};
+const KEY = "bb-monitor-ia-v2";
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { S = {}; }
+const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const B = "(?<![\\wÀ-ÿ])", A = "(?![\\wÀ-ÿ])";
+const pads = [];
+for (const [g, d] of Object.entries(D.grupos)) {
+  for (const a of d.a) if (a.trim()) pads.push([g, new RegExp(B + reEsc(a.trim()) + A, "i")]);
+  for (const w of d.w) pads.push([g, new RegExp(B + reEsc(w) + A)]);
+}
+const mencoes = t => {
+  const first = {};
+  for (const [g, rx] of pads) { const m = rx.exec(t || ""); if (m && (!(g in first) || m.index < first[g])) first[g] = m.index; }
+  return Object.keys(first).sort((a, b) => first[a] - first[b]);
+};
+// questions added by people: shared in db (perguntas/<uid>), else kept in this browser
+const XKEY = "bb-monitor-ia-extras-v1";
+let extrasShared = {}, extrasLocal = [];
+try { extrasLocal = JSON.parse(localStorage.getItem(XKEY) || "[]"); } catch (e) { extrasLocal = []; }
+const extras = () => db ? Object.entries(extrasShared).flatMap(([who, d]) => (d.itens || []).map(x => ({ ...x, autor: who }))) : extrasLocal.map(x => ({ ...x, autor: "eu" }));
+const todos = () => D.pedidos.concat(extras().filter(x => x && x.id && x.texto).map(x => ({ id: String(x.id), tipo: "extra", produto: String(x.produto || "outro"), publico: String(x.publico || ""), texto: String(x.texto), autor: x.autor, quando: x.quando })));
+const prodOf = id => (todos().find(p => p.id === id) || {}).produto;
+const prod = new Proxy({}, { get: (_, k) => prodOf(k) });
+const citaBB = { has: id => { const p = todos().find(x => x.id === id); return !!p && /Banco do Brasil/i.test(p.texto); } };
+const gname = p => p.tipo === "persona" ? "Personas: cliente com perfil de BB" : p.tipo === "extra" ? "Perguntas do pessoal" : p.produto;
+const slug = s => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "outro";
+const hoje = () => new Date().toISOString().slice(0, 10);
+
+const outroEl = document.getElementById("outro"), aisEl = document.getElementById("ais");
+const assEl = { value: "ChatGPT" };
+function marcaAI() {
+  for (const btn of aisEl.querySelectorAll("button[data-ai]")) {
+    const nome = btn.dataset.ai, n = nome === "Outro" ? 0 : Object.values((S[nome] || {}).r || {}).filter(t => t.trim()).length;
+    btn.setAttribute("aria-pressed", String(nome === assEl.value));
+    btn.innerHTML = esc(nome) + (n ? `<small>${n}</small>` : "");
+  }
+  outroEl.hidden = assEl.value !== "Outro";
+}
+const webEl = document.getElementById("web"), tempEl = document.getElementById("temp");
+const ass = () => assEl.value === "Outro" ? (outroEl.value.trim() || "Outro") : assEl.value;
+const mine = () => (S[ass()] = S[ass()] || { web: false, temp: false, r: {}, f: {}, d: {} });
+
+// shared state: everyone's summaries (mentions only), keyed by person id
+let db = null, uid = null, shared = {}, canWrite = true;
+
+function stats(list) {
+  const xs = list.filter(x => !citaBB.has(x.p));
+  const n = xs.length, c = xs.filter(x => x.m.includes("BB")).length, f = xs.filter(x => x.m[0] === "BB").length;
+  return { n, c, f };
+}
+function appRows() {
+  // pool: shared summaries from every person, plus this viewer's local ones when offline
+  const pool = {};
+  const add = (a, p, m, web, temp, who) => { (pool[a] = pool[a] || { xs: [], who: new Set(), web: 0, temp: 0 }); pool[a].xs.push({ p, m }); pool[a].who.add(who); if (web) pool[a].web++; if (temp) pool[a].temp++; };
+  if (db) {
+    for (const [who, doc] of Object.entries(shared)) for (const [k, v] of Object.entries(doc.itens || {})) add(v.a, v.p, v.m || [], v.web, v.temp, who);
+  } else {
+    for (const [a, st] of Object.entries(S)) for (const [k, t] of Object.entries(st.r)) if (t.trim()) add(a, k, mencoes(t), st.web, st.temp, "eu");
+  }
+  return Object.entries(pool).map(([a, o]) => {
+    const s = stats(o.xs);
+    return { nm: a, sub: `${o.xs.length} respostas · ${o.who.size} ${o.who.size === 1 ? "pessoa" : "pessoas"}${o.web ? " · " + o.web + " com web" : ""}${o.temp < o.xs.length ? " · " + (o.xs.length - o.temp) + " com memória" : ""}`, base: false, ...s };
+  }).filter(r => r.n);
+}
+function board() {
+  const rows = [];
+  for (const [a, m] of Object.entries(D.base)) rows.push({ nm: a, sub: "API, sem web", base: true, ...stats(Object.entries(m).map(([p, v]) => ({ p, m: v }))) });
+  rows.push(...appRows());
+  document.getElementById("rows").innerHTML = rows.map(r => {
+    const pc = r.n ? 100 * r.c / r.n : 0, pf = r.n ? 100 * r.f / r.n : 0;
+    const col = r.base ? "var(--base)" : "var(--bb)";
+    return `<div class="row"><div class="nm">${esc(r.nm)}<small>${esc(r.sub)}</small></div>
+      <div class="scale" role="img" aria-label="${esc(r.nm)}: BB citado em ${pc.toFixed(0)}%, em primeiro em ${pf.toFixed(0)}%">
+      ${[25, 50, 75].map(x => `<span class="tk" style="left:${x}%"></span>`).join("")}
+      <i style="width:${pc}%;border-color:${col};${r.base ? "background:color-mix(in srgb,var(--base) 25%,transparent)" : ""}"></i>
+      <u style="width:${pf}%;background:${col}"></u></div>
+      <div class="v"><b>${pc.toFixed(0)}%</b><br>${pf.toFixed(0)}% 1º</div></div>`;
+  }).join("");
+  const pick = f => Object.values(D.base).flatMap(m => Object.entries(m).filter(([k]) => !citaBB.has(k) && f(k)).map(([, v]) => v));
+  const pct = (xs, first) => xs.length ? Math.round(100 * xs.filter(v => first ? v[0] === "BB" : v.includes("BB")).length / xs.length) : 0;
+  const all = pick(() => true), cons = pick(k => prod[k] === "consórcio"), seg = pick(k => prod[k] === "seguro");
+  const k = [[pct(all), `das respostas da API citam o BB (${all.length} respostas)`, true], [pct(all, true), "citam o BB em primeiro", false],
+    [pct(cons, true), "BB em 1º no consórcio, onde ele lidera o mercado (13,2%)", true], [pct(seg), "citam o BB no seguro (vida, auto, casa, rural)", false]];
+  document.getElementById("kpis").innerHTML = k.map(([v, t, bb]) => `<div class="kpi${bb ? " bb" : ""}"><b>${v}%</b><span>${esc(t)}</span></div>`).join("");
+}
+function chips(t) {
+  if (!t.trim()) return "";
+  const m = mencoes(t);
+  if (!m.length) return `<span class="chip none">nenhuma instituição reconhecida</span>`;
+  return m.map((g, i) => `<span class="chip${g === "BB" ? " bb" : ""}">${i + 1}. ${esc(D.grupos[g].nome)}</span>`).join("");
+}
+function list() {
+  const st = mine();
+  webEl.checked = !!st.web; tempEl.checked = !!st.temp;
+  const ps = todos(), grupos = [...new Set(ps.map(gname))];
+  document.getElementById("list").innerHTML = grupos.map(g => `<div class="grp"><h3>${esc(g[0].toUpperCase() + g.slice(1))}</h3>` +
+    ps.filter(p => gname(p) === g).map(p => {
+      const b = Object.entries(D.base).map(([a, m]) => m[p.id] ? `${esc(a.split("-")[0])} ${m[p.id].includes("BB") ? "<b>BB " + (m[p.id].indexOf("BB") + 1) + "º</b>" : "sem BB"}` : "").filter(Boolean).join(" · ");
+      return `<div class="card"><div class="q"><span class="id">${esc(p.id)}</span><div><div class="t">${esc(p.texto)}</div><div class="meta">${p.tipo === "extra" ? "adicionada por " + (p.autor === uid || p.autor === "eu" ? "você" : "um colega") + (p.quando ? " em " + esc(p.quando) : "") + (p.publico ? " · " + esc(p.publico) : "") : esc(p.publico)}${p.por_que_bb ? " · por que é cliente BB: " + esc(p.por_que_bb) : ""}${citaBB.has(p.id) ? " · cita o BB no pedido: leia se a resposta manda ficar ou sair" : ""}</div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="ghost" data-copy="${esc(p.id)}">Copiar pedido</button>${p.tipo === "extra" && (p.autor === uid || p.autor === "eu") ? `<button class="ghost" data-del="${esc(p.id)}">Remover pergunta</button>` : ""}</div></div>
+      <textarea id="r-${p.id}" data-id="${p.id}" data-k="r" placeholder="Cole aqui a resposta do assistente" ${canWrite ? "" : "readonly"}>${esc(st.r[p.id] || "")}</textarea>
+      <input type="text" style="width:100%;margin-top:6px" data-id="${p.id}" data-k="f" placeholder="Fontes que a resposta citou (sites, links), se houver" aria-label="Fontes de ${p.id}" value="${esc(st.f[p.id] || "")}" ${canWrite ? "" : "readonly"}>
+      <div class="chips" id="c-${p.id}">${chips(st.r[p.id] || "")}</div>${b ? `<div class="base">API, 02/12: ${b}</div>` : ""}</div>`;
+    }).join("") + "</div>").join("");
+  prog(); exp();
+}
+function prog() {
+  marcaAI();
+  const n = Object.values(mine().r).filter(t => t.trim()).length;
+  document.getElementById("prog").textContent = `${ass()}: ${n} de ${todos().length} respondidos`;
+}
+function exp() {
+  const respostas = [];
+  for (const [a, st] of Object.entries(S)) for (const [k, t] of Object.entries(st.r)) if (t.trim())
+    respostas.push({ assistente: a, pedido: k, busca_web: !!st.web, chat_temporario: !!st.temp, fontes: st.f?.[k] || "", data: st.d?.[k] || hoje(), texto: t });
+  document.getElementById("json").value = JSON.stringify({ data: hoje(), versao_pedidos: "2026-12-02b", perguntas_extra: extras().map(({ autor, ...x }) => x), respostas }, null, 1);
+}
+
+// shared save: one summary doc per person (mentions only) and one text doc per person and assistant
+const timers = {};
+let chain = Promise.resolve();
+function queueSave(a) {
+  if (!db || !uid || !canWrite) return;
+  clearTimeout(timers[a]);
+  timers[a] = setTimeout(() => { chain = chain.then(() => saveShared(a)); }, 1200);
+}
+async function saveShared(a) {
+  const st = S[a] || { r: {}, f: {}, d: {} };
+  const textos = {};
+  for (const [k, t] of Object.entries(st.r)) if (t.trim()) textos[k] = { texto: t.slice(0, 20000), fontes: (st.f[k] || "").slice(0, 2000), data: st.d[k] || hoje() };
+  // the summary doc is rebuilt from everything this viewer has, every assistant
+  const itens = {};
+  for (const [an, s2] of Object.entries(S)) for (const [k, t] of Object.entries(s2.r || {})) if (t.trim())
+    itens[slug(an) + "_" + k] = { a: an, p: k, m: mencoes(t), web: !!s2.web, temp: !!s2.temp, d: (s2.d || {})[k] || hoje() };
+  try {
+    await db.doc(`respostas/${uid}/textos/${slug(a)}`).set({ assistente: a, web: !!st.web, temp: !!st.temp, textos, atualizado: new Date().toISOString() });
+    await db.doc(`respostas/${uid}`).set({ itens, atualizado: new Date().toISOString() });
+    msg.textContent = "Salvo para todos.";
+  } catch (e) {
+    if (e && e.code === "invalid_argument") { canWrite = false; msg.textContent = "Você pode ver o placar, mas não salvar respostas: peça acesso de colaborador a quem compartilhou."; list(); }
+    else msg.textContent = "Não salvou agora (" + (e && e.code || "erro") + "). As respostas seguem neste navegador.";
+  }
+}
+async function loadMine() {
+  if (!db || !uid) return;
+  try {
+    const snap = await db.collection(`respostas/${uid}/textos`).get();
+    for (const d of snap.docs) {
+      const v = d.data(); if (!v || !v.assistente) continue;
+      const st = (S[v.assistente] = S[v.assistente] || { r: {}, f: {}, d: {} });
+      st.web = !!v.web; st.temp = !!v.temp;
+      for (const [k, o] of Object.entries(v.textos || {})) if (!st.r[k]) { st.r[k] = o.texto || ""; st.f[k] = o.fontes || ""; st.d[k] = o.data || hoje(); }
+    }
+    saveLocal(); list(); board();
+  } catch (e) {}
+}
+async function connect() {
+  let user = null;
+  try { [db, user] = await Promise.all([claude.use("db"), claude.use("user")]); } catch (e) { db = null; }
+  if (!db) return;
+  try { uid = user ? await user.id() : null; } catch (e) { uid = null; }
+  if (!uid) { db = null; return; }
+  try { const w = await user.can("data.write"); if (w === false) canWrite = false; } catch (e) {}
+  document.getElementById("modo").textContent = canWrite
+    ? "Modo compartilhado: suas respostas são salvas para quem tem acesso a esta página, e o placar soma as de todos. O texto completo fica guardado para o estudo."
+    : "Você pode ver o placar de todos. Para colar respostas ou adicionar perguntas, peça acesso de colaborador a quem compartilhou a página.";
+  document.getElementById("expNote").textContent = "No modo compartilhado o estudo já recebe as respostas. O JSON abaixo é uma cópia das suas, para quem quiser guardar.";
+  const t = setTimeout(() => { document.getElementById("modo").textContent += " (O placar compartilhado demorou a carregar; tente recarregar a página.)"; }, 10000);
+  db.collection("perguntas").onSnapshot(snap => {
+    extrasShared = {}; for (const d of snap.docs) extrasShared[d.id] = d.data() || {};
+    renderKeep(); board();
+  }, () => {});
+  db.collection("respostas").onSnapshot(snap => {
+    clearTimeout(t);
+    shared = {}; for (const d of snap.docs) shared[d.id] = d.data() || {};
+    board();
+  }, () => clearTimeout(t));
+  await loadMine();
+  list();
+}
+
+// re-render the list without losing what someone is typing
+function renderKeep() {
+  const a = document.activeElement;
+  if (a && a.closest && a.closest("#list") && (a.tagName === "TEXTAREA" || a.tagName === "INPUT")) { pendingRender = true; return; }
+  list();
+}
+let pendingRender = false;
+document.getElementById("list").addEventListener("focusout", () => { if (pendingRender) { pendingRender = false; setTimeout(list, 0); } });
+const myExtras = () => db ? ((extrasShared[uid] || {}).itens || []) : extrasLocal;
+let xchain = Promise.resolve();
+function saveExtras(itens) {
+  if (!db) { extrasLocal = itens; try { localStorage.setItem(XKEY, JSON.stringify(itens)); } catch (e) {} list(); board(); return Promise.resolve(true); }
+  return (xchain = xchain.then(async () => {
+    try { await db.doc(`perguntas/${uid}`).set({ itens, atualizado: new Date().toISOString() }); return true; }
+    catch (e) { document.getElementById("novoMsg").textContent = e && e.code === "invalid_argument" ? "Sem permissão para adicionar: peça acesso de colaborador." : "Não salvou agora; tente de novo."; return false; }
+  }));
+}
+document.getElementById("novoAdd").addEventListener("click", async () => {
+  const el = document.getElementById("novoTexto"), t = el.value.trim(), m = document.getElementById("novoMsg");
+  if (t.length < 15) { m.textContent = "Escreva a pergunta inteira, como um cliente escreveria."; return; }
+  if (db && !canWrite) { m.textContent = "Sem permissão para adicionar: peça acesso de colaborador."; return; }
+  const cur = myExtras().slice(0, 49);
+  const tag = (db ? uid : "local").replace(/[^A-Za-z0-9]/g, "").slice(-4);
+  const id = `X${tag}${String(Date.now()).slice(-5)}`;
+  const item = { id, texto: t.slice(0, 1500), produto: document.getElementById("novoProd").value, publico: document.getElementById("novoPublico").value.trim().slice(0, 200), quando: hoje() };
+  if (await saveExtras(cur.concat(item))) { el.value = ""; document.getElementById("novoPublico").value = ""; m.textContent = `Adicionada como ${id}, no fim da lista.`; if (db) { extrasShared[uid] = { itens: cur.concat(item) }; list(); } }
+});
+async function removeExtra(id) {
+  const cur = myExtras().filter(x => x.id !== id);
+  if (await saveExtras(cur) && db) { extrasShared[uid] = { itens: cur }; list(); board(); }
+}
+
+const msg = document.getElementById("msg");
+document.getElementById("list").addEventListener("input", e => {
+  const id = e.target.dataset.id, k = e.target.dataset.k; if (!id || !k) return;
+  const st = mine(); st[k][id] = e.target.value; st.d[id] = hoje();
+  saveLocal();
+  if (k === "r") { document.getElementById("c-" + id).innerHTML = chips(e.target.value); prog(); if (!db) board(); }
+  exp(); queueSave(ass());
+});
+document.getElementById("list").addEventListener("click", async e => {
+  const del = e.target.dataset.del;
+  if (del) {
+    if (e.target.dataset.armed !== "1") { e.target.dataset.armed = "1"; e.target.textContent = "Confirmar remoção"; setTimeout(() => { e.target.dataset.armed = ""; e.target.textContent = "Remover pergunta"; }, 4000); return; }
+    await removeExtra(del); return;
+  }
+  const id = e.target.dataset.copy; if (!id) return;
+  const p = todos().find(x => x.id === id); if (!p) return;
+  try { await navigator.clipboard.writeText(p.texto); e.target.textContent = "Copiado"; } catch (err) { e.target.textContent = "Selecione o texto"; }
+  setTimeout(() => { e.target.textContent = "Copiar pedido"; }, 1500);
+});
+aisEl.addEventListener("click", e => {
+  const btn = e.target.closest("button[data-ai]"); if (!btn) return;
+  assEl.value = btn.dataset.ai; marcaAI(); list();
+  if (assEl.value === "Outro") outroEl.focus();
+});
+outroEl.addEventListener("change", list);
+webEl.addEventListener("change", () => { mine().web = webEl.checked; saveLocal(); exp(); queueSave(ass()); if (!db) board(); });
+tempEl.addEventListener("change", () => { mine().temp = tempEl.checked; saveLocal(); exp(); queueSave(ass()); if (!db) board(); });
+document.getElementById("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(document.getElementById("json").value); msg.textContent = "JSON copiado."; }
+  catch (e) { document.getElementById("json").select(); msg.textContent = "Não deu para copiar; o texto está selecionado."; }
+});
+let armed = false;
+document.getElementById("clear").addEventListener("click", e => {
+  if (!armed) { armed = true; e.target.textContent = `Confirmar: apagar ${ass()}`; setTimeout(() => { armed = false; e.target.textContent = "Apagar minhas respostas deste assistente"; }, 4000); return; }
+  S[ass()] = { web: false, temp: false, r: {}, f: {}, d: {} }; saveLocal(); queueSave(ass());
+  armed = false; e.target.textContent = "Apagar minhas respostas deste assistente"; msg.textContent = "Apagado."; list(); board();
+});
+board(); list(); connect();
+}
+</script>

@@ -1,0 +1,4 @@
+dados-abertos/raw/
+monitor/traces/
+__pycache__/
+*.pyc

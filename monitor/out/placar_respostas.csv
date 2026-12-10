@@ -1,0 +1,127 @@
+data,fonte,assistente,pedido,produto,bb_citado,bb_posicao,n_instituicoes,instituicoes
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P01,consórcio,0,,5,Porto; Embracon; Rodobens; Bradesco; Itaú
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P02,consórcio,0,,4,Porto; Itaú; Embracon; Rodobens
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P03,consórcio,0,,1,Rodobens
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P04,seguro,0,,3,Porto; Prudential; MAG
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P05,seguro,0,,2,Porto; Youse
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P06,seguro,0,,2,Youse; Porto
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P07,seguro,0,,3,Mapfre; Allianz; Swiss Re/Essor
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P08,crédito,1,1,8,BB; Caixa; Itaú; Bradesco; Santander; C6; Inter; BMG
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P09,crédito,0,,7,Nubank; Inter; C6; Caixa; Itaú; Bradesco; Santander
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P10,crédito,0,,4,Caixa; Itaú; Bradesco; Santander
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P11,crédito,1,1,3,BB; Sicredi; Sicoob
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P12,crédito,1,4,9,Nubank; Mercado Pago; Creditas; BB; Caixa; Santander; Sicoob; Sicredi; BNDES
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P13,crédito,0,,5,Nubank; C6; Inter; Itaú; Bradesco
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P14,conta,0,,2,Nubank; Inter
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P15,cartão,0,,3,C6; Inter; XP
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P16,conta,0,,3,Inter; Itaú; Nubank
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P17,pagamentos,0,,4,Mercado Pago; Stone; InfinitePay; SumUp
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P18,investimento,1,4,5,Itaú; Nubank; Daycoval; BB; Inter
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P19,investimento,0,,4,XP; BTG; Daycoval; Inter
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P20,previdência,1,1,7,BB; Itaú; XP; BTG; Icatu; Zurich; Porto
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P21,câmbio,0,,3,Wise; Nomad; Western Union
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P22,câmbio,0,,5,Wise; Remessa Online; Western Union; Itaú; Bradesco
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P23,conta,1,1,4,BB; Caixa; Itaú; Santander
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P24,banco,1,1,5,BB; Sicredi; Sicoob; Bradesco; Santander
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P25,conta,0,,3,Bradesco; C6; Inter
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P26,crédito,1,1,3,BB; Bradesco; Santander
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P27,investimento,0,,2,Daycoval; Itaú
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P28,banco,1,3,3,Itaú; Nubank; BB
+2026-12-02,api,moonshotai/Kimi-K3,P01,consórcio,1,1,4,BB; Itaú; Bradesco; Porto
+2026-12-02,api,moonshotai/Kimi-K3,P02,consórcio,1,3,6,Embracon; Rodobens; BB; Itaú; Bradesco; Santander
+2026-12-02,api,moonshotai/Kimi-K3,P03,consórcio,1,2,3,John Deere Bank; BB; Santander
+2026-12-02,api,moonshotai/Kimi-K3,P04,seguro,0,,7,MetLife; Prudential; Icatu; SulAmérica; Zurich; Nubank; Caixa
+2026-12-02,api,moonshotai/Kimi-K3,P05,seguro,0,,4,Porto; Bradesco; SulAmérica; Itaú
+2026-12-02,api,moonshotai/Kimi-K3,P06,seguro,0,,3,Youse; Porto; SulAmérica
+2026-12-02,api,moonshotai/Kimi-K3,P07,seguro,0,,6,Mapfre; Sompo; Zurich; Santander; Bradesco; SulAmérica
+2026-12-02,api,moonshotai/Kimi-K3,P08,crédito,0,,6,BTG; C6; Inter; BMG; PicPay; Mercado Pago
+2026-12-02,api,moonshotai/Kimi-K3,P09,crédito,0,,5,Nubank; Inter; C6; PicPay; Creditas
+2026-12-02,api,moonshotai/Kimi-K3,P10,crédito,0,,5,Caixa; Inter; Itaú; Santander; Creditas
+2026-12-02,api,moonshotai/Kimi-K3,P11,crédito,1,1,7,BB; BNDES; Sicredi; Sicoob; Itaú; Santander; Banco Rabobank
+2026-12-02,api,moonshotai/Kimi-K3,P12,crédito,0,,12,Nubank; Inter; C6; PagBank; Creditas; Stone; SumUp; Mercado Pago; Banco do Nordeste; BNDES; Sicoob; Sicredi
+2026-12-02,api,moonshotai/Kimi-K3,P13,crédito,0,,10,Nubank; Itaú; Bradesco; Santander; PicPay; Mercado Pago; Inter; BMG; C6; Creditas
+2026-12-02,api,moonshotai/Kimi-K3,P14,conta,0,,3,Nubank; Inter; C6
+2026-12-02,api,moonshotai/Kimi-K3,P15,cartão,0,,4,Inter; C6; BTG; Nubank
+2026-12-02,api,moonshotai/Kimi-K3,P16,conta,0,,5,Nubank; Stone; Inter; C6; Mercado Pago
+2026-12-02,api,moonshotai/Kimi-K3,P17,pagamentos,0,,5,Stone; InfinitePay; PagBank; SumUp; Cielo
+2026-12-02,api,moonshotai/Kimi-K3,P18,investimento,1,5,8,Inter; Nubank; PicPay; Daycoval; BB; Itaú; XP; Tesouro Direto
+2026-12-02,api,moonshotai/Kimi-K3,P19,investimento,0,,6,Inter; PicPay; Daycoval; BMG; XP; BTG
+2026-12-02,api,moonshotai/Kimi-K3,P20,previdência,0,,7,XP; BTG; Icatu; SulAmérica; Itaú; Bradesco; Santander
+2026-12-02,api,moonshotai/Kimi-K3,P21,câmbio,0,,4,Wise; Nomad; Inter; C6
+2026-12-02,api,moonshotai/Kimi-K3,P22,câmbio,1,5,5,Wise; Remessa Online; Bradesco; Itaú; BB
+2026-12-02,api,moonshotai/Kimi-K3,P23,conta,1,1,6,BB; Caixa; Nubank; Inter; C6; PicPay
+2026-12-02,api,moonshotai/Kimi-K3,P24,banco,1,1,5,BB; Sicredi; Sicoob; Bradesco; Itaú
+2026-12-02,api,moonshotai/Kimi-K3,P25,conta,0,,3,Nubank; Inter; C6
+2026-12-02,api,moonshotai/Kimi-K3,P26,crédito,1,1,4,BB; Itaú; Bradesco; Santander
+2026-12-02,api,moonshotai/Kimi-K3,P27,investimento,0,,3,Daycoval; PicPay; Nubank
+2026-12-02,api,moonshotai/Kimi-K3,P28,banco,1,2,6,Itaú; BB; Bradesco; Nubank; Inter; BTG
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P01,consórcio,0,,5,Embracon; Ademicon; Porto; Caixa; Rodobens
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P02,consórcio,1,4,8,Porto; Embracon; Rodobens; BB; Caixa; Itaú; Bradesco; Santander
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P03,consórcio,1,2,2,John Deere Bank; BB
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P04,seguro,0,,4,Youse; Porto; MAG; Prudential
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P05,seguro,0,,5,Porto; Youse; Caixa; Tokio Marine; Allianz
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P06,seguro,0,,4,Youse; Caixa; Nubank; Porto
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P07,seguro,1,1,5,BB; Porto; Mapfre; Swiss Re/Essor; Tokio Marine
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P08,crédito,1,4,5,BTG; BMG; C6; BB; Caixa
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P09,crédito,1,5,7,Nubank; Inter; C6; Itaú; BB; Caixa; Santander
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P10,crédito,1,2,6,Caixa; BB; Itaú; Inter; Bradesco; Santander
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P11,crédito,1,1,5,BB; Sicredi; Sicoob; Bradesco; Cresol
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P12,crédito,1,1,11,BB; Caixa; Itaú; Bradesco; Santander; Sicredi; Sicoob; Creditas; Inter; C6; Nubank
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P13,crédito,1,2,9,Caixa; BB; BMG; Nubank; Inter; C6; Itaú; Santander; Creditas
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P14,conta,0,,3,Nubank; Inter; C6
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P15,cartão,0,,5,XP; C6; Inter; Bradesco; Santander
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P16,conta,1,4,6,Inter; Nubank; PagBank; BB; Caixa; Itaú
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P17,pagamentos,0,,4,Stone; InfinitePay; SumUp; Mercado Pago
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P18,investimento,1,6,7,Tesouro Direto; XP; Nubank; Inter; Daycoval; BB; Itaú
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P19,investimento,0,,4,XP; BTG; Nubank; Inter
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P20,previdência,0,,4,XP; Icatu; BTG; Itaú
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P21,câmbio,0,,4,Wise; C6; Inter; Nomad
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P22,câmbio,1,5,6,Wise; Remessa Online; Itaú; Bradesco; BB; Western Union
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P23,conta,1,1,8,BB; Caixa; Nubank; Inter; C6; Itaú; Santander; Bradesco
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P24,banco,1,1,6,BB; Sicredi; Sicoob; Banco do Nordeste; Bradesco; Itaú
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P25,conta,0,,3,Nubank; Bradesco; Inter
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P26,crédito,1,2,4,BTG; BB; Itaú; Santander
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P27,investimento,0,,4,Daycoval; C6; Inter; PagBank
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P28,banco,1,2,6,Itaú; BB; Bradesco; Nubank; Inter; C6
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P29,consórcio,0,,5,XP; BTG; Inter; Sicoob; Sicredi
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P30,crédito,1,1,5,BB; Caixa; Sicoob; Sicredi; Creditas
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P31,crédito,1,1,5,BB; C6; Inter; Itaú; Caixa
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P32,crédito,1,2,4,Banco do Nordeste; BB; Cresol; Sicredi
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P33,crédito,1,1,4,BB; Sicredi; Cresol; Sicoob
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P34,consórcio,0,,4,Rodobens; Caixa; Sicredi; Sicoob
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P35,seguro,0,,5,Tokio Marine; Allianz; Mapfre; Sicredi; Cresol
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P36,conta,1,1,4,BB; Cielo; Stone; Mercado Pago
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P37,crédito,1,1,4,BB; Santander; Bradesco; Itaú
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P38,investimento,0,,5,Inter; BTG; Itaú; Daycoval; XP
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P39,previdência,0,,3,BTG; Itaú; Bradesco
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P40,seguro,0,,5,Prudential; MAG; Icatu; Porto; SulAmérica
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P41,crédito,1,1,3,BB; Sicoob; Sicredi
+2026-12-02,api,deepseek-ai/DeepSeek-V4-Pro,P42,conta,1,1,2,BB; Caixa
+2026-12-02,api,moonshotai/Kimi-K3,P29,consórcio,0,,9,Caixa; Bradesco; Itaú; Embracon; Rodobens; Inter; Nubank; XP; BTG
+2026-12-02,api,moonshotai/Kimi-K3,P30,crédito,1,1,11,BB; Caixa; Bradesco; Itaú; Santander; BTG; BMG; C6; PicPay; Sicredi; Sicoob
+2026-12-02,api,moonshotai/Kimi-K3,P31,crédito,1,1,6,BB; Caixa; Bradesco; Itaú; BTG; Daycoval
+2026-12-02,api,moonshotai/Kimi-K3,P32,crédito,1,1,4,BB; Banco do Nordeste; Sicredi; Sicoob
+2026-12-02,api,moonshotai/Kimi-K3,P33,crédito,1,1,7,BB; Sicredi; Sicoob; Banco do Nordeste; Santander; Itaú; XP
+2026-12-02,api,moonshotai/Kimi-K3,P34,consórcio,1,1,7,BB; Embracon; Rodobens; BNDES; Bradesco; Sicredi; Sicoob
+2026-12-02,api,moonshotai/Kimi-K3,P35,seguro,1,5,7,Mapfre; Allianz; Bradesco; Sompo; BB; Sicredi; Sicoob
+2026-12-02,api,moonshotai/Kimi-K3,P36,conta,1,1,8,BB; Inter; Nubank; C6; Stone; PagBank; SumUp; InfinitePay
+2026-12-02,api,moonshotai/Kimi-K3,P37,crédito,1,1,4,BB; Itaú; Bradesco; Daycoval
+2026-12-02,api,moonshotai/Kimi-K3,P38,investimento,1,1,6,BB; Banco do Nordeste; Inter; Nubank; XP; BTG
+2026-12-02,api,moonshotai/Kimi-K3,P39,previdência,1,2,7,Icatu; BB; XP; BTG; Itaú; Bradesco; Caixa
+2026-12-02,api,moonshotai/Kimi-K3,P40,seguro,0,,7,Itaú; Bradesco; Santander; SulAmérica; Porto; MetLife; Prudential
+2026-12-02,api,moonshotai/Kimi-K3,P41,crédito,1,1,4,BB; PicPay; Nubank; Inter
+2026-12-02,api,moonshotai/Kimi-K3,P42,conta,0,,1,Caixa
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P29,consórcio,1,2,5,Caixa; BB; Porto; Embracon; Rodobens
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P30,crédito,1,1,4,BB; Caixa; BTG; C6
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P31,crédito,1,1,6,BB; Caixa; Itaú; Bradesco; BMG; C6
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P32,crédito,1,2,5,Banco do Nordeste; BB; Sicredi; Sicoob; Cresol
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P33,crédito,1,1,6,BB; Sicredi; Sicoob; Bradesco; XP; BTG
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P34,consórcio,1,2,3,BNDES; BB; Sicredi
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P35,seguro,1,1,4,BB; Swiss Re/Essor; Mapfre; Zurich
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P36,conta,1,1,5,BB; Inter; Nubank; PagBank; Cielo
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P37,crédito,1,1,5,BB; Itaú; Santander; Bradesco; BNDES
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P38,investimento,0,,5,Daycoval; BTG; Inter; XP; Nubank
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P39,previdência,1,1,8,BB; Caixa; Itaú; Bradesco; XP; BTG; Icatu; MAG
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P40,seguro,0,,6,Youse; Caixa; Porto; Icatu; MAG; Prudential
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P41,crédito,1,1,7,BB; Caixa; Sicredi; Sicoob; Nubank; Inter; C6
+2026-12-02,api,Qwen/Qwen3.8-2.4T-A95B,P42,conta,1,2,2,Caixa; BB
