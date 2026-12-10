@@ -112,7 +112,6 @@ O comando `assistentes` usa as mesmas chaves e modelos de `monitor/assistentes.j
   apenas com respostas simuladas, e o formato pode pedir ajuste na primeira execução.
 - O ChatGPT foi coletado em duas rodadas no mesmo dia. O total quase não muda entre elas; o resultado por produto
   muda, então uma rodada só não sustenta conclusão por produto (documento 11).
-- A apresentação ainda traz os números da amostra parcial de rastros (40 respostas) nos slides 7 a 9, até ser regerada.
 - O teste dos dados abertos é uma foto de 01 e 02/12/2026.
 - A apresentação (slide 8) e o documento 04 §4 dizem o que um agente *encontraria* nos dados baixados por script.
   O teste com agente de verdade é o documento 10, feito depois da apresentação.

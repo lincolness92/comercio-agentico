@@ -16,13 +16,13 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
   - o agente do próprio banco
 - Fechadura
   - o banco legível para o agente do cliente
-- Achado principal (ChatGPT com busca, 10/12/2026, amostra pequena): ele nomeia as marcas antes de buscar e ancora no regulador; no seguro, o BB quase não entra na consulta; o dado do Open Finance não é lido.
+- Achado principal (ChatGPT com busca, 10/12/2026, amostra pequena): ele nomeia as marcas antes de buscar e ancora no regulador; o BB está na lista do modelo para consórcio e crédito, fora para seguro, investimento e câmbio; o dado do Open Finance não é lido.
 
 **Rodapé (fonte):** Fontes: README.md (A tese; Limites), docs/01 §1; achado: docs/11 e monitor/out/rastros.md (10/12/2026). Estudo de 28/11 a 02/12/2026, revisto em 10/12 (docs/09).
 
 **Notas do apresentador:**
 
-> Achado principal da semana (docs/10 e docs/11, 10/12/2026): o ChatGPT pela API com busca nomeia as instituições antes de buscar (32 de 40 respostas), ancora a resposta no regulador (48% das páginas citadas) e não lê o dado do Open Finance; nas consultas de seguro o BB só aparece uma vez. Amostra pequena: 52 respostas com rastro, dois modelos, uma rodada, API e não o app.
+> Achado principal da semana (docs/10 e docs/11, 10/12/2026): o ChatGPT pela API com busca nomeia as instituições antes de buscar (71 de 84 respostas) e ancora a resposta no regulador (47% das páginas citadas). O BB é a instituição mais nomeada nas consultas (36 de 84), mas por produto varia: está na lista do modelo para consórcio e crédito e fora dela para seguro (salvo o agrícola), investimento e câmbio. O dado do Open Finance não é lido. Amostra pequena: 96 respostas com rastro, dois modelos de um provedor, um dia, API e não o app.
 > Tese do estudo: a indústria constrói os próprios agentes (chaves); a proposta é construir fechaduras, ou seja, o banco ser encontrado e contratado pela IA que o cliente já usa (ChatGPT, Claude, Gemini e outros). Quem não está legível para o assistente não entra na resposta.
 > Deixar claro desde o início: estudo preliminar, só informação pública, 28/11 a 02/12/2026, revisto em 10/12/2026; nada é recomendação.
 > Fonte: README.md, seções 'A tese' e 'Limites'; docs/01-banco-encontravel-por-agentes.md §1; docs/09-revisao-e-atualizacao-2026-12-10.md; docs/11-como-o-chatgpt-buscou.md; monitor/out/rastros.md.
@@ -144,104 +144,107 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 
 ## Slide 6. A busca não ajudou o BB, e o Open Finance não entra
 
-*Evidência · ChatGPT com busca, 10/12/2026*
+*Evidência · ChatGPT com busca, duas rodadas, 10/12/2026*
 
-- Assistente (39 perguntas) | BB citado | BB em 1º
-- ChatGPT gpt-6.2-sol, com busca | 15 (38%) | 9 (23%)
-- ChatGPT gpt-6.2-astra, com busca | 9 (23%) | 9 (23%)
-- Modelos abertos, sem busca (02/12; slide 10) | 36% a 64% | 26% a 28%
-- 0 de 6
-- perguntas de seguro com o BB citado, nos dois modelos
-- 0 e 2 de 5
-- no consórcio (um modelo e o outro)
+- BB citado, 39 perguntas | Rodada 1 | Rodada 2 | Em 1º
+- ChatGPT gpt-6.2-sol, com busca | 15 (38%) | 15 (38%) | 9 e 9
+- ChatGPT gpt-6.2-astra, com busca | 9 (23%) | 11 (28%) | 9 e 9
+- Modelos abertos, sem busca (02/12; slide 10) | 36% a 64% | — | 26% a 28%
+- Seguro (6)
+- sol: 0 e 1 · astra: 0 e 0
+- Consórcio (5)
+- sol: 2 e 2 · astra: 0 e 2
 - 0
-- endereços de API de dados abertos entre as fontes das 96 respostas
-- Fontes mais usadas: gov.br (16 respostas em cada modelo) e bcb.gov.br (11 e 15). O site do BB, em 4 e 6.
+- endereços de API de dados abertos entre as fontes das 96 respostas da rodada 1
+- Leitura: o total se mantém de uma rodada para a outra; o resultado por produto oscila. Com 5 ou 6 perguntas por produto, uma rodada só não sustenta conclusão por produto.
 - MEDIDO PELO ESTUDO
 - Ressalvas
 - É a API com busca, não o app: sem as instruções, a memória e a personalização dele
   - Não sabemos qual modelo o app usa
-  - Uma rodada, uma resposta por pergunta
+  - Duas rodadas no mesmo dia, uma resposta por pergunta em cada
   - Citar não é recomendar
   - Coletas em datas diferentes (02/12 e 10/12): comparação indicativa
 - PRELIMINAR
 
-**Rodapé (fonte):** Fontes: docs/10 ('E o ChatGPT, com a busca dele?'); monitor/out/relatorio.md e placar_assistente.csv (regerados em 10/12/2026); dados-abertos/agente/assistentes.md. 96 respostas pela API oficial da OpenAI, com busca, 10/12/2026.
+**Rodapé (fonte):** Fontes: docs/10 ('E o ChatGPT, com a busca dele?'); docs/11 ('Duas rodadas, mesmo dia'); monitor/out/placar_assistente.csv; dados-abertos/agente/assistentes.md. ChatGPT pela API oficial da OpenAI, com busca, 10/12/2026.
 
 **Notas do apresentador:**
 
-> Em 10/12/2026 o ChatGPT foi testado pela API oficial da OpenAI, com a busca na web do provedor ligada, em dois modelos (gpt-6.2-sol e gpt-6.2-astra). São 96 respostas: 84 das 42 perguntas do monitor (sem erro) e 12 das três perguntas do teste de dados abertos.
-> Nas 39 perguntas que não citam o BB: gpt-6.2-sol citou o BB em 15 (38%) e o pôs em 1º em 9 (23%); gpt-6.2-astra, 9 (23%) e 9 (23%). Os modelos abertos sem busca, em 02/12, ficaram entre 36% e 64% citado e 26% a 28% em 1º. Só nas 28 genéricas: 9 e 5 de 28, contra 9 a 16 dos modelos abertos. Citar o BB não ficou mais frequente com a busca.
-> Seguro: o BB não foi citado em nenhuma das 6 perguntas, nos dois modelos. Consórcio: 0 de 5 em um modelo e 2 de 5 no outro. Crédito: 5 e 8 de 11.
-> Fontes: gov.br aparece em 16 respostas de cada modelo e bcb.gov.br em 11 e 15; o site do BB em 4 e 6. Nenhum endereço de API de dados abertos do Open Finance, nem quando a pergunta dava o endereço do diretório: só páginas de documentação. Leitura do docs/10: com busca, o assistente lê o que está escrito para gente em páginas públicas, e o Banco Central; o dado estruturado do Open Finance não entra.
-> Ressalvas: API com busca, não o app; não sabemos qual modelo o app usa por padrão; uma rodada, uma resposta por pergunta, dois modelos de um provedor; citar não é recomendar; coletas em datas diferentes, comparação indicativa. Claude e Gemini não foram testados (não havia chave de API).
-> Fontes: docs/10-agente-com-ferramenta.md, seção 'E o ChatGPT, com a busca dele?'; monitor/out/relatorio.md e placar_assistente.csv (regerados em 10/12/2026); dados-abertos/agente/assistentes.md.
+> Em 10/12/2026 o ChatGPT foi testado pela API oficial da OpenAI, com a busca na web do provedor ligada, em dois modelos (gpt-6.2-sol e gpt-6.2-astra). Rodada 1: 96 respostas, 84 das 42 perguntas do monitor e 12 das três perguntas do teste de dados abertos. Rodada 2, no mesmo dia: as mesmas 42 perguntas, 84 respostas, agora com o rastro da busca (slides 7 e 8).
+> Nas 39 perguntas que não citam o BB: gpt-6.2-sol citou o BB em 15 (38%) nas duas rodadas; gpt-6.2-astra em 9 (23%) e 11 (28%). BB em 1º: 9 nas duas rodadas, nos dois modelos. Os modelos abertos sem busca, em 02/12, ficaram entre 36% e 64% citado e 26% a 28% em 1º. Citar o BB não ficou mais frequente com a busca.
+> Por produto o resultado oscila: seguro (6 perguntas) 0 e 1 no sol, 0 e 0 no astra; consórcio (5) 2 e 2 no sol, 0 e 2 no astra (o '0 de 5' da primeira rodada virou 2 de 5). Com 5 ou 6 perguntas por produto, uma rodada só não sustenta conclusão por produto (docs/11).
+> Rodada 1: nenhum endereço de API de dados abertos do Open Finance entre as fontes das 96 respostas, nem quando a pergunta dava o endereço do diretório (docs/10).
+> Ressalvas: API com busca, não o app; não sabemos qual modelo o app usa por padrão; duas rodadas no mesmo dia, uma resposta por pergunta, dois modelos de um provedor; citar não é recomendar; coletas em datas diferentes, comparação indicativa. Claude e Gemini não foram testados (não havia chave de API).
+> Fontes: docs/10-agente-com-ferramenta.md, 'E o ChatGPT, com a busca dele?'; docs/11-como-o-chatgpt-buscou.md, 'Duas rodadas, mesmo dia'; monitor/out/placar_assistente.csv; dados-abertos/agente/assistentes.md.
 
 ## Slide 7. Como o ChatGPT buscou: escolhe as marcas antes
 
 *ChatGPT com busca · os rastros, 10/12/2026*
 
-- 32 de 40
+- 71 de 84
 - Escolhe as marcas antes
 - respostas em que alguma consulta já nomeia uma instituição
-- 37 de 40
+- 77 de 84
 - Vai direto aos sites
-- respostas usam “site:”. Mais pedidos: bcb.gov.br (27 vezes), gov.br (23), bb.com.br (8)
-- 48%
+- respostas usam “site:”. Mais pedidos: gov.br (52 vezes), bcb.gov.br (46), bb.com.br (37)
+- 47%
 - O regulador é a âncora
-- das páginas citadas são de governo e regulador (25% das trazidas)
-- 42 → 3
+- das páginas citadas são de governo e regulador (28% das trazidas)
+- 38 → 3
 - Lê muito, cita pouco
 - páginas trazidas e citadas, em média, por resposta
 - Ressalvas
-- 52 respostas com rastro (40 do monitor, 12 do Open Finance); dois modelos de um provedor; uma rodada
+- 96 respostas com rastro (84 do monitor, 12 do Open Finance); dois modelos de um provedor; um dia
   - É a API com busca, não o app
-- Os rastros cobrem 40 de 84 respostas: os créditos da conta da API acabaram no meio da coleta; amostra não sorteada
+- Por produto são 4 a 14 respostas: pouco
   - O rastro mostra o que a busca trouxe, não o que o modelo leu
 - PRELIMINAR
 
-**Rodapé (fonte):** Fontes: docs/11-como-o-chatgpt-buscou.md (itens 1 a 4; 'Limites') e monitor/out/rastros.md. 40 respostas do monitor com rastro de busca, ChatGPT pela API oficial, 10/12/2026.
+**Rodapé (fonte):** Fontes: docs/11-como-o-chatgpt-buscou.md (itens 1 a 4; 'Limites') e monitor/out/rastros.md. 84 respostas do monitor com rastro de busca, ChatGPT pela API oficial, 10/12/2026.
 
 **Notas do apresentador:**
 
-> Em 10/12/2026 guardamos o rastro de busca de 52 respostas do ChatGPT pela API oficial, com busca na web: as consultas que o modelo fez e as páginas que cada busca trouxe. 40 são do monitor (31 das 42 perguntas; 26 do gpt-6.2-sol e 14 do gpt-6.2-astra) e 12 das três perguntas do Open Finance.
-> (1) Escolhe as marcas antes de buscar: em 32 de 40 respostas, alguma consulta já traz o nome de uma instituição. A lista de candidatos vem do que o modelo já sabe; a busca serve para conferir.
-> (2) Vai direto aos sites que escolheu: 37 de 40 respostas têm consulta com site:. Os mais pedidos: bcb.gov.br (27 vezes), gov.br (23), bb.com.br (8), tesourodireto.com.br (6), wise.com (6), inter.co (5).
-> (3) O regulador é a âncora: governo e regulador são 25% das páginas trazidas e 48% das citadas; gov.br e bcb.gov.br são fonte em 24 e 22 das 40 respostas.
-> (4) Lê muito e cita pouco: 2,4 buscas, 5,7 consultas, 42 páginas trazidas e 3 citadas por resposta, em média. Também: 8% das consultas sem nenhuma palavra em português e 26% das páginas trazidas de sites estrangeiros.
-> Ressalvas: 52 respostas, dois modelos de um provedor, uma resposta por pergunta, um dia; API com busca, não o app; a coleta parou em 40 de 84 respostas porque os créditos da conta da API acabaram, então a amostra é a que veio antes, não um sorteio; o rastro mostra o que a busca trouxe, não o que o modelo leu nem por que escolheu o que citou; a classificação de sites por tipo é aproximada.
+> Na segunda rodada de 10/12/2026 guardamos o rastro de busca de todas as 84 respostas do ChatGPT às 42 perguntas do monitor (42 por modelo), mais as 12 do Open Finance: as consultas que o modelo fez e as páginas que cada busca trouxe. São 437 consultas.
+> (1) Escolhe as marcas antes de buscar: em 71 de 84 respostas (46 de 56 nas genéricas), alguma consulta já traz o nome de uma instituição. A lista de candidatos vem do que o modelo já sabe; a busca serve para conferir.
+> (2) Vai direto aos sites que escolheu: 77 de 84 respostas têm consulta com site:. Os mais pedidos: gov.br (52 vezes), bcb.gov.br (46), bb.com.br (37), caixa.gov.br (13), inter.co (11), itau.com.br (10).
+> (3) O regulador é a âncora: governo e regulador são 28% das páginas trazidas e 47% das citadas.
+> (4) Lê muito e cita pouco: em média 2,2 buscas, 5,2 consultas, 38 páginas trazidas (37,8) e 3 citadas por resposta. Também: 7% das consultas (32 de 437) sem nenhuma palavra em português.
+> Correção de 10/12: uma primeira versão usava só 40 respostas que chegaram antes de a coleta ser interrompida; os números acima são das 84.
+> Ressalvas: 96 respostas, dois modelos de um provedor, um dia; API com busca, não o app; por produto são 4 a 14 respostas; o rastro mostra o que a busca trouxe, não o que o modelo leu nem por que escolheu o que citou; a classificação de sites por tipo é aproximada.
 > Fontes: docs/11-como-o-chatgpt-buscou.md; monitor/out/rastros.md.
 
-## Slide 8. No seguro, o BB quase não entra na consulta
+## Slide 8. O BB está na memória do modelo, não em todo produto
 
 *ChatGPT com busca · os rastros, 10/12/2026*
 
+- 36 de 84
+- respostas nomeiam o BB na consulta: a instituição mais nomeada (Itaú 23, Santander 12, Caixa 10, Sicredi 10)
 - O que o ChatGPT digitou na busca
+- Consórcio de carro
+- “consórcio automóvel 80 mil simulação Porto Seguro Embracon Banco do Brasil Itaú consórcio carro taxa administração”
 - Seguro auto
 - “seguro auto São Paulo Porto Seguro Azul Auto Itaú seguro auto cotação oficial carro popular”
 - Seguro residencial
 - “SUSEP seguro residencial apartamento seguro condomínio cotação Brasil Porto Tokio Marine Allianz seguro residencial apartamento”
-- Consórcio de carro
-- “consórcio automóvel 80 mil simulação Porto Seguro Embracon Banco do Brasil Itaú consórcio carro taxa administração”
-- Nas consultas de seguro, quem o modelo nomeia (respostas)
-- Gráfico: gráfico
-  - Respostas: Tokio Marine 3%, Allianz 2%, Porto 2%, Youse 1%, BB 1%
-- 35 consultas, 6 respostas. O BB só aparece como Brasilseg, no seguro agrícola.
-- 11 de 40  respostas nomeiam o BB na consulta (2 delas no consórcio)
-- 4 de 40  a busca trouxe página do BB e a resposta não o citou
+- Gráfico: 56 perguntas genéricas: respostas, por produto
+  - BB na consulta: consórcio (n=6) 4%, crédito (n=14) 7%, conta (n=8) 2%, seguro (n=8) 2%, investimento (n=6) 0%, câmbio (n=4) 0%
+  - BB citado na resposta: consórcio (n=6) 4%, crédito (n=14) 7%, conta (n=8) 3%, seguro (n=8) 0%, investimento (n=6) 0%, câmbio (n=4) 0%
+- No seguro, as 2 consultas com o BB são do seguro agrícola; em carro, residência e vida, nenhuma.
+- 9 de 56  genéricas em que o BB foi buscado e não foi citado
 - PRELIMINAR
-- Ressalvas: 52 respostas com rastro (40 aqui), dois modelos de um provedor, API com busca e não o app, uma rodada. Os rastros cobrem 40 de 84 respostas: os créditos da conta da API acabaram no meio da coleta. O rastro mostra o que a busca trouxe, não o que o modelo leu. Nomear numa consulta não é recomendar.
+- Ressalvas: 96 respostas com rastro, dois modelos de um provedor, um dia; API com busca, não o app; por produto, 4 a 14 respostas; o rastro mostra o que a busca trouxe, não o que o modelo leu. Nomear numa consulta não é recomendar.
 
-**Rodapé (fonte):** Fontes: monitor/out/rastros_consultas.csv (consultas reais e marcas) e rastros.md; docs/11 itens 5 e 6. 40 respostas com rastro, ChatGPT pela API oficial com busca, 10/12/2026.
+**Rodapé (fonte):** Fontes: monitor/out/rastros.md ('Instituições nomeadas'; 'O BB na consulta, na busca e na resposta') e rastros_consultas.csv; docs/11 itens 5 e 6. 84 respostas com rastro, ChatGPT pela API com busca, 10/12/2026.
 
 **Notas do apresentador:**
 
-> Consultas reais que o ChatGPT (gpt-6.2-sol) fez em 10/12/2026, copiadas de monitor/out/rastros_consultas.csv: seguro auto (P05) 'seguro auto São Paulo Porto Seguro Azul Auto Itaú seguro auto cotação oficial carro popular'; seguro residencial (P06) 'SUSEP seguro residencial apartamento ... Porto Tokio Marine Allianz seguro residencial apartamento'; consórcio de carro (P02) 'consórcio automóvel 80 mil simulação Porto Seguro Embracon Banco do Brasil Itaú consórcio carro taxa administração'. No consórcio o BB é nomeado; no seguro, não.
-> Marcas nomeadas nas 35 consultas das perguntas de seguro (6 respostas), contadas por resposta na coluna 'marcas' do CSV: Tokio Marine 3, Allianz 2, Porto 2, Youse 1, BB 1 (a única menção é a Brasilseg, no seguro agrícola, P07). Atenção: o texto do docs/11 item 5 diz Allianz 3 e Youse 2; o CSV e o rastros.md dão Allianz 2 e Youse 1, e o slide usa o CSV.
-> O BB é nomeado nas consultas de 11 de 40 respostas, e em 11 a busca trouxe página do BB; em 4 delas a resposta não cita o BB. A busca chega ao site, e isso não basta para entrar na recomendação.
-> Leitura do docs/11: estar na memória do modelo vem antes de estar na busca; se a marca não está entre as que o modelo nomeia, a busca não a traz de volta. Leitura de amostra pequena, não testada.
-> Ressalvas: 40 respostas com rastro (a coleta parou em 40 de 84 por falta de créditos na conta da API), dois modelos de um provedor, API com busca e não o app, uma rodada; o rastro mostra o que a busca trouxe, não o que o modelo leu; nomear numa consulta não é recomendar.
-> Fontes: monitor/out/rastros_consultas.csv; monitor/out/rastros.md; docs/11 itens 5 e 6.
+> Achado corrigido em 10/12/2026 (docs/11, com as 84 respostas): o BB é a instituição mais nomeada nas consultas do ChatGPT, em 36 de 84 respostas (Itaú 23, Santander 12, Caixa 10, Sicredi 10). Nas 56 respostas a perguntas genéricas, que não dão pista de banco, aparece em 20.
+> Por produto, nas genéricas (BB na consulta / BB citado na resposta): consórcio 4 e 4 de 6; crédito 7 e 7 de 14; conta 2 e 3 de 8; seguro 2 e 0 de 8; investimento 0 e 0 de 6; câmbio 0 e 0 de 4. No seguro, as duas consultas que nomeiam o BB são do seguro agrícola; nas de seguro de carro, de residência e de vida o BB não aparece em nenhuma consulta.
+> Ser buscado não garante ser citado: em 9 das 56 genéricas o modelo nomeou o BB na consulta ou a busca trouxe página do BB, e a resposta não o citou. No seguro agrícola isso aconteceu nos dois modelos: o BB estava na consulta e a resposta citou Tokio Marine, Mapfre e Sompo.
+> Consultas reais (gpt-6.2-sol, rastros_consultas.csv): consórcio de carro (P02), seguro auto (P05), seguro residencial (P06), citadas no slide.
+> Leitura do docs/11 (amostra pequena, não testada): estar na memória do modelo vem antes de estar na busca, e isso varia por produto; o BB está na lista do modelo para consórcio e crédito, e fora dela para seguro (salvo o agrícola), investimento e câmbio.
+> Ressalvas: 96 respostas, dois modelos de um provedor, um dia; API com busca, não o app; por produto são 4 a 14 respostas; o rastro mostra o que a busca trouxe, não o que o modelo leu; nomear numa consulta não é recomendar.
+> Fontes: monitor/out/rastros.md; monitor/out/rastros_consultas.csv; docs/11 itens 5 e 6 e 'O que isso diz para a tese'.
 
 ## Slide 9. Open Finance: só com a dica, e não chega ao dado
 
@@ -257,9 +260,9 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 - A ferramenta é um buscador: encontra páginas indexadas e não chama uma API que devolve JSON. O dado estruturado fica invisível para esse caminho.
 - No teste com agente que chama ferramentas (slide 14), o obstáculo foi outro: achar o endereço e o dado zerado.
 - Ressalvas
-- 52 respostas com rastro (40 do monitor, 12 do Open Finance); dois modelos de um provedor; uma rodada
+- 96 respostas com rastro (84 do monitor, 12 do Open Finance); dois modelos de um provedor; um dia
   - É a API com busca, não o app
-- Os rastros cobrem 40 de 84 respostas: os créditos da conta da API acabaram no meio da coleta; amostra não sorteada
+- Por produto são 4 a 14 respostas: pouco
   - O rastro mostra o que a busca trouxe, não o que o modelo leu
 - PRELIMINAR
 
@@ -643,7 +646,7 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 
 - Leitura do estudo
 - AMOSTRA PEQUENA, NÃO TESTADA
-- Estar na memória do modelo vem antes de estar na busca
+- Estar na memória do modelo vem antes da busca: o BB está nela no consórcio e no crédito, não no seguro
 - Para o assistente de hoje, página pública clara vale mais que a API
 - A API serve ao agente que chama ferramentas (conector, MCP)
 - Usar
@@ -668,7 +671,7 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 
 **Notas do apresentador:**
 
-> Leitura do estudo, de uma amostra pequena e não testada como hipótese (docs/11): estar na memória do modelo vem antes de estar na busca (se a marca não está entre as que o modelo nomeia, a busca não a traz de volta); página feita para gente é o que o buscador lê, então para o assistente de hoje uma página pública clara, com produto, preço e condição, vale mais que a API; a API serve a outro tipo de agente, o que chama ferramentas (conector, MCP), em que o obstáculo foi achar o endereço e o dado zerado (docs/10).
+> Leitura do estudo, de uma amostra pequena e não testada como hipótese (docs/11): estar na memória do modelo vem antes de estar na busca, e isso varia por produto: o BB está na lista do modelo para consórcio e crédito, e fora dela para seguro (salvo o agrícola), investimento e câmbio; onde não está na lista, a busca não o traz; página feita para gente é o que o buscador lê, então para o assistente de hoje uma página pública clara, com produto, preço e condição, vale mais que a API; a API serve a outro tipo de agente, o que chama ferramentas (conector, MCP), em que o obstáculo foi achar o endereço e o dado zerado (docs/10).
 > O que a outra iniciativa pode usar já: o monitor (perguntas, coleta, placar), o script de dados abertos, o teste com agente, os rastros de busca do ChatGPT e os levantamentos (docs/01 a 05, 09, 10 e 11).
 > O que dá para testar: colocar as perguntas de vocês na planilha; rodar a coleta com busca nos assistentes que ainda não rodaram de verdade (Claude, Gemini, Perplexity, Grok) e conferir uma amostra contra o app (README: se api_web e app derem parecido, a coleta automática basta); repetir a foto dos dados abertos para ver o que mudou desde 02/12/2026.
 > O que contestar: o método de contagem (citar não é recomendar), a leitura das normas (não é parecer) e as premissas AG01 a AG06 da PC-13.
