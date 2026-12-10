@@ -23,6 +23,7 @@ assistente não entra na resposta. Detalhe em [`docs/01`](docs/01-banco-encontra
 | [`docs/07-ficha-pagamentos-agenticos.md`](docs/07-ficha-pagamentos-agenticos.md) | Ficha sobre pagamentos por agentes com Pix e cartão |
 | [`docs/08-perguntas-respondidas.md`](docs/08-perguntas-respondidas.md) | Nove perguntas respondidas, com números, fonte e confiança |
 | [`docs/09-revisao-e-atualizacao-2026-12-10.md`](docs/09-revisao-e-atualizacao-2026-12-10.md) | Revisão de 10/12/2026: o que mudou desde 02/12, 37 fatos conferidos, correções feitas e o que segue sem verificação. **Leia junto com os outros** |
+| [`apresentacao/`](apresentacao/) | Apresentação de 16 slides (`.pptx` e `.pdf`) e o roteiro com o texto e a fonte de cada slide |
 | [`monitor/`](monitor/) | Monitor de recomendação por IA: 42 perguntas de cliente feitas a assistentes, e a contagem de quem eles citam e recomendam. Placar em [`monitor/out/relatorio.md`](monitor/out/relatorio.md) |
 | [`dados-abertos/`](dados-abertos/) | Script e tabelas do teste das APIs de dados abertos do Open Finance |
 | [`tests/`](tests/) | Testes sem rede dos comandos do monitor |

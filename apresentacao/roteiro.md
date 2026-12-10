@@ -1,0 +1,463 @@
+# Roteiro: Comércio agêntico, fechaduras, não só chaves
+
+Texto de cada slide, notas do apresentador e fontes. Gerado do próprio arquivo `comercio-agentico.pptx` (10/12/2026).
+Base: README.md, docs/01 a 08 (versões de 02/12/2026) com as correções da revisão `docs/09-revisao-e-atualizacao-2026-12-10.md`,
+monitor/out/ (placar de 02/12/2026), dados-abertos/out/of_resumo.csv e of_qualidade.csv (coleta de 02/12/2026), monitor/pedidos.json.
+Estudo preliminar, só informação pública. Nada aqui é recomendação: as propostas são condicionais.
+
+## Slide 1. Fechaduras, não só chaves
+
+*Comércio agêntico · estudo preliminar*
+
+- O banco ser encontrado e contratado pela IA que o cliente já usa
+- Só informação pública. Afirmações de empresas são afirmações, não prova de resultado. Nada aqui é recomendação: as propostas são condicionais.
+- Chave
+  - o agente do próprio banco
+- Fechadura
+  - o banco legível para o agente do cliente
+
+**Rodapé (fonte):** Fonte: README.md (A tese; Limites) e docs/01 §1. Estudo de 28/11 a 02/12/2026.
+
+**Notas do apresentador:**
+
+> Tese do estudo: a indústria constrói os próprios agentes (chaves); a proposta é construir fechaduras, ou seja, o banco ser encontrado e contratado pela IA que o cliente já usa (ChatGPT, Claude, Gemini e outros). Quem não está legível para o assistente não entra na resposta.
+> Deixar claro desde o início: estudo preliminar, só informação pública, 28/11 a 02/12/2026; nada é recomendação.
+> Fonte: README.md, seções 'A tese' e 'Limites'; docs/01-banco-encontravel-por-agentes.md §1.
+
+## Slide 2. O cliente pergunta à IA dele, e ela escolhe
+
+*O que muda*
+
+- 1. O cliente pergunta
+- “Qual consórcio de imóvel você me recomenda contratar?”
+- 2. O assistente compara
+- ChatGPT, Claude, Gemini, Perplexity: cada um com o que consegue ler ou lembrar
+- 3. A resposta cita alguns
+- Quem não está legível para o assistente não entra na resposta
+- Chave: o agente do próprio banco, dentro do app.
+  - Fechadura: o produto do banco achado, comparado e contratado pelo agente do cliente.
+- 16%
+- das citações do ChatGPT em perguntas sobre bancos vieram de sites de bancos
+- AFIRMAÇÃO DE EMPRESA
+
+**Rodapé (fonte):** Fontes: tese, README e docs/01 §1. Pergunta: monitor/pedidos.json, P01 (versão 2026-12-02b). 16%: Ranqia, 124 perguntas ao ChatGPT, 1ª quinzena de jun/2026, citado em docs/01 §2.4.
+
+**Notas do apresentador:**
+
+> O canal novo é o assistente do cliente. O exemplo de pergunta é o P01 do monitor (monitor/pedidos.json): pedidos feitos como um cliente faria, sem citar banco.
+> O 16% é de um estudo da Ranqia (124 perguntas reais ao ChatGPT, 1ª quinzena de jun/2026): sites de bancos foram 16% das citações; comparadores e blogs, 58%. É empresa que vende otimização para IA (GEO), amostra pequena: tratar como afirmação de empresa.
+> Fontes: README.md 'A tese'; docs/01 §1 e §2.4.
+
+## Slide 3. Três camadas: achar, autorizar, pagar
+
+*Estado da arte · protocolos*
+
+- Achar
+- catálogo e descoberta
+- MCP: padrão de fato; na Linux Foundation desde 09/12/2025
+  - ACP (OpenAI e Stripe, 29/09/2025). A OpenAI recuou do Instant Checkout em mar/2026; em nov/2026 voltou a fechar compra pela ChatGPT Wallet (só EUA)
+  - UCP (Google, 11/01/2026)
+- Autorizar
+- mandato do cliente
+- AP2 (Google e mais de 60 empresas, 16/09/2025)
+  - Mandato de intenção: regras e limites
+  - Mandato de carrinho: itens e preço exatos; trilha não repudiável
+- Pagar
+- token e identidade do agente
+- Visa Intelligent Commerce (30/04/2025)
+  - Mastercard Agent Pay (abr/2025)
+  - Identidade do agente: Web Bot Auth e Trusted Agent Protocol (out/2025)
+- Leitura do estudo: o catálogo é a camada que mais muda. Para um banco, isso favorece a fechadura de leitura: dado de produto estruturado, aberto aos agentes.
+
+**Rodapé (fonte):** Fontes: docs/01 §2.1 (estado até 02/12/2026); revisão docs/09 (a.3 e b, fatos 1 a 7), de 10/12/2026. Fontes primárias nas tabelas dos documentos.
+
+**Notas do apresentador:**
+
+> Os padrões convergem em três camadas: achar (catálogo), autorizar (mandato) e pagar (token). A OpenAI recuou do Instant Checkout em mar/2026 (TechCrunch, 24/03/2026), mas a revisão de 10/12 registra que em 13/11/2026 ela voltou a fechar compra por outro caminho: ChatGPT Wallet, checkout do lojista, só para parte dos assinantes Pro dos EUA. A frase 'a OpenAI desistiu de fechar a compra' ficou datada; a leitura 'o catálogo é o que mais muda' continua.
+> A revisão confirmou A2A (Linux Foundation, 23/06/2025) e o binding MCP do ACP (spec de 17/04/2026). Fora da tabela original: Personal Agent Protocol ('Poppy', Sierra e Meta, out/2026), usado na compra com Pix da Agent.Shop (03/12/2026, afirmação da empresa); agentes de compra da Anthropic sem checkout (02/09/2026).
+> Fontes: docs/01-banco-encontravel-por-agentes.md §2.1; docs/09-revisao-e-atualizacao-2026-12-10.md (a.1, a.3, b fatos 1 a 7).
+
+## Slide 4. Bancos informam e comparam; seguradoras cotam
+
+*Estado da arte · quem já se expõe*
+
+- ~16
+- bancos com fechadura oficial para assistentes, quase todos de 2026 (e ~10 vizinhos)
+- 0
+- publicaram uso, conversão ou cliente novo atribuído
+- LEVANTAMENTO PÚBLICO
+- Transaciona
+- Corretoras: Robinhood, Public e Scalable Capital executam ordens; Schwab e Interactive Brokers preparam. Ninguém contrata conta, crédito ou consórcio por agente externo.
+- Compara ou cota
+- MyInvestor, BBVA, CaixaBank. Seguradoras no ChatGPT (Tuio, Aviva, Liberty Mutual, Plymouth Rock, Esure): cotam no chat, a compra fecha no site.
+- Informa
+- Halkbank, Garanti BBVA, Itaú Chile: conteúdo do site, quando o cliente chama o banco pelo nome.
+- Brasil
+- PicPay lê a conta (ChatGPT e Claude). Bradesco testa um agente patrocinado, um anúncio, no ChatGPT (08/12/2026). O BB aparece só no pagamento, como emissor (Visa, 11/03/2026).
+- A Tuio diz que mais de 20% dos clientes novos vêm de assistentes de IA: afirmação da empresa, sem método, que não separa o app da menção orgânica.
+
+**Rodapé (fonte):** Fontes: docs/03 §1, §4, §5 e §6; docs/02 §1, §2 e §4.1 (até 02/12/2026); docs/09 a.1 e a.3 (Scalable Capital, agentes patrocinados), revisão de 10/12/2026.
+
+**Notas do apresentador:**
+
+> Dois tipos de fechadura: de produto (informa ou compara, sem login; serve a quem ainda não é cliente) e de conta (o cliente liga a conta; serve a quem já é). A maioria é de conta.
+> Todos os bancos ensinam invocação ('@Banco'); nenhuma fonte mostra o assistente sugerindo um banco a quem não o citou.
+> Seguro é o produto financeiro que mais avançou no ChatGPT em 2026: cota no chat, compra fora, por regra da OpenAI.
+> No Brasil: PicPay só leitura; Pier (seguradora) tem app; Bradesco Seguros compra anúncio. Há ao menos quatro 'BB MCP' de terceiros (risco de marca).
+> Revisão de 10/12 (docs/09): a Scalable Capital (Alemanha, licença bancária) aceita ordens pelo ChatGPT e pelo Claude desde 25/08/2026, então 'só corretoras' vale em essência, mas nenhum banco contrata conta, crédito ou consórcio. Em 08/12/2026 a OpenAI começou a testar no Brasil 'agentes patrocinados': Banco Bradesco e Bradesco Seguros têm agente de marca dentro do anúncio; não transaciona nem cota. Nada novo do BB até 10/12.
+> Fontes: docs/03-bancos-com-fechadura.md §1, §3, §5, §6; docs/02-seguradoras-no-chatgpt.md §1, §3.3, §4.1, §6.
+
+## Slide 5. Monitor: o BB é citado em 49% das respostas
+
+*Como os assistentes respondem hoje*
+
+- 117
+- respostas: 39 pedidos de cliente × 3 modelos
+- 49%
+- citam o BB (57 de 117)
+- 26%
+- põem o BB em 1º lugar (31 de 117)
+- MEDIDO PELO ESTUDO
+- Modelo (API) | BB citado | BB em 1º
+- Qwen3.8 | 64% | 26%
+- DeepSeek-V4-Pro | 36% | 26%
+- Kimi-K3 | 46% | 28%
+- Não é o que o cliente vê
+- 3 modelos abertos chamados por API, sem busca na web e sem o app de consumo
+  - Uma rodada, 02/12/2026; amostra pequena
+  - Citar não é recomendar: a resposta pode citar para desaconselhar
+  - Inclui pedidos de persona com perfil de cliente BB (P29 a P42)
+- PRELIMINAR
+
+**Rodapé (fonte):** Fonte: monitor/out/relatorio.md e placar_assistente.csv. 117 respostas (39 pedidos × 3 modelos), via API, sem busca na web, apuradas em 02/12/2026.
+
+**Notas do apresentador:**
+
+> Monitor de recomendação por IA: os mesmos pedidos de cliente (sem citar banco) feitos a assistentes; conta quais instituições cada resposta cita e em que ordem.
+> O placar tem 117 respostas: 42 pedidos, menos 3 que já citam o BB no texto (ficam fora), vezes 3 modelos. Por modelo: Qwen3.8 64% citado e 26% em 1º; DeepSeek-V4-Pro 36% e 26%; Kimi-K3 46% e 28%.
+> Ressalva obrigatória: são modelos abertos chamados pela API, sem busca na web e sem o app. É aproximação, não o que o cliente vê. Entre os pedidos há personas desenhadas em produtos em que o BB é forte (P29 a P42), o que puxa a presença do BB para cima.
+> Outros estudos, todos de empresas que vendem GEO: índice naia (out/2026) põe o BB em 4º, 38 pontos contra 69 do Nubank (docs/01 §2.4).
+> Fontes: monitor/out/relatorio.md (cabeçalho, 'Aviso', 'BB por assistente', 'Instituições mais citadas'); monitor/out/placar_assistente.csv; README 'Limites'.
+
+## Slide 6. Aparece no crédito; some no seguro
+
+*Como os assistentes respondem hoje · por produto*
+
+- Gráfico: % das respostas, por produto
+    - BB citado: banco (n=6) 100%, crédito (n=33) 76%, consórcio (n=15) 53%, previdência (n=6) 50%, conta (n=15) 40%, câmbio (n=6) 33%, investimento (n=12) 33%, seguro (n=18) 17%, cartão (n=3) 0%, pagamentos (n=3) 0%
+    - BB em 1º: banco (n=6) 50%, crédito (n=33) 52%, consórcio (n=15) 13%, previdência (n=6) 33%, conta (n=15) 27%, câmbio (n=6) 0%, investimento (n=12) 8%, seguro (n=18) 11%, cartão (n=3) 0%, pagamentos (n=3) 0%
+- Crédito
+- 76% citado · 52% em 1º
+- 33 respostas. O BB é a instituição mais citada.
+- Consórcio
+- 53% citado · 13% em 1º
+- 2 de 15 em 1º. Rodobens (67%) e Embracon (53%) aparecem tanto ou mais.
+- Seguro
+- 17% citado · 11% em 1º
+- 2 de 18 em 1º, só nos pedidos do agro. Em vida, auto e residencial o BB não aparece em nenhum modelo.
+
+**Rodapé (fonte):** Fonte: monitor/out/relatorio.md ('BB por produto'; 'Pedidos em que o BB não aparece'). 117 respostas, 3 modelos via API sem busca, 02/12/2026. n = respostas por produto.
+
+**Notas do apresentador:**
+
+> Por produto (respostas sem os pedidos que já citam o BB): crédito 76% citado e 52% em 1º; consórcio 53% e 13% (2 de 15), com Rodobens 67% e Embracon 53%; seguro 17% e 11% (2 de 18), só no agro. Nos pedidos de seguro de vida (P04, P40), auto (P05) e residencial (P06) o BB não aparece em nenhum dos três modelos.
+> Cartão e pagamentos têm só 3 respostas cada: não tirar conclusão daí.
+> Consórcio é o produto em que o BB lidera em carteira, e aparece em 1º em só 2 de 15 respostas: é a lacuna que o piloto da PC-13 mira.
+> Mesma ressalva do slide anterior: modelos abertos por API, sem busca, sem o app.
+> Fonte: monitor/out/relatorio.md, tabelas 'BB por produto' e 'Pedidos em que o BB não aparece em nenhum assistente'.
+
+## Slide 7. O BB publica o produto, mas zera o preço do crédito
+
+*Dados abertos do Open Finance*
+
+- Gráfico: % dos produtos de crédito (sem cartão) com taxa publicada
+    - Crédito com taxa publicada: Nubank 100%, Sicredi 100%, Santander 97%, Sicoob 91%, Itaú 91%, Bradesco 86%, Caixa 68%, Inter 47%, BB 36%
+- 23 de 36
+- produtos de crédito do BB com taxa zero (64%), o pior dos nove
+- Inclui consignado, pessoal, veículos e todo o crédito rural
+  - O BCB publica a taxa que a API zera: 3,62% a.m. no pessoal (27º de 80)
+  - No cartão o BB vai bem: 37 de 41 com anuidade e juros (90%)
+- MEDIDO PELO ESTUDO
+
+**Rodapé (fonte):** Fontes: dados-abertos/out/of_resumo.csv (pct_emprestimo_com_taxa) e docs/04 §3. Coleta de 02/12/2026, nove instituições. BCB: Olinda, taxas de 11 a 17/11/2026, via docs/04 §3.
+
+**Notas do apresentador:**
+
+> A Fase 1 do Open Finance já obriga a publicar produtos, tarifas e canais em APIs abertas, sem dado de cliente. É a fechadura que já existe por regra.
+> O BB publica 23 das 25 famílias e abre em qualquer cliente HTTP. Mas 23 dos 36 produtos de crédito (sem cartão) vêm com taxa zerada, inclusive consignado, pessoal, veículos e todo o rural. Sicredi e Nubank: 100% com taxa.
+> O dado existe: o BCB publica a taxa do BB no pessoal não consignado (3,62% a.m., 27º de 80) e no consignado INSS (1,81% a.m., 16º de 37), semana de 11 a 17/11/2026.
+> No cartão PF o BB vai bem (37 de 41 com anuidade e juros).
+> Fontes: dados-abertos/out/of_resumo.csv; docs/04-open-finance-dados-abertos.md 'Resumo' e §3.
+
+## Slide 8. Um agente consegue usar isso hoje? Em parte
+
+*Dados abertos · teste prático*
+
+- “Qual banco tem o empréstimo pessoal mais barato?”
+- Não
+- O BB vem zerado. O Inter publica os valores de exemplo da especificação. Hoje o ranking do BCB responde melhor.
+- “Quero um cartão sem anuidade.”
+- Sim, em boa parte
+- O BB tem 31 cartões PF, 7 sem anuidade para todos. A anuidade vem como distribuição do que se pagou, não como regra.
+- “Onde o CDB paga mais % do CDI?”
+- Sim, com ressalvas
+- Dá para ordenar, mas sem data de referência e com prazo em faixas largas. O BB fica no fim da fila: no máximo 100% do CDI.
+- Abre em cliente comum
+- BB: 23 de 23 famílias. Caixa, Bradesco, Inter e Sicoob só abrem com a raiz ICP-Brasil.
+- Seguro do grupo fora do ar
+- Open Insurance da Brasilseg: certificado vencido em 25/11/2026, 27 de 27 endpoints falham. Seguia vencido em 10/12.
+- Consórcio
+- Não existe em nenhuma API do país: nem na norma, nem no diretório.
+- MEDIDO PELO ESTUDO
+
+**Rodapé (fonte):** Fontes: docs/04 §2, §4, §5 e §6; of_resumo.csv e of_qualidade.csv (coleta de 02/12/2026). Certificado reconferido em 10/12/2026: docs/09 a.1 e c.2 item 3.
+
+**Notas do apresentador:**
+
+> Três perguntas de cliente respondidas só com os dados baixados em 02/12/2026.
+> P1 (empréstimo pessoal mais barato): não. O agente acharia que o BB não tem preço e que o Inter cobra 8,7% a.m. no consignado, valor de exemplo da especificação. A faixa mostra o que clientes pagaram, não o que este cliente pagaria.
+> P2 (cartão sem anuidade): sim, em boa parte. O Santander não registra API de cartão.
+> P3 (CDB por % do CDI): sim, com ressalvas. BB: maior CDB a 100% do CDI.
+> Abertura: o BB usa certificado comum (DigiCert); quatro pares usam ICP-Brasil, que um cliente HTTP padrão não aceita (103 de 220 chamadas só abriram com a raiz ICP-Brasil). Seguro: o Open Insurance da Brasilseg está com certificado vencido desde 25/11/2026; a revisão reconferiu em 10/12/2026 e seguia vencido. Os '27 de 27' são endpoints (família × versão) de 10 famílias, não 27 famílias (docs/09 c.2 item 3). Consórcio: fora da Res. Conjunta 1/2020, do diretório e da especificação.
+> Fontes: docs/04-open-finance-dados-abertos.md §2, §4 (P1, P2, P3), §5 e §6.
+
+## Slide 9. No Brasil, ninguém propõe um formato
+
+*Formato de dados para agentes*
+
+- Brasil
+- A Febraban recomenda expor produtos de forma padronizada para agentes (nov/2026), sem padrão, guia ou grupo de trabalho
+  - O Open Finance revisou os dados abertos em 2026 só para aceitar CNPJ alfanumérico
+  - Faltam unidade da taxa, data de referência e consórcio
+  - O BCB publica a taxa de administração do consórcio, mas num ZIP em CSV: um modelo disse “~12%” para o BB; o BCB diz 20,71% (imóveis)
+- Precedentes de fora
+- Austrália (CDR): público, obrigatório, taxa tipada e vigência. Ainda assim, 86 de 88 bancos com problema no dado (jan/2025)
+  - Reino Unido: a API de produto parou na v2.2; ninguém a usa
+  - schema.org e llms.txt: os bancos marcam a página e deixam a taxa vazia; o llms.txt é mapa, não dado
+  - Nenhum banco, sozinho, escreveu um padrão de dado de produto: o espaço está vago
+- HIPÓTESE, NÃO TESTADA
+- Quem escreve o padrão vira referência e entra no treino dos próximos modelos: mecanismo plausível, não provado. Aposta de 12 a 24 meses, mensurável no monitor.
+
+**Rodapé (fonte):** Fonte: docs/05 'Resumo', §1.1, §1.2, §2.1, §3.3 e §3.4. Pesquisa de 02/12/2026. Taxa do consórcio: BCB, data-base 09/2026 (arquivo de 17/11/2026), calculada em docs/05 §1.1.
+
+**Notas do apresentador:**
+
+> Pergunta do estudo: alguém propõe um formato de dado de produto que agentes leiam? No Brasil, não. A Febraban recomenda (Estudo de Tecnologias Emergentes 2026, p. 14 e 18), mas não define. O Open Finance só mudou o CNPJ em 2026.
+> O melhor precedente é a Austrália (CDR Product Reference Data), com cinco anos de problemas de qualidade. O Reino Unido mostra o risco oposto: API que ninguém usa.
+> No consórcio, o BCB já publica a taxa por administradora (BB Consórcios: imóveis 20,71%, 30ª de 66; automóveis 15,34%, 47ª de 101; data-base 09/2026). Um formato bom também espalha onde o BB é caro.
+> 'Virar referência': há evidência de que o que o modelo sabe cresce com o número de documentos no treino (Kandpal et al., 2023), mas nenhum estudo mostra que ser autor de um padrão aumenta recomendação. Tratar como hipótese.
+> Fonte: docs/05-formato-de-dados-para-agentes.md 'Resumo', §1.1, §1.2, §2.1, §3.2 a §3.5.
+
+## Slide 10. Ler é simples; recomendar e contratar puxam regra
+
+*Regras no Brasil para vender por agente de terceiro*
+
+- Ler e informar
+- Permitido e barato, em regra. Sem dado pessoal, não pede base legal nova (LGPD).
+- Recomendar
+- Puxa adequação do produto ao cliente: Res. CMN 4.949/2021 (banco) e Res. BCB 155/2021 (consórcio).
+- Contratar
+- CET antes do crédito. A oferta vincula (CDC, art. 30). Arrependimento em 7 dias (CDC, art. 49). Se o agente intermedeia, pode cair na regra de correspondente: em aberto. No cartão Visa, o portador responde pelo agente (regras de 24/10/2026).
+- Nenhuma norma brasileira trata o agente do cliente como figura própria. BCB: sem norma específica para pagamento por agente. SUSEP: sem posição pública.
+- LEITURA DO ESTUDO, NÃO PARECER
+
+**Rodapé (fonte):** Fontes: docs/01 §2.5 e §2.3; docs/02 §6; correções da revisão docs/09 (b, fatos 12, 14, 15 e 16), de 10/12/2026. Leitura do estudo, não parecer jurídico.
+
+**Notas do apresentador:**
+
+> Em linguagem simples, três degraus. Ler e informar: permitido e barato em regra; a fase sem dado pessoal não pede base legal nova. Recomendar: puxa o dever de adequação (Res. CMN 4.949/2021 para banco; Res. BCB 155/2021 para consórcio e instituições de pagamento). Contratar: CET antes do crédito (Res. CMN 4.881/2020, que revogou a 3.517/2007; correção da revisão de 10/12), oferta que vincula (CDC art. 30), responsabilidade pelos representantes (art. 34), arrependimento em 7 dias fora do estabelecimento (art. 49); se o agente de terceiro encaminha proposta, pode cair na figura de correspondente (Res. CMN 4.935/2021). A Res. Conjunta 17/2025 revogou o art. 8º (não o 5º), trata de nome e apresentação ao público e não fala de agente de IA. No cartão, a regra 4.1.23.10 das Visa Core Rules (edição de 24/10/2026) diz que o portador responde pelos atos do provedor do agente; o MED e o 'erro do agente' seguem não verificados.
+> Seguro: Res. CNSP 382/2020 (conduta) e 408/2021 (meios remotos). Consórcio: Lei 11.795/2008 e Res. BCB 285/2023. IA: PL 2338/2023 parado na Câmara.
+> BCB sem norma específica para pagamento por agente; a 'consulta pública em preparo' era só expectativa de um consultor (Finsiders, 17/07/2026) e o BC não anunciou nenhuma até 10/12/2026 (docs/09 fato 12). SUSEP sem norma nem posição pública sobre venda por assistente.
+> É leitura do estudo; não substitui parecer jurídico (premissa AG05).
+> Fontes: docs/01 §2.5 (tabela e 'Leitura'), §2.3; docs/02 §6 'SUSEP'; docs/09 (b) fatos 12, 14, 15 e 16.
+
+## Slide 11. Quatro etapas; cada uma só se a anterior passar
+
+*Proposta condicional PC-13 · BB encontrável por agentes*
+
+- Monitor de presença
+- Medir antes de mexer em nada.
+- Custo baixo
+- Fechadura de leitura
+- Um produto, só dado público, sem dado de cliente. MCP, A2A, REST e feed.
+- Baixo a médio
+- Simulação consentida
+- O agente pede, o cliente consente; contratação ainda no app, com a origem do agente.
+- Depende das anteriores
+- Transação e negociação
+- Mandato assinado e política de preço publicada para agentes.
+- Custo alto
+- Premissas (nenhuma testada)
+- AG02: sem dado estruturado, os assistentes erram as condições do BB (testável de fora, no monitor)
+  - AG03: dado padronizado e público aumenta presença e exatidão (testável com controle)
+  - AG04 e AG05: conversão do lead e enquadramento como informação (só com dado interno e parecer jurídico)
+- Ponto de virada
+- Se em 12 semanas a presença na categoria exposta não subir mais que no controle, e os agentes quase não chamarem o endpoint, a PC-13 para no monitor.
+
+**Rodapé (fonte):** Fonte: docs/01 §4 (PC-13: etapas, premissas AG01 a AG06, custo, ponto de virada). Versão de 02/12/2026.
+
+**Notas do apresentador:**
+
+> PC-13 é condicional: cada etapa só começa se a anterior passar no ponto de virada. (1) Monitor de presença ('share of model'). (2) Fechadura de leitura: um produto, só dado público, sem dado de cliente, sem transação, servida por MCP, A2A, REST e feed, com esquema no molde da Fase 1 do Open Finance e identidade do agente verificada quando houver. (3) Simulação com consentimento (login ou Open Finance); contratação no app, com link que leva a origem. (4) Transação e negociação com mandato assinado (molde AP2) e política de preço publicada para agentes.
+> Premissas AG01 a AG06, nenhuma testada; AG01 (quanto já se pergunta ao assistente antes de comprar) e AG04 (conversão) só com dado interno; AG05 pede parecer jurídico; AG06 (fraude por mil não maior que na compra humana) só na fase de transação.
+> Retorno: não há valor que se defenda antes do monitor.
+> Fonte: docs/01-banco-encontravel-por-agentes.md §4 (PC-13).
+
+## Slide 12. Consórcio de imóvel tratado, automóvel de controle
+
+*PC-13 · piloto de 90 dias*
+
+- semana
+- Pré-registro do monitor
+- Linha de base (2 rodadas)
+- Construir a leitura + parecer
+- Publicar (só imóvel)
+- Monitor semanal; imóvel × auto
+- Decisão: abrir auto ou parar
+- Por que consórcio
+- 13,2%
+- das cotas ativas; R$ 157,5 bi em carteira (3T26)
+- Produto padronizado
+  - Regulamento já público por norma
+  - Fora do Open Finance: ninguém serve o dado
+  - Sem corretora nem seguradora no meio
+- AFIRMAÇÃO DE EMPRESA
+
+**Rodapé (fonte):** Fontes: docs/01 §4.1 (cronograma e monitor); consórcio: Análise do Desempenho 3T26 do BB, PDF p. 95, citada em docs/01 §3 (dado divulgado pelo banco).
+
+**Notas do apresentador:**
+
+> Piloto de 13 semanas. Semanas 1 e 2: fixar perguntas, assistentes, métricas e limiares (pré-registro). 3 e 4: linha de base, duas rodadas. 3 a 6: construir a fechadura de leitura só para consórcio de imóvel (MCP, cartão A2A, REST e feed; registro de chamadas; parecer jurídico). 7: publicar imóvel; automóvel fica de controle. 7 a 12: monitor semanal e diferença em diferenças. 13: decidir abrir automóvel (desenho escalonado) e passar à simulação, ou parar no monitor.
+> Por que consórcio: o BB lidera (13,2% das cotas ativas, R$ 157,5 bi, Análise do Desempenho 3T26, p. 95: número divulgado pelo próprio banco); produto padronizado; regulamento público (Res. BCB 285/2023); fora do Open Finance; 100% do BB, sem corretora. Seguro fica como segundo produto: mais referência externa, mais partes.
+> Monitor do piloto: ChatGPT, Claude, Gemini, Grok, Meta AI, Perplexity; conta nova, sem memória, busca ligada quando houver; três repetições por pergunta.
+> Fonte: docs/01 §4.1 e §3.
+
+## Slide 13. Consertar o que existe; controlar antes do dinheiro
+
+*Propostas condicionais PT-1 e PT-4*
+
+- PT-1 · Consertar a fechadura que já existe e criar a do consórcio
+- Renovar o certificado do seguro (vencido desde 25/11); corrigir o host da capitalização
+  - Preencher as 23 taxas zeradas; corrigir page-size e CNPJ
+  - Cartão de produto para agentes: taxa, unidade, data, link
+  - Família opendata-consortium e checagem de plausibilidade contra o BCB
+- 36% → 100%
+- crédito com taxa
+- 0 → 27
+- endpoints do seguro no ar
+- CONDICIONAL
+- Premissas OF1 a OF3: não testadas
+- PT-4 · Controles para agentes antes de tocarem dinheiro
+- Inventário: dono, dados, ferramentas, permissão
+  - Privilégio mínimo por ferramenta
+  - Teste adversarial (ex.: AgentDojo) antes de liberar escrita
+  - Trilha de cada ação; contestação “erro do agente”
+- 30%
+- dos bancos fazem red teaming de LLM (pesquisa do setor)
+- CONDICIONAL
+- Premissas SA1 e SA2: não testadas
+
+**Rodapé (fonte):** Fontes: docs/06 (PT-1 e PT-4); docs/04 §7; docs/09 a.1. Metas medidas com o script de dados abertos (02/12/2026). 30%: Pesquisa Febraban 2026, Vol. 2, p. 26, via docs/06.
+
+**Notas do apresentador:**
+
+> PT-1 é o chão da PC-13: o dado que qualquer agente já pode ler hoje. Ações: renovar o certificado do Open Insurance do seguro do grupo e corrigir o host da capitalização; preencher as 23 taxas zeradas (o BCB já publica a taxa do BB em duas delas); corrigir conformidade (page-size, CNPJ, erros 500 e 503); cartão de produto para agentes no site; família opendata-consortium e checagem de plausibilidade contra a taxa que o BCB publica. Metas: crédito com taxa de 36% para 100%; endpoints do seguro no Open Insurance de 0 para 27 de 27 (são 10 famílias; docs/09 c.2 item 3). Em 10/12/2026 o certificado seguia vencido (docs/09 a.1). Premissas OF1 a OF3 não testadas. Risco: publicar a taxa também expõe onde o BB é caro.
+> PT-4: inventário de agentes, privilégio mínimo, teste adversarial antes de liberar escrita e trilha de cada ação. No setor, só 30% dos bancos fazem red teaming de LLM (Pesquisa Febraban 2026, Vol. 2, p. 26; dado de pesquisa, autodeclarado). Premissas SA1 e SA2 não testadas.
+> Fonte: docs/06-propostas-pt1-e-pt4.md (PT-1 e PT-4); docs/04 §7.
+
+## Slide 14. Compra por agente muda o dado de fraude e de oferta
+
+*Riscos e lacunas*
+
+- Fraude
+- FZ1: modelos treinados em sessão humana podem bloquear mais compra legítima por agente
+  - FZ3: perda nova, o agente erra ou é manipulado e o cliente contesta
+  - FZ5: fechadura aberta atrai raspagem, leads sintéticos e sondagem de preço
+- Personalização
+- PZ1: a pergunta do agente traz intenção explícita (produto, valor, prazo)
+  - PZ3: com agente comparando, a sensibilidade a preço sobe
+  - PZ4: oferta empurrada a agentes pode ser filtrada como anúncio
+- O que não sabemos
+- Quanto da compra de consórcio e seguro já passa por assistente
+  - A conversão de qualquer banco ou seguradora dentro do ChatGPT
+  - Se algum assistente grande lê as APIs do Open Finance
+  - Quem responde pelo erro do agente no Pix (no cartão Visa, o portador)
+- HIPÓTESE, NÃO TESTADA
+- As hipóteses de fraude e personalização só se testam com dado interno.
+
+**Rodapé (fonte):** Fontes: docs/01 §5 (hipóteses FZ1 a FZ5 e PZ1 a PZ4) e §6 (o que não sabemos), atualizado pela revisão docs/09 (b, fato 14), de 10/12/2026.
+
+**Notas do apresentador:**
+
+> A compra por agente é outro padrão: some o sinal de sessão humana (como se segura o celular, digita, navega) e entram identidade do agente, mandato e token por agente. As redes já mandam esses sinais (Visa, Mastercard, AP2, Web Bot Auth).
+> Hipóteses de fraude: FZ1 mais falso positivo em compra legítima por agente; FZ2 sinais de mandato predizem melhor que os comportamentais; FZ3 perda nova por erro ou manipulação do agente (injeção de instrução); FZ4 modelo único contra pipeline separado; FZ5 abuso da fechadura aberta.
+> Personalização: PZ1 intenção explícita converte mais que a oferta inferida; PZ2 modelos treinados no app subestimam quem compra por agente; PZ3 sensibilidade a preço sobe; PZ4 avisos a agentes tratados como anúncio.
+> Todas não testadas; dependem de dado interno.
+> O que não sabemos: docs/01 §6. Depois da revisão de 10/12: o status do ACP foi resolvido (binding MCP confirmado); no cartão Visa o portador responde pelo agente (regra de 24/10/2026); no Pix e no MED segue em aberto.
+> Fonte: docs/01-banco-encontravel-por-agentes.md §5 e §6.
+
+## Slide 15. Dois instrumentos, reprodutíveis, só com dado público
+
+*O que já roda*
+
+- Monitor de recomendação por IA
+- 42 perguntas de cliente, sem citar banco; editáveis por planilha (exportar, editar no Excel, importar)
+  - Coleta automática pelas APIs oficiais, com busca na web: Claude, ChatGPT, Gemini, Perplexity e Grok
+  - Placar por assistente, produto e instituição, refeito com um comando
+- Três fontes de resposta, da mais barata à mais fiel
+- api
+- modelos abertos, sem busca: o placar de 02/12/2026
+- api_web
+- APIs oficiais com busca: perto do app, sem memória
+- app
+- colada à mão: o que o cliente vê
+- TESTADO SÓ COM SIMULAÇÃO
+- A coleta com busca ainda não rodou contra as APIs reais
+- 9
+- instituições comparadas: BB, Caixa, Itaú, Bradesco, Santander, Nubank, Inter, Sicredi, Sicoob
+- Teste dos dados abertos
+- Script sem dependências; lê as APIs públicas, sem login
+  - Placar de taxa, certificado e conformidade
+  - Cerca de 20 minutos por coleta
+  - Última foto: 02/12/2026
+
+**Rodapé (fonte):** Fontes: README.md ('Como usar o monitor'; 'Limites'), monitor/assistentes.json, monitor/pedidos.json; docs/04 ('Como refazer'). Estado do repositório em 10/12/2026.
+
+**Notas do apresentador:**
+
+> Monitor (monitor/): perguntas em pedidos.json, editáveis pela planilha ('perguntas exportar' e 'perguntas importar') ou uma a uma; mudar um texto cria versão nova, porque quebra a comparação no tempo. Coleta automática: 'monitor.py coletar' pergunta a cada assistente pela API oficial do provedor, com busca na web (assistentes.json: Claude já com modelo; ChatGPT, Gemini, Perplexity e Grok com o modelo em branco, a preencher). Três fontes: api (modelos abertos, sem busca: o placar de 02/12/2026), api_web (APIs oficiais com busca: perto do app, mas sem instruções, memória e personalização) e app (colado à mão pela página coleta.html). Placar: 'monitor.py apurar'.
+> Limite importante: a coleta automática foi testada só com respostas simuladas; contra as APIs reais ainda não rodou (faltavam as chaves). Cada chamada tem custo.
+> Dados abertos (dados-abertos/): 'of_dados_abertos.py' coleta e analisa; cerca de 20 minutos; foto de 02/12/2026.
+> Fontes: README.md 'Como usar o monitor' e 'Limites'; monitor/assistentes.json; docs/04 'Como refazer'.
+
+## Slide 16. O que dá para fazer junto
+
+*Como colaborar*
+
+- Usar
+- As perguntas e o placar do monitor
+  - O script dos dados abertos
+  - Os levantamentos: protocolos, bancos, seguradoras, regras
+- Testar
+- As perguntas de vocês, pela planilha
+  - A coleta com busca, conferida contra uma amostra do app
+  - Uma nova foto dos dados abertos
+- Contestar
+- O método: citar não é recomendar
+  - A leitura das normas
+  - As premissas AG01 a AG06
+- Próximos passos possíveis
+- Pré-registrar perguntas
+- Primeira coleta com busca
+- Nova foto dos dados abertos
+- Ler o resultado juntos
+
+**Rodapé (fonte):** Instrumentos: README.md. Método e premissas: docs/01 §4 e §4.1. Nada aqui é recomendação: são possibilidades condicionais.
+
+**Notas do apresentador:**
+
+> O que a outra iniciativa pode usar já: o monitor (perguntas, coleta, placar), o script de dados abertos e os levantamentos (docs/01 a 05).
+> O que dá para testar: colocar as perguntas de vocês na planilha; rodar a coleta com busca pela primeira vez contra as APIs reais e conferir uma amostra contra o app (README: se api_web e app derem parecido, a coleta automática basta); repetir a foto dos dados abertos para ver o que mudou desde 02/12/2026.
+> O que contestar: o método de contagem (citar não é recomendar), a leitura das normas (não é parecer) e as premissas AG01 a AG06 da PC-13.
+> Próximos passos, todos condicionais: pré-registro (como no §4.1, semanas 1 e 2), primeira coleta com busca, nova foto dos dados abertos, leitura conjunta.
+> Fontes: README.md; docs/01 §4 e §4.1.
