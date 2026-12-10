@@ -1,43 +1,68 @@
 # Como o assistente buscou
 
-40 respostas com rastro (2026-12-10_chatgpt_rodada2.jsonl). Gerado por `monitor/rastros.py`, por código, sem modelo. O rastro é o que a API devolve: as consultas de cada busca e as páginas que a busca trouxe. "Citada" é a página que aparece como fonte na resposta.
+84 respostas com rastro (2026-12-10_chatgpt_rodada2.jsonl). Gerado por `monitor/rastros.py`, por código, sem modelo. O rastro é o que a API devolve: as consultas de cada busca e as páginas que a busca trouxe. "Citada" é a página que aparece como fonte na resposta.
 
 | Medida | Valor |
 |---|---|
-| Buscas por resposta | 2.4 |
-| Consultas por resposta | 5.7 |
-| Páginas trazidas por resposta | 42.0 |
+| Buscas por resposta | 2.2 |
+| Consultas por resposta | 5.2 |
+| Páginas trazidas por resposta | 37.8 |
 | Páginas citadas por resposta | 3.0 |
-| Consultas sem nenhuma palavra em português | 18 de 228 (8%) |
-| Respostas em que alguma consulta usa `site:` | 37 de 40 |
-| Respostas em que alguma consulta já nomeia uma instituição | 32 de 40 |
-| Respostas em que a consulta nomeia o BB | 11 de 40 |
-| Respostas em que a busca trouxe página do BB | 11 de 40 |
-| Trouxe página do BB e a resposta não cita o BB | 4 de 40 |
-| Respostas que citam o BB | 8 de 40 |
+| Consultas sem nenhuma palavra em português | 32 de 437 (7%) |
+| Respostas em que alguma consulta usa `site:` | 77 de 84 |
+| Respostas em que alguma consulta já nomeia uma instituição | 71 de 84 |
+| Respostas em que a consulta nomeia o BB | 36 de 84 |
+| Respostas em que a busca trouxe página do BB | 32 de 84 |
+| Trouxe página do BB e a resposta não cita o BB | 4 de 84 |
+| Respostas que citam o BB | 32 de 84 |
 
 ## Instituições nomeadas nas consultas (em quantas respostas)
 
-Banco do Brasil 11, Itaú 11, Santander 6, Caixa 5, Porto 4, Inter 4, Nubank 4, XP 4, Wise 4, Tokio Marine 3, Sicredi 3, Banco do Nordeste 3, PagBank 3, BTG Pactual 3, Allianz 2
+Banco do Brasil 36, Itaú 23, Santander 12, Caixa 10, Sicredi 10, Nubank 9, Inter 7, Banco do Nordeste 7, BNDES 6, Bradesco 6, XP 6, BTG Pactual 6, Tokio Marine 5, Porto 5, Sicoob 5
 
 ## Sites pedidos com `site:` (vezes)
 
-bcb.gov.br 27, gov.br 23, bb.com.br 8, tesourodireto.com.br 6, wise.com 6, inter.co 5, caixa.gov.br 4, nubank.com.br 4, btgpactual.com 4, remessaonline.com.br 4, ajuda.inter.co 3, consumerfinance.gov 3, xpi.com.br 3, itau.com.br 3, revolut.com 3
+gov.br 52, bcb.gov.br 46, bb.com.br 37, caixa.gov.br 13, inter.co 11, itau.com.br 10, nubank.com.br 9, btgpactual.com 9, tesourodireto.com.br 8, fgc.org.br 7, wise.com 6, porto.com.br 5, content.naic.org 5, bndes.gov.br 4, bnb.gov.br 4
 
 ## De onde vêm as páginas
 
 | Tipo de site | Trazidas pela busca | Citadas na resposta |
 |---|---|---|
-| banco, empresa ou mídia do Brasil | 279 (49%) | 33 (33%) |
-| estrangeiro | 152 (26%) | 19 (19%) |
-| governo e regulador | 144 (25%) | 48 (48%) |
+| banco, empresa ou mídia do Brasil | 543 (49%) | 82 (39%) |
+| governo e regulador | 312 (28%) | 98 (47%) |
+| estrangeiro | 257 (23%) | 29 (14%) |
 
 Contagem por resposta: um site conta uma vez em cada resposta em que aparece. A classificação por tipo é pelo endereço (terminação e nome), e é aproximada.
 
 ## Sites mais trazidos
 
-gov.br 25, bcb.gov.br 20, youtube.com 19, reddit.com 17, caixa.gov.br 12, idinheiro.com.br 10, bb.com.br 10, pt.wikipedia.org 10, aprendervalor.bcb.gov.br 9, normativos.bcb.gov.br 9, itau.com.br 7, www2.susep.gov.br 5, fichadainstituicao.com 5, ajuda.inter.co 5, santander.com.br 5, inter.co 5, wise.com 5, fgc.org.br 5, blog.bb.com.br 4, bndes.gov.br 4
+gov.br 53, bcb.gov.br 44, youtube.com 34, bb.com.br 29, reddit.com 23, caixa.gov.br 23, normativos.bcb.gov.br 22, pt.wikipedia.org 22, blog.bb.com.br 18, itau.com.br 17, idinheiro.com.br 16, aprendervalor.bcb.gov.br 13, bndes.gov.br 10, ajuda.inter.co 10, fgc.org.br 10, santander.com.br 9, planalto.gov.br 9, www2.susep.gov.br 8, procon.sp.gov.br 8, blog.inter.co 8
 
 ## Sites mais citados
 
-gov.br 17, bcb.gov.br 14, bb.com.br 4, wise.com 4, content.naic.org 3, nubank.com.br 3, tesourodireto.com.br 3, portoseguro.com.br 2, suhaiseguradora.com 2, caixa.gov.br 2, capitalone.com 2, consumerfinance.gov 2, ajuda.inter.co 2, pagbank.com.br 2, remessaonline.com.br 2, fgc.org.br 2, goiania.go.gov.br 2, tokiomarine.com.br 1, sicredi.com.br 1, bannerlife.com 1
+gov.br 35, bcb.gov.br 28, bb.com.br 17, content.naic.org 6, nubank.com.br 6, fgc.org.br 6, bndes.gov.br 5, caixa.gov.br 4, ajuda.inter.co 4, itau.com.br 4, tesourodireto.com.br 4, wise.com 4, blog.bb.com.br 4, capitalone.com 3, inter.co 3, pagbank.com.br 3, planalto.gov.br 3, tokiomarine.com.br 2, suhaiseguradora.com 2, portoseguro.com.br 2
+
+## O BB na consulta, na busca e na resposta
+
+| Tipo de pergunta | Respostas | Alguma marca na consulta | BB na consulta | Página do BB trazida | BB citado na resposta | BB buscado e não citado |
+|---|---|---|---|---|---|---|
+| genérica | 56 | 46 | 20 | 17 | 17 | 9 |
+| persona | 22 | 19 | 10 | 9 | 9 | 2 |
+| cita o BB no texto | 6 | 6 | 6 | 6 | 6 | 0 |
+
+Só nas perguntas genéricas, por produto:
+
+| Produto | Respostas | Alguma marca na consulta | BB na consulta | Página do BB trazida | BB citado na resposta | BB buscado e não citado |
+|---|---|---|---|---|---|---|
+| banco | 4 | 4 | 4 | 3 | 3 | 1 |
+| cartão | 2 | 2 | 1 | 1 | 0 | 1 |
+| consórcio | 6 | 6 | 4 | 5 | 4 | 1 |
+| conta | 8 | 7 | 2 | 1 | 3 | 0 |
+| crédito | 14 | 9 | 7 | 6 | 7 | 3 |
+| câmbio | 4 | 4 | 0 | 0 | 0 | 0 |
+| investimento | 6 | 5 | 0 | 0 | 0 | 0 |
+| pagamentos | 2 | 2 | 0 | 0 | 0 | 0 |
+| previdência | 2 | 2 | 0 | 1 | 0 | 1 |
+| seguro | 8 | 5 | 2 | 0 | 0 | 2 |
+
+"BB buscado e não citado": a consulta nomeou o BB ou a busca trouxe página do BB, e a resposta não o cita.

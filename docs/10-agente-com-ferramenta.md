@@ -79,7 +79,11 @@ citam o BB no texto:
 - **Leitura**: com busca, o assistente lê o que está escrito para gente em páginas públicas, e o Banco Central. O dado
   estruturado do Open Finance não entra. Citar o BB não ficou mais frequente com a busca.
 
-Limites: uma rodada, uma resposta por pergunta, dois modelos de um provedor. A contagem é por nome citado, e citar
+Uma segunda rodada das mesmas perguntas, no mesmo dia, deu 15 e 11 de 39 (contra 15 e 9), com o consórcio em 2 de 5
+nos dois modelos e o seguro em 1 e 0 de 6: o total se mantém e o resultado por produto oscila. Detalhe e rastros de
+busca em [`11-como-o-chatgpt-buscou.md`](11-como-o-chatgpt-buscou.md).
+
+Limites: duas rodadas no mesmo dia, dois modelos de um provedor. A contagem é por nome citado, e citar
 não é recomendar. As datas das duas coletas são diferentes (02/12 e 10/12), então a comparação com os modelos
 abertos é indicativa. Claude e Gemini não foram testados: não havia chave de API.
 

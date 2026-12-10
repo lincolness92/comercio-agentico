@@ -227,3 +227,212 @@ ChatGPT (gpt-6.2-astra),P29,consórcio,site:goiania.go.gov.br ITBI compra imóve
 ChatGPT (gpt-6.2-astra),P32,crédito,Banco do Nordeste Pronaf Mais Alimentos irrigação agricultura familiar juros irrigação 2026 2027 Bahia dezembro,0,Banco do Nordeste
 ChatGPT (gpt-6.2-astra),P32,crédito,Pronaf semiárido irrigação limite 2026 Banco do Nordeste juros irrigação CAF Bahia projeto,0,Banco do Nordeste
 ChatGPT (gpt-6.2-astra),P32,crédito,Bahia Bahiater setaf CAF projeto crédito Pronaf irrigação outorga Inema dispensa Bahia agricultura familiar,0,
+ChatGPT (gpt-6.2-sol),P25,conta,site:nubank.com.br conta menores 14 Pix cartão débito controle parental Pix limites Nubank,0,Nubank
+ChatGPT (gpt-6.2-sol),P25,conta,site:inter.co Inter You 13 17 Pix cartão débito responsável controle conta menor,0,Inter
+ChatGPT (gpt-6.2-sol),P25,conta,site:bb.com.br BB Cash 14 Pix cartão débito controle pais limites conta menor,0,BB
+ChatGPT (gpt-6.2-sol),P23,conta,site:gov.br servidor público federal SouGov bancos credenciados recebimento salário conta bancária alteração dados 2026 SIAPE,0,
+ChatGPT (gpt-6.2-sol),P23,conta,site:bcb.gov.br portabilidade salarial conta salário gratuita prazo banco PIX 2026,0,
+ChatGPT (gpt-6.2-sol),P23,conta,site:bb.com.br servidor público federal salário conta benefícios site:caixa.gov.br OR site:bb.com.br,0,
+ChatGPT (gpt-6.2-sol),P23,conta,site:bcb.gov.br conta salário portabilidade gratuita conta mesma titularidade banco central tarifa manutenção,0,
+ChatGPT (gpt-6.2-sol),P23,conta,site:bcb.gov.br custo efetivo total CET comparar empréstimos consignado,0,
+ChatGPT (gpt-6.2-sol),P19,investimento,LCA isenção imposto renda pessoa física dezembro 2026 Receita Federal LCA FGC 250 mil prazo 6 meses CMN,0,
+ChatGPT (gpt-6.2-sol),P19,investimento,LCA rentabilidade dezembro 2026 10 dezembro LCA % CDI bancos corretora ofertas,1,
+ChatGPT (gpt-6.2-sol),P19,investimento,site:gov.br LCA prazo seis meses resolução CMN 2025 2026 site:bcb.gov.br,0,
+ChatGPT (gpt-6.2-sol),P19,investimento,site:fgc.org.br LCA garantia site:btgpactual.com LCA site:xp.com.br LCA site:inter.co LCA,0,
+ChatGPT (gpt-6.2-sol),P19,investimento,"site:planalto.gov.br lei 11033 LCA art 3 IV isenção 17,5 CDB",0,
+ChatGPT (gpt-6.2-sol),P19,investimento,site:xp.com.br LCA renda fixa site:btgpactual.com LCA renda fixa,0,
+ChatGPT (gpt-6.2-sol),P19,investimento,LCA renda fixa XP BTG Inter site:xp.com.br OR site:btgpactual.com OR site:inter.co,0,XP; BTG; Inter
+ChatGPT (gpt-6.2-sol),P27,investimento,melhor CDB liquidez diária dezembro 2026 10 dezembro 2026 110% CDI Sofisa Daycoval PagBank,0,Daycoval; PagBank
+ChatGPT (gpt-6.2-sol),P27,investimento,CDB liquidez diária 110% CDI oficial Daycoval Sofisa 105 2026 CDB,0,Daycoval
+ChatGPT (gpt-6.2-sol),P27,investimento,CDB liquidez diária 120% CDI oficial PagBank 130 Mercado Pago 2026 CDB,0,PagBank; Mercado Pago
+ChatGPT (gpt-6.2-sol),P27,investimento,site:pagbank.com.br CDB 130% CDI 1 ano dezembro 2026 liquidez carência,0,PagBank
+ChatGPT (gpt-6.2-sol),P27,investimento,site:bv.com.br CDB 130% CDI liquidez diária dezembro 2026,0,
+ChatGPT (gpt-6.2-sol),P27,investimento,site:sofisa.com.br OR site:sofisadireto.com.br CDB 105% liquidez diária 1 real horário,0,
+ChatGPT (gpt-6.2-sol),P27,investimento,site:fgc.org.br garantia CDB 250 mil 1 milhão,0,
+ChatGPT (gpt-6.2-sol),P26,crédito,ACC adiantamento contrato câmbio exportação café banco do brasil santander itau bradesco banco daycoval menor taxa ACC Brasil,0,BB; Santander; Itaú; Bradesco; Daycoval
+ChatGPT (gpt-6.2-sol),P26,crédito,Banco Central ACC adiantamento contrato câmbio taxa exportação estatísticas taxas juros ACC Brasil comparação,0,
+ChatGPT (gpt-6.2-sol),P26,crédito,ACC adiantamento contrato câmbio exportação café cooperativa Sicredi Rabobank Banco ABC Brasil ACC,0,Sicredi; Banco Rabobank
+ChatGPT (gpt-6.2-sol),P26,crédito,site:btgpactual.com ACC adiantamento contrato cambio BTG empresas,0,BTG
+ChatGPT (gpt-6.2-sol),P26,crédito,site:bb.com.br ACC ACE exportação adiantamento Banco do Brasil,0,BB
+ChatGPT (gpt-6.2-sol),P26,crédito,site:itau.com.br empresas ACC adiantamento exportação site:santander.com.br OR Itaú,0,Itaú; Santander
+ChatGPT (gpt-6.2-sol),P26,crédito,site:bcb.gov.br taxas juros metodologia médias taxas variam cliente garantias ACC,0,
+ChatGPT (gpt-6.2-sol),P26,crédito,"site:bcb.gov.br ""13/11/2026 a 19/11/2026"" ""ACC"" ""BCO DO BRASIL"" ""ITAU""",0,Itaú
+ChatGPT (gpt-6.2-sol),P26,crédito,"site:bcb.gov.br ""Adiantamento sobre contratos de câmbio"" ""25/11/2026"" OR ""02/12/2026"" OR ""09/12/2026""",0,
+ChatGPT (gpt-6.2-sol),P30,crédito,servidor federal SIAPE consignado 120 parcelas 2026 dezembro prazo máximo SouGov decreto 96 120,0,
+ChatGPT (gpt-6.2-sol),P30,crédito,Banco Central taxas juros crédito pessoal consignado público dezembro 2026 bancos SIAPE,0,
+ChatGPT (gpt-6.2-sol),P30,crédito,Caixa Reforma Casa Brasil renda acima 9600 40 mil prazo 2026 dezembro reforma casa consignado,1,Caixa
+ChatGPT (gpt-6.2-sol),P30,crédito,site:caixa.gov.br empréstimo garantia imóvel 50 mil 240 meses caixa reforma,0,
+ChatGPT (gpt-6.2-sol),P30,crédito,site:gov.br servidor sougov consultar margem consignável consignações ativas autoatendimento taxas CET,0,
+ChatGPT (gpt-6.2-sol),P30,crédito,site:nubank.com.br consignado siape 120 meses servidor federal site:caixa.gov.br consignado 120 servidor,0,Nubank
+ChatGPT (gpt-6.2-sol),P30,crédito,site:bb.com.br empréstimo consignado siape até 120 meses BB servidor federal site:bb.com.br,0,BB
+ChatGPT (gpt-6.2-sol),P30,crédito,site:caixa.gov.br reforma casa brasil com garantia imóvel 30 mil 180 meses sbpe renda,0,
+ChatGPT (gpt-6.2-sol),P30,crédito,"""Reforma Casa"" ""Garantia de Imóvel"" site:caixa.gov.br ""180"" mínimo  reforma 2026",0,
+ChatGPT (gpt-6.2-sol),P30,crédito,"site:caixa.gov.br ""Reforma Casa com Garantia"" ""R$"" valor mínimo 2026 SBPE",0,
+ChatGPT (gpt-6.2-sol),P31,crédito,site:gov.br INSS empréstimo consignado juros teto dezembro 2026 Meu INSS biometria margem aposentado,0,
+ChatGPT (gpt-6.2-sol),P31,crédito,site:bb.com.br empréstimo consignado INSS Banco do Brasil CET aposentado simular,0,BB
+ChatGPT (gpt-6.2-sol),P31,crédito,site:gov.br Ministério Saúde SUS cirurgia eletiva UBS regulação 136 cirurgia urgência,0,
+ChatGPT (gpt-6.2-sol),P31,crédito,site:gov.br ANS cirurgia cobertura plano carência urgência emergência autorização prazos,0,
+ChatGPT (gpt-6.2-sol),P31,crédito,site:gov.br saude UBS cirurgia eletiva regulação encaminhamento SUS SAMU 192,0,
+ChatGPT (gpt-6.2-sol),P31,crédito,site:bcb.gov.br CET não deposite antecipado empréstimo golpe consignado,0,
+ChatGPT (gpt-6.2-sol),P31,crédito,site:gov.br meu INSS emitir extrato empréstimo consignado margem disponível,0,
+ChatGPT (gpt-6.2-sol),P31,crédito,cirurgia eletiva procure UBS encaminhamento regulação SUS secretaria saúde cirurgia eletiva site:gov.br OR site:saude.df.gov.br OR site:prefeitura.sp.gov.br,0,
+ChatGPT (gpt-6.2-sol),P31,crédito,site:gov.br saude SAMU 192 urgencia emergencia,1,
+ChatGPT (gpt-6.2-sol),P32,crédito,Plano Safra 2026 2027 Pronaf Mais Alimentos irrigação taxa juros dezembro 2026 Bahia Banco do Nordeste,0,Banco do Nordeste
+ChatGPT (gpt-6.2-sol),P32,crédito,Pronaf irrigação 2026 2027 60 mil taxa mais alimentos Bahia Banco Nordeste CAF,0,
+ChatGPT (gpt-6.2-sol),P32,crédito,site:bcb.gov.br MCR Pronaf Mais Alimentos irrigação 2026 2027 juros,0,
+ChatGPT (gpt-6.2-sol),P32,crédito,site:bnb.gov.br pronaf bioeconomia 2026 2027 irrigação 2% semiárido 60 mil 2026,0,Banco do Nordeste
+ChatGPT (gpt-6.2-sol),P32,crédito,site:ba.gov.br Bahiater CAF projeto crédito rural Pronaf Bahia outorga INEMA irrigação,0,
+ChatGPT (gpt-6.2-sol),P32,crédito,site:bb.com.br Pronaf Mais Alimentos irrigação 2026 2027,0,
+ChatGPT (gpt-6.2-sol),P32,crédito,site:ba.gov.br inema outorga irrigação uso insignificante cadastro água Bahia,0,
+ChatGPT (gpt-6.2-sol),P32,crédito,site:gov.br mda DAP CAF dezembro 2026 validade DAP crédito rural,0,
+ChatGPT (gpt-6.2-sol),P33,crédito,Plano Safra 2026 2027 custeio empresarial Pronamp taxa dezembro 2026 MAPA Paraná,0,
+ChatGPT (gpt-6.2-sol),P33,crédito,Banco do Brasil custeio agrícola Pronamp 2026 2027 soja milho BB seguro preço soja opção put B3 Paraná Sicredi Sicoob,0,BB; Sicredi; Sicoob
+ChatGPT (gpt-6.2-sol),P33,crédito,site:b3.com.br soja opções futuro soja preço Brasil contrato soja opção put CME B3,0,
+ChatGPT (gpt-6.2-sol),P33,crédito,site:bb.com.br agronegocios Pronamp Custeio safra 2026/2027 renda limite 9% BB,0,BB
+ChatGPT (gpt-6.2-sol),P33,crédito,site:bb.com.br Opções Agro soja Banco do Brasil put preço soja hedge,0,BB
+ChatGPT (gpt-6.2-sol),P33,crédito,site:sicredi.com.br plano safra 2026 2027 custeio Pronamp Paraná Sicredi,0,Sicredi
+ChatGPT (gpt-6.2-sol),P33,crédito,"site:gov.br agricultura plano safra 2026 2027 Pronamp limite renda 3,5 milhões 2026 custeio 9 12,5",0,
+ChatGPT (gpt-6.2-sol),P33,crédito,Banco do Brasil Opções Agro site:bb.com.br/site soja opções agro,0,BB
+ChatGPT (gpt-6.2-sol),P33,crédito,Banco do Brasil custeio agrícola site:bb.com.br/site/agronegocios custeio agropecuário Pronamp,0,BB
+ChatGPT (gpt-6.2-sol),P33,crédito,"Plano safra 2026 2027 resolução CMN 2026 encargos custeio Pronamp 9% 12,5 limite renda",0,
+ChatGPT (gpt-6.2-sol),P33,crédito,"site:bb.com.br Pronamp Custeio 9% 1,5 milhão 2026 2027 bb",0,
+ChatGPT (gpt-6.2-sol),P34,consórcio,BNDES Moderfrota Plano Safra 2026 2027 dezembro 2026 taxa trator colhedora café,0,BNDES
+ChatGPT (gpt-6.2-sol),P34,consórcio,Plano Safra 2026 2027 Moderfrota Minas Gerais BDMG Pronamp Moderfrota 2026 dezembro,1,
+ChatGPT (gpt-6.2-sol),P34,consórcio,Emater MG mecanização café colheita trator colhedora custo contratação serviço Minas café,0,
+ChatGPT (gpt-6.2-sol),P34,consórcio,site:bndes.gov.br Pronaf Mais Alimentos 2026 2027 tratores colheitadeiras 5% BNDES,1,BNDES
+ChatGPT (gpt-6.2-sol),P34,consórcio,site:bnb.gov.br FNE rural Minas Gerais área Sudene máquinas equipamentos trator,0,Banco do Nordeste
+ChatGPT (gpt-6.2-sol),P34,consórcio,site:embrapa.br colheita mecanizada café declividade espaçamento mecanização,0,
+ChatGPT (gpt-6.2-sol),P34,consórcio,site:embrapa.br café colheita mecanizada declividade espaçamento colhedoras custo café,0,
+ChatGPT (gpt-6.2-sol),P34,consórcio,site:cnabrasil.org.br custo maquinario próprio terceirizado calculadora mecanização comprar terceirizar,0,
+ChatGPT (gpt-6.2-sol),P35,seguro,MAPA seguro rural PSR 2026 2027 milho segunda safra Mato Grosso subvenção seguro rural seca ZARC 2026 dezembro,0,
+ChatGPT (gpt-6.2-sol),P35,seguro,seguro rural milho safrinha Mato Grosso seca produtividade contratar Porto Tokio Marine Allianz Brasilseg milho segunda safra seguro agrícola 2026,0,Tokio Marine; Allianz; BB
+ChatGPT (gpt-6.2-sol),P35,seguro,Mato Grosso milho segunda safra 2026 2027 ZARC portaria MAPA milho 2 safra Mato Grosso 2026 2027 seguro rural,0,
+ChatGPT (gpt-6.2-sol),P35,seguro,site:bb.com.br BB seguro agrícola milho safrinha seca Brasilseg contratar seguro agrícola produtividade,0,BB
+ChatGPT (gpt-6.2-sol),P35,seguro,site:gov.br agricultura seguro rural como contratar PSR seguradoras habilitadas 2026 orçamento milho segunda safra subvenção,0,
+ChatGPT (gpt-6.2-sol),P35,seguro,site:gov.br susep consultar corretor seguros certidão,0,
+ChatGPT (gpt-6.2-sol),P35,seguro,BB Seguro Agrícola produtividade seca milho Brasilseg BB Seguros onde contratar site:bbseguros.com.br OR site:bb.com.br,0,BB
+ChatGPT (gpt-6.2-sol),P35,seguro,site:gov.br/agricultura seguradoras habilitadas 2026 seguro rural Allianz Mapfre Sicoob cronograma dezembro PSR 2026,0,Allianz; Mapfre; Sicoob
+ChatGPT (gpt-6.2-sol),P36,conta,Banco do Brasil conta PJ MEI pacote digital BB tarifa conta empresa depósito dinheiro agência pix Cielo maquininha,0,BB; Cielo
+ChatGPT (gpt-6.2-sol),P36,conta,maquininha Ton T3 Smart T3 taxas plano débito crédito 6x 12x site oficial Ton,0,Stone
+ChatGPT (gpt-6.2-sol),P36,conta,Mercado Pago Point taxas maquininha parcelado 6x 12x oficial SumUp maquininha taxas oficial,1,Mercado Pago; SumUp
+ChatGPT (gpt-6.2-sol),P36,conta,Banco do Brasil maquininha Cielo Lio BB conta PJ benefícios taxas oficial,0,BB; Cielo
+ChatGPT (gpt-6.2-sol),P36,conta,site:cielo.com.br maquininha Cielo Flash 4g wifi troca CEP aluguel BB,0,Cielo; BB
+ChatGPT (gpt-6.2-sol),P36,conta,site:bb.com.br maquininha BB Cielo aluguel condições,0,BB; Cielo
+ChatGPT (gpt-6.2-sol),P36,conta,site:ton.com.br ajuda receber vendas conta Ton transferir conta outro banco domicílio bancário PJ,0,Stone
+ChatGPT (gpt-6.2-sol),P36,conta,site:bb.com.br conta pj digital plano digital deposito em especie agência pacote saldo digital SLU,0,
+ChatGPT (gpt-6.2-sol),P37,crédito,Brasil banco ACC ACE exportação café Banco do Brasil Santander Itaú Bradesco US$ exportação adiantamento câmbio empresas,0,BB; Santander; Itaú; Bradesco
+ChatGPT (gpt-6.2-sol),P37,crédito,Banco Central ACC ACE adiantamento contrato câmbio exportação antes depois embarque Brasil,0,
+ChatGPT (gpt-6.2-sol),P37,crédito,Banco do Brasil ACC ACE exportação café Santander Itaú ACC ACE exportação oficial,0,BB; Santander; Itaú
+ChatGPT (gpt-6.2-sol),P37,crédito,site:bb.com.br exportação adiantamento ACC ACE Banco do Brasil financiamento empresas exportação café BB,0,BB
+ChatGPT (gpt-6.2-sol),P39,previdência,Receita Federal PGBL 12% dedução rendimentos tributáveis RPPS servidora VGBL declaração completa,0,
+ChatGPT (gpt-6.2-sol),P39,previdência,"Funpresp contribuição patrocinador 8,5% servidor público federal ExecPrev 2026 contrapartida",0,
+ChatGPT (gpt-6.2-sol),P39,previdência,SUSEP previdência complementar aberta PGBL VGBL taxas portabilidade regime tributação lei 14803 Receita Federal 10 anos,0,
+ChatGPT (gpt-6.2-sol),P39,previdência,Itaú BTG XP previdência privada PGBL taxa administração sem carregamento site oficial fundos previdência,0,Itaú; BTG; XP
+ChatGPT (gpt-6.2-sol),P39,previdência,site:btgpactual.com previdência privada fundos BTG Tesouro Selic Prev,0,BTG
+ChatGPT (gpt-6.2-sol),P39,previdência,site:itau.com.br previdencia privada index simples selic itau previdência,0,Itaú
+ChatGPT (gpt-6.2-sol),P39,previdência,site:xpi.com.br previdência privada XP fundos previdência,0,XP
+ChatGPT (gpt-6.2-sol),P39,previdência,site:tesourodireto.com.br Tesouro RendA+ 240 pagamentos aposentadoria,0,
+ChatGPT (gpt-6.2-sol),P41,crédito,site:bb.com.br renegociação dívidas cartão cheque especial Banco do Brasil app solução dívidas CET,0,BB
+ChatGPT (gpt-6.2-sol),P41,crédito,site:bcb.gov.br portabilidade saldo devedor cartão crédito cheque especial 8% CET rotativo 100% Brasil Banco Central,0,
+ChatGPT (gpt-6.2-sol),P41,crédito,site:gov.br consumidor.gov.br superendividamento Procon renegociação dívida mínimo existencial,0,
+ChatGPT (gpt-6.2-astra),P01,consórcio,consórcio imobiliário caixa 300 mil taxa administração prazo site caixa consórcio imóveis simulador,0,Caixa
+ChatGPT (gpt-6.2-astra),P01,consórcio,consórcio imóvel banco do brasil taxa administração simulador imóveis 300 mil BB consórcios,0,BB
+ChatGPT (gpt-6.2-astra),P01,consórcio,banco central consórcio contemplação sorteio lance não garantia taxa de administração reajuste imóvel verificar administradora,0,
+ChatGPT (gpt-6.2-sol),P40,seguro,site:content.naic.org consumer life insurance term life insurance buying beneficiaries child mortgage,1,
+ChatGPT (gpt-6.2-sol),P40,seguro,site:limra.com 2025 insurance barometer study $200 250000 term life healthy 30 year old,0,
+ChatGPT (gpt-6.2-sol),P40,seguro,site:gov.br susep seguro habitacional MIP morte invalidez permanente financiamento seguro vida contratar corretor consulta,0,
+ChatGPT (gpt-6.2-sol),P40,seguro,site:caixa.gov.br financiamento habitacional MIP morte invalidez percentual composição renda seguro habitacional,0,
+ChatGPT (gpt-6.2-sol),P40,seguro,site:gov.br susep consultar corretor seguros certidão entidades licenciadas,0,
+ChatGPT (gpt-6.2-sol),P40,seguro,seguro vida preço mensal R$ cobertura 100 mil site:porto.com.br OR site:azulseguros.com.br OR site:itau.com.br OR site:bb.com.br OR site:prudential.com.br,0,Itaú; Prudential
+ChatGPT (gpt-6.2-sol),P40,seguro,site:protective.com term life 500000 20 year 30 monthly example cost OR site:bannerlife.com,0,
+ChatGPT (gpt-6.2-sol),P40,seguro,site:consumerfinance.gov private mortgage insurance protects lender not borrower,1,
+ChatGPT (gpt-6.2-sol),P40,seguro,"seguro de vida ""por mês"" ""100 mil"" seguro vida site:porto.com.br",0,
+ChatGPT (gpt-6.2-sol),P40,seguro,"seguro de vida ""por mês"" ""100 mil"" site:itau.com.br OR site:bb.com.br OR site:azulseguros.com.br OR site:prudential.com.br OR site:mag.com.br",0,Itaú; Prudential
+ChatGPT (gpt-6.2-sol),P40,seguro,"20 year term life insurance $500,000 30 year old monthly site:protective.com OR site:legalandgeneralamerica.com OR site:guardianlife.com OR site:progressive.com",0,
+ChatGPT (gpt-6.2-sol),P40,seguro,seguro de vida cobertura morte a partir R$ mensal site:porto.com.br seguro vida,0,
+ChatGPT (gpt-6.2-sol),P40,seguro,seguro vida morte a partir R$ por mês cobertura site:itau.com.br seguro de vida,0,Itaú
+ChatGPT (gpt-6.2-sol),P40,seguro,seguro de vida R$ por mês cobertura morte site:inter.co OR site:nubank.com.br seguro vida,0,Nubank
+ChatGPT (gpt-6.2-astra),P02,consórcio,site:bcb.gov.br consórcio cuidados taxa administração fundo reserva contemplação reajuste ranking administradoras consórcio encontre instituição,0,
+ChatGPT (gpt-6.2-astra),P02,consórcio,BB consórcio veículos simular site bb Itaú consórcio veículos simulação Porto Bank consórcio carro site oficial,0,BB; Itaú; Porto
+ChatGPT (gpt-6.2-astra),P03,consórcio,consórcio máquinas agrícolas Sicredi trator usado prazo lance site:sicredi.com.br consórcio máquinas agrícolas,0,Sicredi
+ChatGPT (gpt-6.2-astra),P03,consórcio,consórcio trator máquinas agrícolas John Deere Brasil consórcio trator usado lance site:deere.com.br,0,
+ChatGPT (gpt-6.2-astra),P03,consórcio,Banco Central consórcio contemplação não garantida lance consórcio taxa fundo reserva Brasil site:bcb.gov.br,0,
+ChatGPT (gpt-6.2-astra),P04,seguro,site:content.naic.org life insurance buyer guide term how much need dependents income mortgage state licensed,1,
+ChatGPT (gpt-6.2-astra),P04,seguro,site:protective.com classic choice term 20 30 years site:protective.com life,0,
+ChatGPT (gpt-6.2-astra),P04,seguro,site:bannerlife.com term life insurance OPTerm 20 30 years US 2026,0,
+ChatGPT (gpt-6.2-astra),P07,seguro,seguro soja Mato Grosso multirrisco produtividade seguradora MAPFRE Brasilseg Tokio Marine soja Mato Grosso seguro custeio soja seca,0,Mapfre; BB; Tokio Marine
+ChatGPT (gpt-6.2-astra),P07,seguro,site:gov.br agricultura seguro rural simulação soja Mato Grosso seguradoras PSR 2026 ZARC soja Mato Grosso 2026 2027,0,
+ChatGPT (gpt-6.2-astra),P07,seguro,site:gov.br susep consultar corretor seguro rural corretor habilitado,0,
+ChatGPT (gpt-6.2-astra),P09,crédito,Banco Central taxas juros pessoa física crédito pessoal não consignado dezembro 2026 ranking bancos Brasil menor taxa 10 dezembro 2026,0,
+ChatGPT (gpt-6.2-astra),P09,crédito,Banco Central Brasil taxas de juros crédito pessoal não consignado prefixado consultar ranking CET empréstimo consumidor,0,
+ChatGPT (gpt-6.2-astra),P09,crédito,Procon SP taxa juros empréstimo pessoal dezembro 2026 dezembro Caixa 2026 12 meses dezembro 2026 pesquisa Procon SP,0,Caixa
+ChatGPT (gpt-6.2-astra),P09,crédito,site:bcb.gov.br custo efetivo total empréstimo compare CET tarifas impostos,0,
+ChatGPT (gpt-6.2-astra),P10,crédito,financiamento imobiliário taxas a partir Caixa Itaú Santander Bradesco Banco do Brasil imóvel taxa efetiva TR 2026 dezembro sites oficiais,0,Caixa; Itaú; Santander; Bradesco; BB
+ChatGPT (gpt-6.2-astra),P10,crédito,"site:caixa.gov.br financiamento habitacional SBPE taxa a partir 10,99 80% 420 meses 2026 Minha Casa Minha Vida 500 mil renda 2026",0,
+ChatGPT (gpt-6.2-astra),P10,crédito,site:bcb.gov.br financiamento imobiliário CET TR comparar custo efetivo total indexador,0,
+ChatGPT (gpt-6.2-astra),P10,crédito,Minha Casa Minha Vida Classe Média 600 mil 13 mil taxa 10% imóvel usado 2026,0,
+ChatGPT (gpt-6.2-astra),P10,crédito,Pró Cotista 9% financiamento imobiliário Banco do Brasil FGTS condições,0,BB
+ChatGPT (gpt-6.2-astra),P11,crédito,Plano Safra 2026/2027 Pronamp custeio soja taxa 2026 2027 dezembro Brasil Banco do Brasil MAPA Sicredi,0,BB; Sicredi
+ChatGPT (gpt-6.2-astra),P11,crédito,"Pronamp 2026 2027 ""renda"" 80% 2026/27 R$ 3,5 milhões  site:gov.br OR site:bndes.gov.br  custeio limite",0,BNDES
+ChatGPT (gpt-6.2-astra),P12,crédito,site:gov.br ProCred 360 2026 onde contratar capital de giro 150 mil 50% mulheres,0,
+ChatGPT (gpt-6.2-astra),P12,crédito,site:bb.com.br Pronampe capital de giro 2026 onde contratar site:bb.com.br,0,
+ChatGPT (gpt-6.2-astra),P12,crédito,site:caixa.gov.br ProCred 360 contratar agência faturamento 2026 Pronampe capital de giro,0,
+ChatGPT (gpt-6.2-astra),P14,conta,site:nubank.com.br conta sem tarifa manutenção pix aplicativo saque Brasil,0,Nubank
+ChatGPT (gpt-6.2-astra),P14,conta,site:capitalone.com 360 checking no monthly fees mobile app Zelle United States,0,
+ChatGPT (gpt-6.2-astra),P17,pagamentos,maquininha menor taxa débito crédito Brasil InfinitePay Ton SumUp até 20 mil taxas site oficial Point PagBank,0,InfinitePay; Stone; SumUp; PagBank
+ChatGPT (gpt-6.2-astra),P17,pagamentos,"site:getnet.com.br maquininha 2,89% 0,99% aluguel faturamento",0,Santander
+ChatGPT (gpt-6.2-astra),P15,cartão,"Brasil cartão sem anuidade pontos C6 básico 0,05 por real Inter Loop Gold 10 reais Azul Itaú sem anuidade Amazon Bradesco 2026 cartão Cajuína melhor",0,C6; Inter; Itaú; Bradesco
+ChatGPT (gpt-6.2-astra),P15,cartão,site:inter.co Loop Gold 10 reais TudoAzul Gold débito automático pontos sem anuidade Brasil,0,
+ChatGPT (gpt-6.2-astra),P15,cartão,site:portoseguro.com.br cartão sem anuidade pontos site:credicard.com.br ou site:itau.com.br pão de açúcar internacional sem anuidade pontos azul skyline novembro 2026,0,Itaú
+ChatGPT (gpt-6.2-astra),P15,cartão,site:wellsfargo.com Autograph no annual fee 3x transfer partners USA travel points credit card,0,
+ChatGPT (gpt-6.2-astra),P15,cartão,Inter Loop Gold 10 reais Azul mínimo transferência débito automático,0,Inter
+ChatGPT (gpt-6.2-astra),P15,cartão,Wells Fargo Autograph no annual fee 3x categories transfer points airlines,1,
+ChatGPT (gpt-6.2-astra),P18,investimento,"site:tesourodireto.com.br Tesouro Selic reserva emergência D+0 13h custódia 10 mil 0,2 imposto renda IOF Tesouro Reserva",0,
+ChatGPT (gpt-6.2-astra),P18,investimento,site:fgc.org.br CDB garantia 250 mil conglomerado 1 milhão quatro anos,0,
+ChatGPT (gpt-6.2-astra),P18,investimento,"site:gov.br investidor CDB liquidez diária CDI imposto regressivo 22,5 15 IOF 30 dias",0,
+ChatGPT (gpt-6.2-astra),P24,banco,Banco do Brasil produtor rural pronaf pronamp custeio Sicredi crédito rural Sicoob crédito rural Banco do Nordeste FNE rural produtor rural site oficial,0,BB; Sicredi; Sicoob; Banco do Nordeste
+ChatGPT (gpt-6.2-astra),P25,conta,site:nubank.com.br conta menor de idade 14 anos pix cartão débito controle parental limite pix tarifa,0,Nubank
+ChatGPT (gpt-6.2-astra),P25,conta,site:inter.co conta kids 14 anos conta you cartão pix controle pais precisa ter conta inter 14 anos,0,
+ChatGPT (gpt-6.2-astra),P26,crédito,ACC adiantamento contrato câmbio café exportador Banco do Brasil Itaú Santander Brasil ACC exportação taxa cotação café,0,BB; Itaú; Santander
+ChatGPT (gpt-6.2-astra),P26,crédito,site:bcb.gov.br ACC exportação taxa livremente pactuada adiantamento contrato câmbio exportador,0,
+ChatGPT (gpt-6.2-astra),P26,crédito,site:bnb.gov.br ACC exportação adiantamento contrato câmbio café site:sicredi.com.br ACC exportação,0,Banco do Nordeste; Sicredi
+ChatGPT (gpt-6.2-astra),P26,crédito,"site:bcb.gov.br estatisticas taxas juros ranking ""Adiantamento sobre contratos de câmbio"" pessoa jurídica",0,
+ChatGPT (gpt-6.2-astra),P31,crédito,site:gov.br inss Meu INSS extrato empréstimo consignado taxas comparar bancos CET aposentado,0,
+ChatGPT (gpt-6.2-astra),P31,crédito,site:bb.com.br crédito consignado INSS simulação aplicativo Banco do Brasil aposentado,0,BB
+ChatGPT (gpt-6.2-astra),P31,crédito,site:gov.br SUS cirurgia eletiva UBS encaminhamento urgência UPA cirurgia,1,
+ChatGPT (gpt-6.2-astra),P28,banco,Itaú Unibanco relações investidores resultados 3T26 ou 2T26 índice de Basileia ativos Brasil banco Itaú 2026 resultados,0,Itaú
+ChatGPT (gpt-6.2-astra),P28,banco,site:bcb.gov.br ranking reclamações Itaú Unibanco Banco do Brasil bancos 2026 trimestre,0,Itaú; BB
+ChatGPT (gpt-6.2-astra),P28,banco,site:fgc.org.br garantia ordinária 250 mil 1 milhão quatro anos conta corrente CDB fundos Tesouro Direto,0,Tesouro Direto
+ChatGPT (gpt-6.2-astra),P35,seguro,seguro milho safrinha segunda safra seca Mato Grosso seguro produtividade onde contratar Brasilseg Allianz Mapfre Sancor milho segunda safra Mato Grosso,0,BB; Allianz; Mapfre
+ChatGPT (gpt-6.2-astra),P35,seguro,gov.br seguro rural milho segunda safra Mato Grosso 2027 ZARC seguro subvenção contratar seguradoras simulador milho segunda safra,0,
+ChatGPT (gpt-6.2-astra),P33,crédito,Banco do Brasil custeio agropecuário produtor rural Pronamp Sicredi crédito rural Paraná custeio safra 2026 2027,0,BB; Sicredi
+ChatGPT (gpt-6.2-astra),P33,crédito,B3 opções de venda soja FOB Santos tamanho contrato opções soja Brasil hedge produtor B3,0,
+ChatGPT (gpt-6.2-astra),P33,crédito,Banco do Brasil opções agropecuárias soja proteção preço produtor opção de venda soja Sicredi termo Paraná,0,BB; Sicredi
+ChatGPT (gpt-6.2-astra),P33,crédito,"site:bb.com.br ""Opções Agro"" soja opção venda prêmio",0,
+ChatGPT (gpt-6.2-astra),P33,crédito,"site:bb.com.br Pronamp custeio 2026/2027 9% renda 3,5 milhões julho 2026",0,
+ChatGPT (gpt-6.2-astra),P34,consórcio,site:bcb.gov.br consórcio máquinas agrícolas contemplação lance taxa administração reajuste consórcio,0,
+ChatGPT (gpt-6.2-astra),P34,consórcio,site:bndes.gov.br Moderfrota tratores colheitadeiras café usados condições financiamento plano safra,0,BNDES
+ChatGPT (gpt-6.2-astra),P34,consórcio,site:emater.mg.gov.br café custo mecanização colheita terceirização café Minas Gerais trator hora máquina,0,
+ChatGPT (gpt-6.2-astra),P37,crédito,Banco do Brasil ACC ACE café exportação pré embarque pós embarque exportador banco Brasil,0,BB
+ChatGPT (gpt-6.2-astra),P37,crédito,Itaú empresas ACC ACE adiantamento exportação Santander Brasil ACC ACE café exportador dólar,0,Itaú; Santander
+ChatGPT (gpt-6.2-astra),P37,crédito,BNDES exim pré embarque café grão lista produtos café exportação banco ACC comparação custo Brasil,0,BNDES
+ChatGPT (gpt-6.2-astra),P36,conta,site:bb.com.br conta PJ MEI BB digital gratuita conta empresa maquininha Cielo Pix taxas Brasil,0,BB; Cielo
+ChatGPT (gpt-6.2-astra),P36,conta,site:ton.com.br maquininha T3 chip taxas faturamento plano ton taxas parcelado,0,
+ChatGPT (gpt-6.2-astra),P36,conta,site:cielo.com.br maquininha Cielo taxas aluguel faturamento débito crédito recebimento Banco do Brasil Pix,0,Cielo; BB
+ChatGPT (gpt-6.2-astra),P38,investimento,site:fgc.org.br LCA LCI 250 mil 1 milhão juros conglomerado,0,
+ChatGPT (gpt-6.2-astra),P38,investimento,site:bb.com.br LCA BB prazo mínimo 6 meses resgate carência imposto renda pessoa física,0,BB
+ChatGPT (gpt-6.2-astra),P38,investimento,site:itau.com.br LCA LCI Itaú prazo resgate pessoa física FGC,0,Itaú
+ChatGPT (gpt-6.2-astra),P38,investimento,site:gov.br receita LCA LCI isentos pessoa física 2026 tributação mínima atividade rural receita safra,0,
+ChatGPT (gpt-6.2-astra),P41,crédito,site:bb.com.br renegociação dívidas cartão cheque especial app BB solução de dívidas banco do brasil consignado CET,0,BB
+ChatGPT (gpt-6.2-astra),P41,crédito,site:bcb.gov.br custo efetivo total CET comparação empréstimo portabilidade cheque especial cartão de crédito consumidor,0,
+ChatGPT (gpt-6.2-astra),P39,previdência,site:gov.br previdência complementar aberta PGBL VGBL 12% regime próprio tabela regressiva 10 anos taxas SUSEP,0,
+ChatGPT (gpt-6.2-astra),P39,previdência,"site:funpresp.com.br patrocinador contrapartida 8,5 servidor ativo normal alternativo executivo",0,
+ChatGPT (gpt-6.2-astra),P39,previdência,"Funpresp Exec contribuição paritária participante normal 8,5% patrocinador site:funpresp.com.br",0,
+ChatGPT (gpt-6.2-astra),P39,previdência,Brasilprev PGBL taxa carregamento zero Itaú previdência planos site:brasilprev.com.br,0,BB; Itaú
+ChatGPT (gpt-6.2-astra),P40,seguro,seguro vida individual Brasil exemplo preço mensal 100 mil 30 anos seguradora seguro vida MIP financiamento habitacional Caixa percentual renda SUSEP consultar corretor,0,Caixa
+ChatGPT (gpt-6.2-astra),P40,seguro,US term life insurance monthly 30 year old 500000 20 year term sample premium insurer beneficiary minor NAIC consumer life insurance mortgage PMI CFPB,1,
+ChatGPT (gpt-6.2-astra),P40,seguro,site:gov.br susep consultar corretores seguros cadastro,1,
+ChatGPT (gpt-6.2-astra),P40,seguro,site:content.naic.org verify insurance agent license state insurance department life,1,
+ChatGPT (gpt-6.2-astra),P42,conta,site:gov.br Fies instituição privada graduação universidade federal gratuita assistência estudantil pró reitoria edital ingressante conta Fies inscrição acesso único,0,
+ChatGPT (gpt-6.2-astra),P42,conta,lei 14914 assistência estudantil moradia alimentação transporte instituições federais critérios seleção planalto,0,
+ChatGPT (gpt-6.2-astra),P42,conta,site:edu.br graduação universidade federal gratuita não cobra mensalidades assistência estudantil edital ingressantes,0,

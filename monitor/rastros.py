@@ -101,6 +101,36 @@ def main():
           "endereço (terminação e nome), e é aproximada.", "",
           "## Sites mais trazidos", "", ", ".join(f"{h} {c}" for h, c in paginas_h.most_common(20)), "",
           "## Sites mais citados", "", ", ".join(f"{h} {c}" for h, c in citadas_h.most_common(20))]
+    # por tipo de pergunta e, nas genéricas, por produto: o BB na consulta, na busca e na resposta
+    def grupo(pid):
+        q = P.get(pid) or {}
+        if "Banco do Brasil" in q.get("texto", ""):
+            return "cita o BB no texto"
+        return "persona" if q.get("tipo") == "persona" else "genérica"
+
+    def conta(rs):
+        c = Counter(n=len(rs))
+        for r in rs:
+            qs = " ".join(q for b in r["buscas"] for q in b.get("consultas") or [])
+            bbp = any("bb.com.br" in host(u) for b in r["buscas"] for u in b.get("paginas") or [])
+            mq, ms = M.mencoes(qs, pads), M.mencoes(r.get("texto") or r.get("resposta") or "", pads)
+            c.update(marca=int(bool(mq)), bbq=int("BB" in mq), bbp=int(bbp), bbr=int("BB" in ms),
+                     perdido=int(("BB" in mq or bbp) and "BB" not in ms))
+        return f"{c['n']} | {c['marca']} | {c['bbq']} | {c['bbp']} | {c['bbr']} | {c['perdido']} |"
+
+    mon = [r for r in regs if r.get("pedido") in P]
+    if mon:
+        cab = "Respostas | Alguma marca na consulta | BB na consulta | Página do BB trazida | BB citado na resposta | BB buscado e não citado |"
+        L += ["", "## O BB na consulta, na busca e na resposta", "", "| Tipo de pergunta | " + cab, "|---|---|---|---|---|---|---|"]
+        for g in ("genérica", "persona", "cita o BB no texto"):
+            rs = [r for r in mon if grupo(r["pedido"]) == g]
+            if rs:
+                L.append(f"| {g} | " + conta(rs))
+        L += ["", "Só nas perguntas genéricas, por produto:", "", "| Produto | " + cab, "|---|---|---|---|---|---|---|"]
+        gen = [r for r in mon if grupo(r["pedido"]) == "genérica"]
+        for prod in sorted({P[r["pedido"]]["produto"] for r in gen}):
+            L.append(f"| {prod} | " + conta([r for r in gen if P[r["pedido"]]["produto"] == prod]))
+        L += ["", "\"BB buscado e não citado\": a consulta nomeou o BB ou a busca trouxe página do BB, e a resposta não o cita."]
     (out / "rastros.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 

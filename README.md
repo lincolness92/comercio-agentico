@@ -24,7 +24,7 @@ assistente não entra na resposta. Detalhe em [`docs/01`](docs/01-banco-encontra
 | [`docs/08-perguntas-respondidas.md`](docs/08-perguntas-respondidas.md) | Nove perguntas respondidas, com números, fonte e confiança |
 | [`docs/09-revisao-e-atualizacao-2026-12-10.md`](docs/09-revisao-e-atualizacao-2026-12-10.md) | Revisão de 10/12/2026: o que mudou desde 02/12, 37 fatos conferidos, correções feitas e o que segue sem verificação. **Leia junto com os outros** |
 | [`docs/10-agente-com-ferramenta.md`](docs/10-agente-com-ferramenta.md) | Teste de 10/12/2026: um agente com ferramenta acha e usa os dados abertos? Sem dica, 0 de 9 foram ao Open Finance; com o endereço do diretório, 3 de 9 chegaram ao dado. E o ChatGPT com busca: zero endereços de dados abertos em 96 respostas |
-| [`docs/11-como-o-chatgpt-buscou.md`](docs/11-como-o-chatgpt-buscou.md) | Os rastros de busca do ChatGPT em 52 respostas: que consultas fez, que sites pediu, o que citou. Ele escolhe as marcas antes de buscar |
+| [`docs/11-como-o-chatgpt-buscou.md`](docs/11-como-o-chatgpt-buscou.md) | Os rastros de busca do ChatGPT em 96 respostas: que consultas fez, que sites pediu, o que citou. Ele escolhe as marcas antes de buscar; o BB está na lista dele para consórcio e crédito, e fora para seguro e investimento |
 | [`apresentacao/`](apresentacao/) | Apresentação de 16 slides (`.pptx` e `.pdf`) e o roteiro com o texto e a fonte de cada slide |
 | [`monitor/`](monitor/) | Monitor de recomendação por IA: 42 perguntas de cliente feitas a assistentes, e a contagem de quem eles citam e recomendam. Placar em [`monitor/out/relatorio.md`](monitor/out/relatorio.md) |
 | [`dados-abertos/`](dados-abertos/) | Script e tabelas do teste das APIs de dados abertos do Open Finance |
@@ -110,7 +110,9 @@ O comando `assistentes` usa as mesmas chaves e modelos de `monitor/assistentes.j
   com busca, em dois modelos (10/12/2026). É pouco e não é o app.
 - A coleta automática (`coletar`) rodou de verdade só na OpenAI. Claude, Gemini, Perplexity e Grok foram testados
   apenas com respostas simuladas, e o formato pode pedir ajuste na primeira execução.
-- Os rastros de busca cobrem 40 de 84 respostas: os créditos da conta da API da OpenAI acabaram no meio da coleta.
+- O ChatGPT foi coletado em duas rodadas no mesmo dia. O total quase não muda entre elas; o resultado por produto
+  muda, então uma rodada só não sustenta conclusão por produto (documento 11).
+- A apresentação ainda traz os números da amostra parcial de rastros (40 respostas) nos slides 7 a 9, até ser regerada.
 - O teste dos dados abertos é uma foto de 01 e 02/12/2026.
 - A apresentação (slide 8) e o documento 04 §4 dizem o que um agente *encontraria* nos dados baixados por script.
   O teste com agente de verdade é o documento 10, feito depois da apresentação.
