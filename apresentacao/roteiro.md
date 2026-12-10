@@ -22,7 +22,7 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 
 **Notas do apresentador:**
 
-> Achado principal da semana (docs/10 e docs/11, 10/12/2026): o ChatGPT pela API com busca nomeia as instituições antes de buscar (71 de 84 respostas) e ancora a resposta no regulador (47% das páginas citadas). O BB é a instituição mais nomeada nas consultas (36 de 84), mas por produto varia: está na lista do modelo para consórcio e crédito e fora dela para seguro (salvo o agrícola), investimento e câmbio. O dado do Open Finance não é lido. Amostra pequena: 96 respostas com rastro, dois modelos de um provedor, um dia, API e não o app.
+> Achado principal da semana (docs/10 e docs/11, 10/12/2026): o ChatGPT pela API com busca nomeia as instituições antes de buscar (71 de 84 respostas) e ancora a resposta no regulador (40% das páginas citadas). O BB é a instituição mais nomeada nas consultas (36 de 84), mas por produto varia: está na lista do modelo para consórcio e crédito e fora dela para seguro (salvo o agrícola), investimento e câmbio. O dado do Open Finance não é lido. Amostra pequena: 96 respostas com rastro, dois modelos de um provedor, um dia, API e não o app.
 > Tese do estudo: a indústria constrói os próprios agentes (chaves); a proposta é construir fechaduras, ou seja, o banco ser encontrado e contratado pela IA que o cliente já usa (ChatGPT, Claude, Gemini e outros). Quem não está legível para o assistente não entra na resposta.
 > Deixar claro desde o início: estudo preliminar, só informação pública, 28/11 a 02/12/2026, revisto em 10/12/2026; nada é recomendação.
 > Fonte: README.md, seções 'A tese' e 'Limites'; docs/01-banco-encontravel-por-agentes.md §1; docs/09-revisao-e-atualizacao-2026-12-10.md; docs/11-como-o-chatgpt-buscou.md; monitor/out/rastros.md.
@@ -187,9 +187,9 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 - 77 de 84
 - Vai direto aos sites
 - respostas usam “site:”. Mais pedidos: gov.br (52 vezes), bcb.gov.br (46), bb.com.br (37)
-- 47%
+- 40%
 - O regulador é a âncora
-- das páginas citadas são de governo e regulador (28% das trazidas)
+- das páginas citadas são de governo e regulador (23% das trazidas); bancos públicos contam como banco
 - 38 → 3
 - Lê muito, cita pouco
 - páginas trazidas e citadas, em média, por resposta
@@ -207,7 +207,7 @@ Estudo preliminar, só informação pública. Nada aqui é recomendação: as pr
 > Na segunda rodada de 10/12/2026 guardamos o rastro de busca de todas as 84 respostas do ChatGPT às 42 perguntas do monitor (42 por modelo), mais as 12 do Open Finance: as consultas que o modelo fez e as páginas que cada busca trouxe. São 437 consultas.
 > (1) Escolhe as marcas antes de buscar: em 71 de 84 respostas (46 de 56 nas genéricas), alguma consulta já traz o nome de uma instituição. A lista de candidatos vem do que o modelo já sabe; a busca serve para conferir.
 > (2) Vai direto aos sites que escolheu: 77 de 84 respostas têm consulta com site:. Os mais pedidos: gov.br (52 vezes), bcb.gov.br (46), bb.com.br (37), caixa.gov.br (13), inter.co (11), itau.com.br (10).
-> (3) O regulador é a âncora: governo e regulador são 28% das páginas trazidas e 47% das citadas.
+> (3) O regulador é a âncora: governo e regulador são 23% das páginas trazidas e 40% das citadas (bancos públicos contam como banco).
 > (4) Lê muito e cita pouco: em média 2,2 buscas, 5,2 consultas, 38 páginas trazidas (37,8) e 3 citadas por resposta. Também: 7% das consultas (32 de 437) sem nenhuma palavra em português.
 > Correção de 10/12: uma primeira versão usava só 40 respostas que chegaram antes de a coleta ser interrompida; os números acima são das 84.
 > Ressalvas: 96 respostas, dois modelos de um provedor, um dia; API com busca, não o app; por produto são 4 a 14 respostas; o rastro mostra o que a busca trouxe, não o que o modelo leu nem por que escolheu o que citou; a classificação de sites por tipo é aproximada.

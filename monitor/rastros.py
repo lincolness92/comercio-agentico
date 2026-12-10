@@ -22,7 +22,12 @@ def host(u):
     return (urlparse(u).hostname or "?").removeprefix("www.")
 
 
+BANCOS_PUBLICOS = ("caixa.gov.br", "bnb.gov.br", "bndes.gov.br", "basa.com.br", "caixaconsorcio.com.br")
+
+
 def tipo_site(h):
+    if h.endswith(BANCOS_PUBLICOS):  # banco público tem endereço gov.br, mas é instituição, não regulador
+        return "banco, empresa ou mídia do Brasil"
     if h.endswith(("gov.br", "leg.br", "jus.br")) or h in ("fgc.org.br",):
         return "governo e regulador"
     if h.endswith((".gov", ".org")) and not h.endswith(".br"):

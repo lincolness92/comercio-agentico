@@ -28,15 +28,15 @@ gov.br 52, bcb.gov.br 46, bb.com.br 37, caixa.gov.br 13, inter.co 11, itau.com.b
 
 | Tipo de site | Trazidas pela busca | Citadas na resposta |
 |---|---|---|
-| banco, empresa ou mídia do Brasil | 543 (49%) | 82 (39%) |
-| governo e regulador | 312 (28%) | 98 (47%) |
+| banco, empresa ou mídia do Brasil | 598 (54%) | 96 (46%) |
 | estrangeiro | 257 (23%) | 29 (14%) |
+| governo e regulador | 257 (23%) | 84 (40%) |
 
 Contagem por resposta: um site conta uma vez em cada resposta em que aparece. A classificação por tipo é pelo endereço (terminação e nome), e é aproximada.
 
 ## Sites mais trazidos
 
-gov.br 53, bcb.gov.br 44, youtube.com 34, bb.com.br 29, reddit.com 23, caixa.gov.br 23, normativos.bcb.gov.br 22, pt.wikipedia.org 22, blog.bb.com.br 18, itau.com.br 17, idinheiro.com.br 16, aprendervalor.bcb.gov.br 13, bndes.gov.br 10, ajuda.inter.co 10, fgc.org.br 10, santander.com.br 9, planalto.gov.br 9, www2.susep.gov.br 8, procon.sp.gov.br 8, blog.inter.co 8
+gov.br 53, bcb.gov.br 44, youtube.com 34, bb.com.br 29, reddit.com 23, caixa.gov.br 23, normativos.bcb.gov.br 22, pt.wikipedia.org 22, blog.bb.com.br 18, itau.com.br 17, idinheiro.com.br 16, aprendervalor.bcb.gov.br 13, bndes.gov.br 10, ajuda.inter.co 10, fgc.org.br 10, santander.com.br 9, planalto.gov.br 9, www2.susep.gov.br 8, procon.sp.gov.br 8, inter.co 8
 
 ## Sites mais citados
 

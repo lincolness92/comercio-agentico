@@ -27,7 +27,9 @@ conferir. Exemplos de consulta:
 **2. Ele vai direto aos sites que escolheu.** Em 77 de 84 respostas há consulta com `site:`. Os mais pedidos:
 `gov.br` (52 vezes), `bcb.gov.br` (46), `bb.com.br` (37), `caixa.gov.br` (13), `inter.co` (11), `itau.com.br` (10).
 
-**3. O regulador é a âncora.** Sites de governo e regulador são 28% das páginas trazidas e 47% das citadas.
+**3. O regulador pesa mais na citação do que na busca.** Sites de governo e regulador são 23% das páginas trazidas e
+40% das citadas. Sites de bancos, empresas e mídia do Brasil são 54% das trazidas e 46% das citadas. (Uma versão
+anterior dizia 28% e 47% porque contava Caixa, BNDES e Banco do Nordeste como governo; são bancos.)
 
 **4. Lê muito e cita pouco.** Em média, 2,2 buscas e 5,2 consultas por resposta, 38 páginas trazidas e 3 citadas.
 
