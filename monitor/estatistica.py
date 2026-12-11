@@ -44,6 +44,14 @@ def dono(h, dom_grupos):
     return None
 
 
+def classe_terceiro(h, terceiros):
+    """Classe de um site de terceiro (comparador, imprensa, comunidade...), ou 'outros'."""
+    for c, regras in terceiros.items():
+        if any(_casa(h, r) for r in regras):
+            return c
+    return "outros"
+
+
 def classe(h, dom_grupos, reguladores):
     g = dono(h, dom_grupos)  # banco público tem endereço gov.br: o grupo vem antes do regulador
     if g:
@@ -53,14 +61,23 @@ def classe(h, dom_grupos, reguladores):
     return "terceiro"
 
 
-def ler(fonte):
-    """Respostas válidas da fonte, sem duplicar as que estão em respostas/ e em rastros/ (fica a com rastro)."""
+def citam_o_alvo(pedidos, pads, alvo):
+    """Perguntas que já nomeiam o alvo no texto: a menção na resposta não mede nada, e elas ficam fora das taxas
+    (mesma regra do placar de monitor.py apurar)."""
+    return {p["id"] for p in pedidos if alvo in M.mencoes(p["texto"], pads)}
+
+
+def ler(fonte, variacoes=False, fora=()):
+    """Respostas válidas da fonte, sem duplicar as que estão em respostas/ e em rastros/ (fica a com rastro).
+    As variações de redação (pedido com ponto, como P01.curta) só entram com variacoes=True. `fora` = perguntas a excluir."""
     vistos, out = {}, []
     arqs = sorted((HERE / "rastros").glob("*.jsonl")) + sorted((HERE / "respostas").glob(f"*_{fonte}.jsonl"))
     for arq in arqs:
         for l in arq.read_text(encoding="utf-8").splitlines():
             r = json.loads(l)
             if r.get("fonte") != fonte or r.get("erro") or not r.get("texto"):
+                continue
+            if ("." in r["pedido"] and not variacoes) or r["pedido"] in fora:
                 continue
             k = (r["assistente"], r["pedido"], r["texto"][:200])
             if k in vistos:
@@ -129,7 +146,8 @@ def main():
     pads = M.padroes(grupos)
     produto = {p["id"]: p.get("produto", "?") for p in pedidos}
     dom_grupos, reguladores = carregar_dominios()
-    rs = ler(a.fonte)
+    fora = citam_o_alvo(pedidos, pads, a.alvo)
+    rs = ler(a.fonte, fora=fora)
     if not rs:
         sys.exit(f"sem respostas da fonte {a.fonte}")
     for r in rs:
@@ -141,7 +159,8 @@ def main():
     L = [f"# Estatística do monitor ({a.fonte})", "",
          f"{len(rs)} respostas válidas, {len({r['pedido'] for r in rs})} perguntas, {len(assist)} assistentes. "
          f"Intervalos de 95% por reamostragem das perguntas ({a.reamostras} reamostras, semente {a.semente}). "
-         "Gerado por `monitor/estatistica.py`; não editar à mão.", ""]
+         + (f"Fora das contas: {len(fora)} perguntas que já nomeiam {a.alvo} no texto ({', '.join(sorted(fora))}). " if fora else "")
+         + "Gerado por `monitor/estatistica.py`; não editar à mão.", ""]
 
     # 1. taxa de citação do alvo e das mais citadas
     def serie(nome, grupo, primeiro=False):
@@ -237,10 +256,22 @@ def main():
         t = sum(c.values())
         if t:
             L.append(f"| {prod} | {t} | {pct(c['próprio'] / t)} | {pct(c['regulador'] / t)} | {pct(c['terceiro'] / t)} |")
+    terceiros = json.loads((HERE / "dominios.json").read_text()).get("terceiros", {})
+    tc, tt = Counter(), Counter()
+    for r in com:
+        for campo, cont in (("_fontes", tc), ("_trazidas", tt)):
+            for h in r[campo]:
+                if classe(h, dom_grupos, reguladores) == "terceiro":
+                    cont[classe_terceiro(h, terceiros)] += 1
+    if tt:
+        L += ["", "Terceiros por classe, nas respostas com rastro: páginas trazidas pela busca e quantas citações a classe recebeu.", "",
+              "| Classe de terceiro | Páginas trazidas | Citações | Citações ÷ trazidas |", "|---|---|---|---|"]
+        for c, n in tt.most_common():
+            L.append(f"| {c} | {n} | {tc[c]} | {pct(tc[c] / n)} |")
     ter = Counter(h for r in rs for h in r["_fontes"] if classe(h, dom_grupos, reguladores) == "terceiro")
     L += ["", "Terceiros mais citados: " + ", ".join(f"{h} ({n})" for h, n in ter.most_common(15)) + "."]
     # 6. busca ligada contra desligada
-    off = ler("api_sem_busca") if a.fonte == "api_web" else []
+    off = ler("api_sem_busca", fora=fora) if a.fonte == "api_web" else []
     if off:
         for r in off:
             r["_m"] = M.mencoes(r["texto"], pads)

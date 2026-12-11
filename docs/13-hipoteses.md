@@ -3,6 +3,11 @@
 Levantadas pelo dono do estudo em **10/12/2026** (paráfrase fiel). São **hipóteses**, escritas para serem testadas.
 Para cada uma: o que já há de evidência no repositório e como testar.
 
+> **Atualização de 11/12/2026.** A coluna "Evidência hoje" é a de 10/12. O que a leitura dos artigos e as medições
+> novas acrescentaram a cada hipótese está na seção "O que mudou em 11/12/2026", no fim. Regra de leitura para todos
+> os números: com cerca de 50 perguntas, diferença menor que uns 12 pontos não se distingue do acaso, e por produto são
+> 5 a 14 perguntas.
+
 | # | Hipótese | Evidência hoje | Como testar |
 |---|---|---|---|
 | H1 | As pessoas vão passar a comprar pelos assistentes pessoais (ChatGPT, Gemini, Claude). O banco perde valor como plataforma e vira, em parte, um fornecedor de produto por API. O desfecho é um meio-termo, e é preciso estar pronto para os dois | Afirmações de empresas e lançamentos (documentos 01 a 03 e 09). Não há medição de volume de compra por assistente no Brasil | Acompanhar dados públicos de uso (pesquisas, relatórios de bandeiras e do BCB). Não é testável só com o monitor |
@@ -22,7 +27,28 @@ Para cada uma: o que já há de evidência no repositório e como testar.
   usam. Não temos evidência sobre isso, a favor ou contra.
 - **Entre versões:** a diferença entre dois modelos da mesma empresa (H2) é o que dá para medir de fora.
 
+## O que mudou em 11/12/2026
+
+Fontes: documentos 14, 15 e 16 e os relatórios gerados em `monitor/out/` e `bancada/out/`.
+
+| # | O que a evidência nova diz |
+|---|---|
+| H1 | Nenhum protocolo de comércio agêntico cobre cotação, cadastro, adequação ou contrato, e nenhum cita o Open Finance. "Banco como API" é espaço aberto, e não caminho pronto. Na bancada, quando o preço comparável está na frente do agente, ele escolhe o preço em 99% a 100% dos ensaios: expor o produto como dado expõe o preço à comparação direta |
+| H2 | **Reforçada.** Num experimento externo (ACES), o mesmo produto vai de 45% a 77%, ou de 25% a 6%, ao trocar a versão do modelo, e o efeito da posição muda de sinal. Na nossa medição, os dois modelos da OpenAI deram 33% (IC 21% a 46%) e 26% (14% a 38%); a diferença pareada é de 13 pontos em 39 perguntas (p = 0,02). O monitor agora registra o modelo devolvido em cada rodada e avisa quando ele muda |
+| H3 | Testada pela primeira vez com variações de redação (documento 16, seção 6). Fora isso, segue sem evidência externa direta |
+| H4 | Em 505 citações, 47% são de reguladores e governo, 38% de sites das instituições e 15% de terceiros. Na bancada, a marca só decidiu quando os preços eram iguais. Falta testar se a garantia (FGC, Susep) pesa na escolha |
+| H5 | Sem evidência nova de tamanho. A instabilidade entre versões (H2) vale nos dois sentidos: ganha-se e perde-se |
+| H6 | O seguro é baixo com busca e sem busca (4% e 14% das respostas, poucas perguntas), e na bancada, com preços iguais, "BB Seguros" foi a segunda marca menos escolhida no seguro de carro (9%, intervalo de 0% a 18%). A ausência está no que o modelo aprendeu, e não só nas páginas |
+| H7 | Sem mudança |
+| H8 | Segue sem teste: o caminho de Claude e Gemini está escrito e nunca rodou, por falta de chave. Os termos de uso dos três apps proíbem coleta automática na interface; a conferência no app é painel humano. Os estudos que comparam API e app são todos de fornecedores e nenhum cobre o Claude |
+
+Três achados que não eram hipótese e mudam o que fazer:
+
+- **Busca ligada contra desligada.** No ChatGPT, a lista de marcas é a mesma nas duas condições (BB em 33% e 34%). O que decide a marca é o treino; a busca decide a citação.
+- **O que faz uma página ser citada.** As citadas respondem direto à pergunta três vezes mais que as trazidas e não citadas. As páginas do BB quase não têm formato de pergunta e resposta (6 de 103); as do Nubank, 11 de 25.
+- **llms.txt.** Não é hipótese do dono do estudo; fica registrado porque 13 de 52 sites do setor já publicam o arquivo e a leitura não achou efeito demonstrado.
+
 ## Limites
 
-Tudo o que é número aqui vem de uma ou duas rodadas, em um dia, com um provedor de assistente de consumo. Serve para
+Em 10/12, tudo o que era número vinha de uma ou duas rodadas, em um dia, com um provedor de assistente de consumo. Em 11/12 somaram-se três repetições sem busca e a bancada com três modelos abertos. Serve para
 ordenar o que testar, não para concluir.

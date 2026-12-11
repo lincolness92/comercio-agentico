@@ -1,5 +1,7 @@
 # Como o ChatGPT buscou: os rastros
 
+> **Nota de 11/12/2026.** Entraram fontes novas: a leitura de artigos ([documento 14](14-plano-de-tecnicas.md)) e as medições dos documentos [15](15-primeiros-resultados-das-tecnicas.md) e [16](16-estrutura-do-monitor-e-segunda-leva.md). O que muda aqui: Com a classificação de sites de 11/12, 47% das citações são de reguladores e governo (aqui, 40%), 38% de sites das instituições e 15% de terceiros. O funil por instituição, sem as perguntas que citam o BB, está no documento 15, seção 4. O teste direto de busca ligada contra desligada (BB em 33% e 34%) está no documento 15, seção 1.
+
 Análise de **10/12/2026**. **Preliminar.** Base: 96 respostas do ChatGPT pela API oficial, com busca na web, em que
 guardamos o rastro: as consultas que o modelo fez e as páginas que cada busca trouxe.
 

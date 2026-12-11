@@ -1,5 +1,7 @@
 # Revisão e atualização de 10/12/2026
 
+> **Nota de 11/12/2026.** Entraram fontes novas: a leitura de artigos ([documento 14](14-plano-de-tecnicas.md)) e as medições dos documentos [15](15-primeiros-resultados-das-tecnicas.md) e [16](16-estrutura-do-monitor-e-segunda-leva.md). O que muda aqui: O `bb.com.br`, que aqui aparece respondendo 403, respondeu 200 a um cliente comum em 11/12/2026. Estado dos protocolos em 11/12: ACP sem commits desde julho, AP2 desde abril, Visa TAP desde outubro de 2025.
+
 Feita em **10/12/2026**. Cobre os documentos `01` a `08` desta pasta, que são de 28/11 a 02/12/2026.
 
 **O que foi feito.** Leitura inteira dos oito documentos. Conferência na web de 37 fatos (parte b). Busca do que mudou de 02/12 a

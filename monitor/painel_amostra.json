@@ -1,0 +1,95 @@
+{
+ "regra": "Subamostra do painel humano de calibração (monitor/calibracao.py amostra). Cada pergunta deve ser feita em conversa nova, em conta dedicada com memória e personalização desligadas, três vezes em dias diferentes por app.",
+ "pedidos": [
+  {
+   "id": "P01",
+   "produto": "consórcio",
+   "instabilidade_api": 0.68
+  },
+  {
+   "id": "P02",
+   "produto": "consórcio",
+   "instabilidade_api": 0.66
+  },
+  {
+   "id": "P04",
+   "produto": "seguro",
+   "instabilidade_api": 0.79
+  },
+  {
+   "id": "P05",
+   "produto": "seguro",
+   "instabilidade_api": 0.73
+  },
+  {
+   "id": "P06",
+   "produto": "seguro",
+   "instabilidade_api": 0.67
+  },
+  {
+   "id": "P08",
+   "produto": "crédito",
+   "instabilidade_api": 0.67
+  },
+  {
+   "id": "P09",
+   "produto": "crédito",
+   "instabilidade_api": 0.79
+  },
+  {
+   "id": "P12",
+   "produto": "crédito",
+   "instabilidade_api": 0.6
+  },
+  {
+   "id": "P15",
+   "produto": "cartão",
+   "instabilidade_api": 0.54
+  },
+  {
+   "id": "P17",
+   "produto": "pagamentos",
+   "instabilidade_api": 0.25
+  },
+  {
+   "id": "P20",
+   "produto": "previdência",
+   "instabilidade_api": 0.74
+  },
+  {
+   "id": "P21",
+   "produto": "câmbio",
+   "instabilidade_api": 0.44
+  },
+  {
+   "id": "P24",
+   "produto": "banco",
+   "instabilidade_api": 0.27
+  },
+  {
+   "id": "P27",
+   "produto": "investimento",
+   "instabilidade_api": 0.57
+  },
+  {
+   "id": "P35",
+   "produto": "seguro",
+   "instabilidade_api": 0.88
+  },
+  {
+   "id": "P39",
+   "produto": "previdência",
+   "instabilidade_api": 0.83
+  },
+  {
+   "id": "P42",
+   "produto": "conta",
+   "instabilidade_api": 0.48
+  },
+  {
+   "id": "P45",
+   "produto": "seguro",
+   "instabilidade_api": 0.59
+  }
+ ]
+}

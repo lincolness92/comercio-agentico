@@ -1,6 +1,6 @@
 # Monitor de recomendação por IA: placar
 
-Apurado em 2026-12-11 20:53 UTC sobre 367 respostas (6 assistentes × 48 pedidos; ficam fora os que já citam o BB no texto). Contagem por código: instituição citada pelo nome ou por marca do grupo (instituicoes.json). Citar não é recomendar: uma resposta pode citar para desaconselhar.
+Apurado em 2026-12-11 21:30 UTC sobre 367 respostas (6 assistentes × 48 pedidos; ficam fora os que já citam o BB no texto). Contagem por código: instituição citada pelo nome ou por marca do grupo (instituicoes.json). Citar não é recomendar: uma resposta pode citar para desaconselhar.
 
 **Aviso.** Fonte "api": modelos abertos pela API, sem busca na web. Fonte "api_web": o modelo do próprio provedor pela API oficial, com busca na web (comando coletar); chega perto do app, mas sem as instruções, a memória e a personalização dele. Fonte "api_sem_busca": o mesmo modelo sem a ferramenta de busca (o que vem só do treino; comparação em out/estatistica.md). Fonte "app": resposta copiada do app, que é o que o cliente vê.
 

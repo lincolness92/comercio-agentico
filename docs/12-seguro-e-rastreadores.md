@@ -1,5 +1,7 @@
 # Por que o BB some no seguro? Primeira checagem dos rastreadores
 
+> **Nota de 11/12/2026.** Entraram fontes novas: a leitura de artigos ([documento 14](14-plano-de-tecnicas.md)) e as medições dos documentos [15](15-primeiros-resultados-das-tecnicas.md) e [16](16-estrutura-do-monitor-e-segunda-leva.md). O que muda aqui: O `bb.com.br` respondeu 200 a um cliente comum em 11/12/2026. 13 de 52 sites de instituições publicam `llms.txt` (entre as seguradoras, Mapfre e Sompo); o BB não. A leitura não achou efeito demonstrado do arquivo. A ausência do BB no seguro aparece também sem busca e na bancada (documentos 15 e 16).
+
 Checagem de **10/12/2026**. **Preliminar e parcial.** Pergunta: o BB fica fora das respostas de seguro porque os
 robôs não conseguem ler as páginas dele?
 

@@ -1,0 +1,14 @@
+{
+ "regra": "Preço de tabela por milhão de tokens (entrada, saída) e por mil buscas, em dólares, lido nas páginas oficiais em 10 e 11/12/2026. Serve para estimar antes de rodar e para gravar o custo de cada resposta; a fatura do provedor é a referência final. Modelo fora da tabela usa 'padrao' e o custo sai marcado como estimado.",
+ "lido_em": "2026-12-11",
+ "modelos": {
+  "gpt-6.2-sol": {"entrada": 2.0, "saida": 10.0, "mil_buscas": 10.0},
+  "gpt-6.2-astra": {"entrada": 8.0, "saida": 40.0, "mil_buscas": 10.0},
+  "claude-opus-5-5": {"entrada": 4.0, "saida": 20.0, "mil_buscas": 10.0},
+  "gemini-4-neon": {"entrada": 3.0, "saida": 15.0, "mil_buscas": 14.0},
+  "gemini-4-carbon": {"entrada": 4.0, "saida": 20.0, "mil_buscas": 14.0},
+  "gemini-4-hydrogen": {"entrada": 1.5, "saida": 7.5, "mil_buscas": 14.0}
+ },
+ "padrao": {"entrada": 8.0, "saida": 40.0, "mil_buscas": 14.0},
+ "sem_historico": {"com_busca": {"entrada": 20000, "saida": 900, "buscas": 3}, "sem_busca": {"entrada": 60, "saida": 600, "buscas": 0}}
+}

@@ -3,6 +3,8 @@
 Trechos das propostas PT-1 e PT-4 de um conjunto de oito. As demais tratam de outros temas e ficaram de fora.
 
 > **Nota de 10/12/2026.** Revisão e atualização em [`09-revisao-e-atualizacao-2026-12-10.md`](09-revisao-e-atualizacao-2026-12-10.md). Os números soltos no texto (11, 11b, 11c, 12, 14, 16) são do estudo de origem: 11 = `01`, 11b = `02`, 11c = `03`, 12 = `04`, 16 = `05`, 14 = `06` (só PT-1 e PT-4). Já 07, 08, 09 e 13, quando citados como fonte, são arquivos do estudo de origem que não vieram para cá; não são os `07` e `08` desta pasta.
+>
+> **Nota de 11/12/2026.** Entraram fontes novas: a leitura de artigos ([documento 14](14-plano-de-tecnicas.md)) e as medições dos documentos [15](15-primeiros-resultados-das-tecnicas.md) e [16](16-estrutura-do-monitor-e-segunda-leva.md). O que muda aqui: As propostas citam `llms.txt` e dado estruturado sem ressalva (ver a nota do documento 05). Os pontos de virada e as comparações entre modelos não têm intervalo: com cerca de 50 perguntas, menos de uns 12 pontos não se distingue do acaso. O monitor tem hoje 51 perguntas. Teste adversarial: num benchmark externo (WASP), o agente é desviado por injeção em 17% a 86% dos casos e o atacante conclui em 0% a 17%.
 
 ## PT-1. Consertar a fechadura que já existe (dados abertos) e criar a do consórcio
 

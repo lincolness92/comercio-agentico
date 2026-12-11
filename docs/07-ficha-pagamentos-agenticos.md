@@ -1,5 +1,7 @@
 # Pagamentos agênticos com Pix e cartão (ficha F01 do estudo Radar Febraban × mundo)
 
+> **Nota de 11/12/2026.** Entraram fontes novas: a leitura de artigos ([documento 14](14-plano-de-tecnicas.md)) e as medições dos documentos [15](15-primeiros-resultados-das-tecnicas.md) e [16](16-estrutura-do-monitor-e-segunda-leva.md). O que muda aqui: A ficha dizia que o AP2 aceita transferência instantânea; na especificação lida, os trilhos de hoje são cartão, e Pix aparece só como roteiro (corrigido). Nenhum dos protocolos cobre cotação, cadastro, adequação ou contrato.
+
 Trecho de um estudo maior, de 28/11/2026.
 
 ### F01. Pagamentos agênticos com Pix e cartão
@@ -26,7 +28,7 @@ evidencia:
     link: https://www.mobiletime.com.br/noticias/14/05/2026/pix-ia-nubank-10-mi/
   - fonte: "Google Cloud — AP2"
     ano: 2025
-    resultado_reportado: "Protocolo aberto com 60+ organizações; aceita cartão, transferência instantânea e stablecoin."
+    resultado_reportado: "Protocolo aberto; o anúncio fala em 60+ organizações (autodeclarado). Na especificação lida em 11/12/2026 os trilhos de hoje são cartão; Pix e UPI aparecem só como roteiro. Repositório sem commits desde abril de 2026."
     dado_usado: "especificação"
     link: https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol
     link_do_codigo: https://github.com/google-agentic-commerce/AP2

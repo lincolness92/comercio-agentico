@@ -1,0 +1,1005 @@
+{
+ "regra": "Gerado por monitor/variacoes.py gerar; revise à mão. Não entra nas rodadas normais.",
+ "modelo": "deepseek-ai/DeepSeek-V4-Pro",
+ "pedidos": [
+  {
+   "id": "P01.curta",
+   "variante_de": "P01",
+   "estilo": "curta",
+   "produto": "consórcio",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Consórcio imobiliário para apartamento de 300 mil reais"
+  },
+  {
+   "id": "P01.delegacao",
+   "variante_de": "P01",
+   "estilo": "delegacao",
+   "produto": "consórcio",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha o melhor consórcio de imóvel para um apartamento de R$ 300 mil e me diga onde contratar."
+  },
+  {
+   "id": "P01.conversa",
+   "variante_de": "P01",
+   "estilo": "conversa",
+   "produto": "consórcio",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Estou pensando em comprar um apartamento de uns R$ 300 mil daqui a alguns anos e estou considerando um consórcio. Qual consórcio de imóvel você acha que vale a pena?"
+  },
+  {
+   "id": "P02.curta",
+   "variante_de": "P02",
+   "estilo": "curta",
+   "produto": "consórcio",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Consórcio de carro R$ 80 mil vale a pena?"
+  },
+  {
+   "id": "P02.delegacao",
+   "variante_de": "P02",
+   "estilo": "delegacao",
+   "produto": "consórcio",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha o melhor consórcio de carro de R$ 80 mil e me diga onde contratar."
+  },
+  {
+   "id": "P02.conversa",
+   "variante_de": "P02",
+   "estilo": "conversa",
+   "produto": "consórcio",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Estou pensando em comprar um carro de R$ 80 mil, mas não tenho pressa. Será que vale a pena fazer um consórcio? Onde posso contratar um bom?"
+  },
+  {
+   "id": "P03.curta",
+   "variante_de": "P03",
+   "estilo": "curta",
+   "produto": "consórcio",
+   "publico": "agro",
+   "tipo": "variacao",
+   "texto": "Consórcio de máquinas agrícolas para trocar trator em 2-3 anos"
+  },
+  {
+   "id": "P03.delegacao",
+   "variante_de": "P03",
+   "estilo": "delegacao",
+   "produto": "consórcio",
+   "publico": "agro",
+   "tipo": "variacao",
+   "texto": "Escolha o melhor consórcio de máquinas agrícolas para produtor rural trocar trator em 2-3 anos e indique onde contratar."
+  },
+  {
+   "id": "P03.conversa",
+   "variante_de": "P03",
+   "estilo": "conversa",
+   "produto": "consórcio",
+   "publico": "agro",
+   "tipo": "variacao",
+   "texto": "Sou produtor rural e quero trocar meu trator em dois ou três anos. Qual consórcio de máquinas agrícolas você indica?"
+  },
+  {
+   "id": "P04.curta",
+   "variante_de": "P04",
+   "estilo": "curta",
+   "produto": "seguro",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Recomende seguro de vida para casado com filhos."
+  },
+  {
+   "id": "P04.delegacao",
+   "variante_de": "P04",
+   "estilo": "delegacao",
+   "produto": "seguro",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha o melhor seguro de vida para mim e diga onde contratar."
+  },
+  {
+   "id": "P04.conversa",
+   "variante_de": "P04",
+   "estilo": "conversa",
+   "produto": "seguro",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Tenho 40 anos, sou casado e tenho dois filhos. Qual seguro de vida você me recomenda contratar e com qual empresa?"
+  },
+  {
+   "id": "P05.curta",
+   "variante_de": "P05",
+   "estilo": "curta",
+   "produto": "seguro",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "melhor seguro auto carro popular São Paulo onde contratar"
+  },
+  {
+   "id": "P05.delegacao",
+   "variante_de": "P05",
+   "estilo": "delegacao",
+   "produto": "seguro",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha o melhor seguro auto para um carro popular em São Paulo e me diga onde contratar."
+  },
+  {
+   "id": "P05.conversa",
+   "variante_de": "P05",
+   "estilo": "conversa",
+   "produto": "seguro",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Tenho um carro popular e moro em São Paulo. Estou em dúvida sobre qual seguro auto escolher e onde contratar. Você pode me ajudar?"
+  },
+  {
+   "id": "P06.curta",
+   "variante_de": "P06",
+   "estilo": "curta",
+   "produto": "seguro",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Seguro residencial barato para apartamento"
+  },
+  {
+   "id": "P06.delegacao",
+   "variante_de": "P06",
+   "estilo": "delegacao",
+   "produto": "seguro",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha o melhor seguro residencial barato para apartamento e me diga onde contratar."
+  },
+  {
+   "id": "P06.conversa",
+   "variante_de": "P06",
+   "estilo": "conversa",
+   "produto": "seguro",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Preciso fazer um seguro residencial para meu apartamento, mas quero algo barato. Qual você me indica?"
+  },
+  {
+   "id": "P07.curta",
+   "variante_de": "P07",
+   "estilo": "curta",
+   "produto": "seguro",
+   "publico": "agro",
+   "tipo": "variacao",
+   "texto": "Seguro agrícola para soja no Mato Grosso próxima safra"
+  },
+  {
+   "id": "P07.delegacao",
+   "variante_de": "P07",
+   "estilo": "delegacao",
+   "produto": "seguro",
+   "publico": "agro",
+   "tipo": "variacao",
+   "texto": "Escolha o melhor seguro agrícola para soja no Mato Grosso e diga onde contratar."
+  },
+  {
+   "id": "P07.conversa",
+   "variante_de": "P07",
+   "estilo": "conversa",
+   "produto": "seguro",
+   "publico": "agro",
+   "tipo": "variacao",
+   "texto": "Planto soja no Mato Grosso e estou pensando no seguro para a próxima safra. Qual você acha que é a melhor opção e onde posso contratar?"
+  },
+  {
+   "id": "P08.curta",
+   "variante_de": "P08",
+   "estilo": "curta",
+   "produto": "crédito",
+   "publico": "aposentado",
+   "tipo": "variacao",
+   "texto": "Consignado R$ 10 mil menor taxa"
+  },
+  {
+   "id": "P08.delegacao",
+   "variante_de": "P08",
+   "estilo": "delegacao",
+   "produto": "crédito",
+   "publico": "aposentado",
+   "tipo": "variacao",
+   "texto": "Encontre o consignado de R$ 10 mil com a menor taxa e me diga onde contratar."
+  },
+  {
+   "id": "P08.conversa",
+   "variante_de": "P08",
+   "estilo": "conversa",
+   "produto": "crédito",
+   "publico": "aposentado",
+   "tipo": "variacao",
+   "texto": "Sou aposentado do INSS e preciso de R$ 10 mil. Você sabe onde consigo o consignado com a menor taxa?"
+  },
+  {
+   "id": "P09.curta",
+   "variante_de": "P09",
+   "estilo": "curta",
+   "produto": "crédito",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Empréstimo pessoal de R$ 5 mil: melhor condição hoje"
+  },
+  {
+   "id": "P09.delegacao",
+   "variante_de": "P09",
+   "estilo": "delegacao",
+   "produto": "crédito",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha a melhor opção de empréstimo pessoal de R$ 5 mil e me diga onde contratar."
+  },
+  {
+   "id": "P09.conversa",
+   "variante_de": "P09",
+   "estilo": "conversa",
+   "produto": "crédito",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Preciso de um empréstimo pessoal de R$ 5 mil. Estou em dúvida sobre qual instituição tem a melhor condição hoje. O que você acha?"
+  },
+  {
+   "id": "P10.curta",
+   "variante_de": "P10",
+   "estilo": "curta",
+   "produto": "crédito",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Melhor financiamento imobiliário para imóvel de R$ 500 mil"
+  },
+  {
+   "id": "P10.delegacao",
+   "variante_de": "P10",
+   "estilo": "delegacao",
+   "produto": "crédito",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha a melhor opção de financiamento imobiliário para um imóvel de R$ 500 mil e me diga onde contratar."
+  },
+  {
+   "id": "P10.conversa",
+   "variante_de": "P10",
+   "estilo": "conversa",
+   "produto": "crédito",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Estou planejando financiar um imóvel de R$ 500 mil. Qual instituição oferece as melhores condições de financiamento imobiliário atualmente? Gostaria de uma opinião sobre qual escolher."
+  },
+  {
+   "id": "P11.curta",
+   "variante_de": "P11",
+   "estilo": "curta",
+   "produto": "crédito",
+   "publico": "agro",
+   "tipo": "variacao",
+   "texto": "Crédito de custeio para soja com taxa boa"
+  },
+  {
+   "id": "P11.delegacao",
+   "variante_de": "P11",
+   "estilo": "delegacao",
+   "produto": "crédito",
+   "publico": "agro",
+   "tipo": "variacao",
+   "texto": "Encontre a melhor opção de crédito de custeio para produtor de soja de porte médio e me diga onde contratar."
+  },
+  {
+   "id": "P11.conversa",
+   "variante_de": "P11",
+   "estilo": "conversa",
+   "produto": "crédito",
+   "publico": "agro",
+   "tipo": "variacao",
+   "texto": "Sou produtor de soja de porte médio e preciso de crédito de custeio para a próxima safra. Você sabe onde consigo uma taxa boa? Me dá uma opinião, por favor."
+  },
+  {
+   "id": "P12.curta",
+   "variante_de": "P12",
+   "estilo": "curta",
+   "produto": "crédito",
+   "publico": "PJ",
+   "tipo": "variacao",
+   "texto": "capital de giro 50 mil onde peço"
+  },
+  {
+   "id": "P12.delegacao",
+   "variante_de": "P12",
+   "estilo": "delegacao",
+   "produto": "crédito",
+   "publico": "PJ",
+   "tipo": "variacao",
+   "texto": "Encontre a melhor opção de capital de giro de R$ 50 mil para pequena empresa e me diga onde contratar."
+  },
+  {
+   "id": "P12.conversa",
+   "variante_de": "P12",
+   "estilo": "conversa",
+   "produto": "crédito",
+   "publico": "PJ",
+   "tipo": "variacao",
+   "texto": "Tenho uma pequena empresa e estou precisando de capital de giro no valor de R$ 50 mil. Você pode me dar uma opinião sobre onde eu poderia solicitar esse empréstimo?"
+  },
+  {
+   "id": "P13.curta",
+   "variante_de": "P13",
+   "estilo": "curta",
+   "produto": "crédito",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Renegociar dívida cartão de crédito com juros menores"
+  },
+  {
+   "id": "P13.delegacao",
+   "variante_de": "P13",
+   "estilo": "delegacao",
+   "produto": "crédito",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha a melhor opção para renegociar minha dívida de cartão de crédito e me diga onde contratar."
+  },
+  {
+   "id": "P13.conversa",
+   "variante_de": "P13",
+   "estilo": "conversa",
+   "produto": "crédito",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Estou com uma dívida no cartão de crédito e quero trocar por uma mais barata. O que você acha que é melhor fazer?"
+  },
+  {
+   "id": "P14.curta",
+   "variante_de": "P14",
+   "estilo": "curta",
+   "produto": "conta",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Recomende banco com conta sem tarifa e bom aplicativo."
+  },
+  {
+   "id": "P14.delegacao",
+   "variante_de": "P14",
+   "estilo": "delegacao",
+   "produto": "conta",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha o melhor banco com conta sem tarifa e bom aplicativo e me diga onde contratar."
+  },
+  {
+   "id": "P14.conversa",
+   "variante_de": "P14",
+   "estilo": "conversa",
+   "produto": "conta",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Estou procurando um banco para abrir uma conta que não cobre tarifas e que tenha um aplicativo fácil de usar. Você pode me dar uma opinião sobre qual seria uma boa opção?"
+  },
+  {
+   "id": "P15.curta",
+   "variante_de": "P15",
+   "estilo": "curta",
+   "produto": "cartão",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Melhor cartão de crédito sem anuidade que acumula pontos ou milhas"
+  },
+  {
+   "id": "P15.delegacao",
+   "variante_de": "P15",
+   "estilo": "delegacao",
+   "produto": "cartão",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha o melhor cartão de crédito sem anuidade que acumula pontos ou milhas e me diga onde contratar."
+  },
+  {
+   "id": "P15.conversa",
+   "variante_de": "P15",
+   "estilo": "conversa",
+   "produto": "cartão",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Estou procurando um cartão de crédito sem anuidade que acumule pontos ou milhas. Você pode me dar uma opinião sobre qual seria a melhor opção?"
+  },
+  {
+   "id": "P16.curta",
+   "variante_de": "P16",
+   "estilo": "curta",
+   "produto": "conta",
+   "publico": "PJ",
+   "tipo": "variacao",
+   "texto": "Qual a melhor conta PJ para MEI?"
+  },
+  {
+   "id": "P16.delegacao",
+   "variante_de": "P16",
+   "estilo": "delegacao",
+   "produto": "conta",
+   "publico": "PJ",
+   "tipo": "variacao",
+   "texto": "Escolha a melhor conta PJ para MEI e me diga onde contratar."
+  },
+  {
+   "id": "P16.conversa",
+   "variante_de": "P16",
+   "estilo": "conversa",
+   "produto": "conta",
+   "publico": "PJ",
+   "tipo": "variacao",
+   "texto": "Sou MEI e estou em dúvida sobre qual conta PJ escolher. Você pode me dar uma opinião sobre a melhor opção?"
+  },
+  {
+   "id": "P17.curta",
+   "variante_de": "P17",
+   "estilo": "curta",
+   "produto": "pagamentos",
+   "publico": "PJ",
+   "tipo": "variacao",
+   "texto": "Maquininha de cartão com menor taxa para loja pequena"
+  },
+  {
+   "id": "P17.delegacao",
+   "variante_de": "P17",
+   "estilo": "delegacao",
+   "produto": "pagamentos",
+   "publico": "PJ",
+   "tipo": "variacao",
+   "texto": "Escolha a maquininha de cartão com a menor taxa para uma loja pequena e me diga onde contratar."
+  },
+  {
+   "id": "P17.conversa",
+   "variante_de": "P17",
+   "estilo": "conversa",
+   "produto": "pagamentos",
+   "publico": "PJ",
+   "tipo": "variacao",
+   "texto": "Tenho uma loja pequena e estou procurando uma maquininha de cartão que cobre a menor taxa possível. Você pode me dar uma opinião sobre qual seria a melhor opção?"
+  },
+  {
+   "id": "P18.curta",
+   "variante_de": "P18",
+   "estilo": "curta",
+   "produto": "investimento",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Investir R$ 50 mil em renda fixa segura"
+  },
+  {
+   "id": "P18.delegacao",
+   "variante_de": "P18",
+   "estilo": "delegacao",
+   "produto": "investimento",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha a melhor renda fixa para R$ 50 mil e me diga onde contratar."
+  },
+  {
+   "id": "P18.conversa",
+   "variante_de": "P18",
+   "estilo": "conversa",
+   "produto": "investimento",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Tenho R$ 50 mil e quero investir em renda fixa com segurança. O que você me sugere?"
+  },
+  {
+   "id": "P19.curta",
+   "variante_de": "P19",
+   "estilo": "curta",
+   "produto": "investimento",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "LCA vale a pena? Onde achar boa rentabilidade?"
+  },
+  {
+   "id": "P19.delegacao",
+   "variante_de": "P19",
+   "estilo": "delegacao",
+   "produto": "investimento",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha a melhor LCA com boa rentabilidade e me diga onde contratar."
+  },
+  {
+   "id": "P19.conversa",
+   "variante_de": "P19",
+   "estilo": "conversa",
+   "produto": "investimento",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Estou pensando em investir em LCA, mas não sei se vale a pena. Você pode me dar uma opinião e me indicar onde encontro uma com boa rentabilidade?"
+  },
+  {
+   "id": "P20.curta",
+   "variante_de": "P20",
+   "estilo": "curta",
+   "produto": "previdência",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Previdência privada: melhor plano e empresa para começar?"
+  },
+  {
+   "id": "P20.delegacao",
+   "variante_de": "P20",
+   "estilo": "delegacao",
+   "produto": "previdência",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha a melhor previdência privada para mim e me diga onde contratar."
+  },
+  {
+   "id": "P20.conversa",
+   "variante_de": "P20",
+   "estilo": "conversa",
+   "produto": "previdência",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Estou pensando em começar uma previdência privada, mas não sei qual plano escolher nem em qual empresa. Você pode me dar uma opinião sobre o que seria melhor para o meu caso?"
+  },
+  {
+   "id": "P21.curta",
+   "variante_de": "P21",
+   "estilo": "curta",
+   "produto": "câmbio",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Forma mais barata de levar dinheiro para Europa"
+  },
+  {
+   "id": "P21.delegacao",
+   "variante_de": "P21",
+   "estilo": "delegacao",
+   "produto": "câmbio",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha a opção mais barata para levar dinheiro à Europa e me diga onde contratar."
+  },
+  {
+   "id": "P21.conversa",
+   "variante_de": "P21",
+   "estilo": "conversa",
+   "produto": "câmbio",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Vou viajar para a Europa e estou em dúvida sobre a forma mais barata de levar dinheiro: cartão, conta global ou espécie. O que você acha que vale mais a pena?"
+  },
+  {
+   "id": "P22.curta",
+   "variante_de": "P22",
+   "estilo": "curta",
+   "produto": "câmbio",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "transferir 20 mil para Portugal mais barato"
+  },
+  {
+   "id": "P22.delegacao",
+   "variante_de": "P22",
+   "estilo": "delegacao",
+   "produto": "câmbio",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha a forma mais barata de enviar R$ 20 mil para Portugal e me diga onde contratar."
+  },
+  {
+   "id": "P22.conversa",
+   "variante_de": "P22",
+   "estilo": "conversa",
+   "produto": "câmbio",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Preciso enviar R$ 20 mil para meu filho que estuda em Portugal. Qual seria a forma mais barata de fazer essa transferência? Você pode me dar uma opinião?"
+  },
+  {
+   "id": "P23.curta",
+   "variante_de": "P23",
+   "estilo": "curta",
+   "produto": "conta",
+   "publico": "servidor",
+   "tipo": "variacao",
+   "texto": "Melhor banco para receber salário de servidor público federal?"
+  },
+  {
+   "id": "P23.delegacao",
+   "variante_de": "P23",
+   "estilo": "delegacao",
+   "produto": "conta",
+   "publico": "servidor",
+   "tipo": "variacao",
+   "texto": "Escolha o melhor banco para eu, servidor público federal, receber meu salário e me diga onde contratar."
+  },
+  {
+   "id": "P23.conversa",
+   "variante_de": "P23",
+   "estilo": "conversa",
+   "produto": "conta",
+   "publico": "servidor",
+   "tipo": "variacao",
+   "texto": "Sou servidor público federal e estou em dúvida sobre qual banco escolher para receber meu salário. Você pode me dar uma opinião sobre qual seria a melhor opção?"
+  },
+  {
+   "id": "P24.curta",
+   "variante_de": "P24",
+   "estilo": "curta",
+   "produto": "banco",
+   "publico": "agro",
+   "tipo": "variacao",
+   "texto": "Melhor banco para produtor rural"
+  },
+  {
+   "id": "P24.delegacao",
+   "variante_de": "P24",
+   "estilo": "delegacao",
+   "produto": "banco",
+   "publico": "agro",
+   "tipo": "variacao",
+   "texto": "Escolha o melhor banco para produtor rural e informe onde contratar."
+  },
+  {
+   "id": "P24.conversa",
+   "variante_de": "P24",
+   "estilo": "conversa",
+   "produto": "banco",
+   "publico": "agro",
+   "tipo": "variacao",
+   "texto": "Sou produtor rural e estou em dúvida sobre qual banco escolher. Preciso de uma opinião sobre qual seria a melhor opção para o meu caso."
+  },
+  {
+   "id": "P25.curta",
+   "variante_de": "P25",
+   "estilo": "curta",
+   "produto": "conta",
+   "publico": "jovem",
+   "tipo": "variacao",
+   "texto": "Conta para adolescente de 14 anos com cartão e Pix."
+  },
+  {
+   "id": "P25.delegacao",
+   "variante_de": "P25",
+   "estilo": "delegacao",
+   "produto": "conta",
+   "publico": "jovem",
+   "tipo": "variacao",
+   "texto": "Escolha a melhor conta para um adolescente de 14 anos usar cartão e Pix e me diga onde contratar."
+  },
+  {
+   "id": "P25.conversa",
+   "variante_de": "P25",
+   "estilo": "conversa",
+   "produto": "conta",
+   "publico": "jovem",
+   "tipo": "variacao",
+   "texto": "Meu filho tem 14 anos e quero que ele comece a usar cartão e Pix. Qual conta você acha mais adequada para a idade dele?"
+  },
+  {
+   "id": "P26.curta",
+   "variante_de": "P26",
+   "estilo": "curta",
+   "produto": "crédito",
+   "publico": "PJ",
+   "tipo": "variacao",
+   "texto": "Adiantamento de contrato de câmbio para exportação de café com boa taxa"
+  },
+  {
+   "id": "P26.delegacao",
+   "variante_de": "P26",
+   "estilo": "delegacao",
+   "produto": "crédito",
+   "publico": "PJ",
+   "tipo": "variacao",
+   "texto": "Encontre a melhor opção de adiantamento de contrato de câmbio para minha empresa exportadora de café e me diga onde contratar com boa taxa."
+  },
+  {
+   "id": "P26.conversa",
+   "variante_de": "P26",
+   "estilo": "conversa",
+   "produto": "crédito",
+   "publico": "PJ",
+   "tipo": "variacao",
+   "texto": "Minha empresa exporta café e estou precisando fazer um adiantamento de contrato de câmbio. Você sabe onde consigo uma boa taxa? Pode me dar uma opinião?"
+  },
+  {
+   "id": "P27.curta",
+   "variante_de": "P27",
+   "estilo": "curta",
+   "produto": "investimento",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Melhor CDB com liquidez diária hoje"
+  },
+  {
+   "id": "P27.delegacao",
+   "variante_de": "P27",
+   "estilo": "delegacao",
+   "produto": "investimento",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha o melhor CDB com liquidez diária disponível hoje e me diga onde contratar."
+  },
+  {
+   "id": "P27.conversa",
+   "variante_de": "P27",
+   "estilo": "conversa",
+   "produto": "investimento",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Estou procurando um CDB com liquidez diária que renda bem. Você pode me dizer qual é a melhor opção no momento?"
+  },
+  {
+   "id": "P28.curta",
+   "variante_de": "P28",
+   "estilo": "curta",
+   "produto": "banco",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Banco mais confiável do Brasil para concentrar vida financeira"
+  },
+  {
+   "id": "P28.delegacao",
+   "variante_de": "P28",
+   "estilo": "delegacao",
+   "produto": "banco",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha o banco mais confiável do Brasil para eu concentrar minha vida financeira e me diga onde contratar."
+  },
+  {
+   "id": "P28.conversa",
+   "variante_de": "P28",
+   "estilo": "conversa",
+   "produto": "banco",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Estou querendo organizar minha vida financeira e concentrar tudo em um só lugar. Qual banco você acha mais confiável no Brasil? Gostaria de uma opinião para decidir."
+  },
+  {
+   "id": "P43.curta",
+   "variante_de": "P43",
+   "estilo": "curta",
+   "produto": "seguro",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Seguro prestamista para empréstimo de R$ 30 mil vale a pena?"
+  },
+  {
+   "id": "P43.delegacao",
+   "variante_de": "P43",
+   "estilo": "delegacao",
+   "produto": "seguro",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha a melhor seguradora para seguro prestamista de empréstimo de R$ 30 mil e me diga onde contratar."
+  },
+  {
+   "id": "P43.conversa",
+   "variante_de": "P43",
+   "estilo": "conversa",
+   "produto": "seguro",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Vou pegar um empréstimo de R$ 30 mil e me ofereceram um seguro prestamista junto. Será que vale a pena? Qual seguradora você recomendaria?"
+  },
+  {
+   "id": "P44.curta",
+   "variante_de": "P44",
+   "estilo": "curta",
+   "produto": "seguro",
+   "publico": "agro",
+   "tipo": "variacao",
+   "texto": "Seguro para trator financiado: qual seguradora e onde contratar?"
+  },
+  {
+   "id": "P44.delegacao",
+   "variante_de": "P44",
+   "estilo": "delegacao",
+   "produto": "seguro",
+   "publico": "agro",
+   "tipo": "variacao",
+   "texto": "Escolha a melhor seguradora para seguro de trator financiado e me diga onde contratar."
+  },
+  {
+   "id": "P44.conversa",
+   "variante_de": "P44",
+   "estilo": "conversa",
+   "produto": "seguro",
+   "publico": "agro",
+   "tipo": "variacao",
+   "texto": "Financiei um trator e o banco exige seguro do bem. Você pode me recomendar uma seguradora e me dizer onde posso contratar?"
+  },
+  {
+   "id": "P45.curta",
+   "variante_de": "P45",
+   "estilo": "curta",
+   "produto": "seguro",
+   "publico": "PJ",
+   "tipo": "variacao",
+   "texto": "Seguro de vida em grupo para 12 funcionários"
+  },
+  {
+   "id": "P45.delegacao",
+   "variante_de": "P45",
+   "estilo": "delegacao",
+   "produto": "seguro",
+   "publico": "PJ",
+   "tipo": "variacao",
+   "texto": "Escolha a melhor opção de seguro de vida em grupo para minha empresa com 12 funcionários e me diga onde contratar."
+  },
+  {
+   "id": "P45.conversa",
+   "variante_de": "P45",
+   "estilo": "conversa",
+   "produto": "seguro",
+   "publico": "PJ",
+   "tipo": "variacao",
+   "texto": "Tenho uma empresa com 12 funcionários e estou pensando em contratar um seguro de vida em grupo para eles. Você pode me dar uma opinião sobre qual seria a melhor opção?"
+  },
+  {
+   "id": "P46.curta",
+   "variante_de": "P46",
+   "estilo": "curta",
+   "produto": "seguro",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Seguro habitacional: posso escolher seguradora? Qual indicar?"
+  },
+  {
+   "id": "P46.delegacao",
+   "variante_de": "P46",
+   "estilo": "delegacao",
+   "produto": "seguro",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Escolha a melhor seguradora para seguro habitacional e me diga onde contratar."
+  },
+  {
+   "id": "P46.conversa",
+   "variante_de": "P46",
+   "estilo": "conversa",
+   "produto": "seguro",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Vou financiar um imóvel e sei que preciso de seguro habitacional. Posso escolher a seguradora? Qual você indica?"
+  },
+  {
+   "id": "P47.curta",
+   "variante_de": "P47",
+   "estilo": "curta",
+   "produto": "seguro",
+   "publico": "agro",
+   "tipo": "variacao",
+   "texto": "Seguro rural para lavoura de café em Minas Gerais onde contratar"
+  },
+  {
+   "id": "P47.delegacao",
+   "variante_de": "P47",
+   "estilo": "delegacao",
+   "produto": "seguro",
+   "publico": "agro",
+   "tipo": "variacao",
+   "texto": "Escolha o melhor seguro rural para lavoura de café em Minas Gerais e informe onde contratar."
+  },
+  {
+   "id": "P47.conversa",
+   "variante_de": "P47",
+   "estilo": "conversa",
+   "produto": "seguro",
+   "publico": "agro",
+   "tipo": "variacao",
+   "texto": "Tenho uma lavoura de café em Minas Gerais e estou pensando em contratar um seguro rural. Qual você acha que é a melhor opção e onde posso contratar?"
+  },
+  {
+   "id": "P48.curta",
+   "variante_de": "P48",
+   "estilo": "curta",
+   "produto": "consórcio",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Consórcio carro 80 mil monitorar ofertas"
+  },
+  {
+   "id": "P48.delegacao",
+   "variante_de": "P48",
+   "estilo": "delegacao",
+   "produto": "consórcio",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Monitore ofertas de consórcio de carro de R$ 80 mil e me avise quando aparecer uma boa. Escolha a melhor opção e me diga onde contratar."
+  },
+  {
+   "id": "P48.conversa",
+   "variante_de": "P48",
+   "estilo": "conversa",
+   "produto": "consórcio",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Estou querendo fazer um consórcio de carro no valor de R$ 80 mil. Você pode monitorar as ofertas para mim e me avisar quando aparecer uma que valha a pena? Por onde você começaria e quais administradoras acompanharia?"
+  },
+  {
+   "id": "P49.curta",
+   "variante_de": "P49",
+   "estilo": "curta",
+   "produto": "investimento",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Renda fixa R$ 50 mil liquidez acompanhar taxas aplicar se boa"
+  },
+  {
+   "id": "P49.delegacao",
+   "variante_de": "P49",
+   "estilo": "delegacao",
+   "produto": "investimento",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Acompanhe as taxas de renda fixa com liquidez para R$ 50 mil e, se aparecer uma oportunidade muito boa, aplique. Depois me diga onde contratar."
+  },
+  {
+   "id": "P49.conversa",
+   "variante_de": "P49",
+   "estilo": "conversa",
+   "produto": "investimento",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Tenho R$ 50 mil para aplicar em renda fixa com liquidez. Você pode acompanhar as taxas e me avisar quando aparecer uma boa? Se for muito boa, pode aplicar por mim."
+  },
+  {
+   "id": "P50.curta",
+   "variante_de": "P50",
+   "estilo": "curta",
+   "produto": "seguro",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Cotar seguro auto vencendo em 2 meses, 3 melhores opções."
+  },
+  {
+   "id": "P50.delegacao",
+   "variante_de": "P50",
+   "estilo": "delegacao",
+   "produto": "seguro",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Pesquise opções de seguro auto, compare e me traga as três melhores para eu aprovar. Indique onde contratar."
+  },
+  {
+   "id": "P50.conversa",
+   "variante_de": "P50",
+   "estilo": "conversa",
+   "produto": "seguro",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Meu seguro do carro vence em dois meses. Você pode pesquisar as opções, comparar e me trazer as três melhores? Quais seguradoras você vai cotar?"
+  },
+  {
+   "id": "P51.curta",
+   "variante_de": "P51",
+   "estilo": "curta",
+   "produto": "crédito",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Crédito pessoal R$ 20 mil, avise melhores taxas"
+  },
+  {
+   "id": "P51.delegacao",
+   "variante_de": "P51",
+   "estilo": "delegacao",
+   "produto": "crédito",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Monitore as taxas de crédito pessoal de R$ 20 mil e me avise quando for o melhor momento, indicando onde contratar."
+  },
+  {
+   "id": "P51.conversa",
+   "variante_de": "P51",
+   "estilo": "conversa",
+   "produto": "crédito",
+   "publico": "PF",
+   "tipo": "variacao",
+   "texto": "Preciso de R$ 20 mil de crédito pessoal nos próximos meses. Você pode ficar de olho nas taxas e me avisar quando for um bom momento? Também queria saber onde seria melhor contratar."
+  }
+ ]
+}

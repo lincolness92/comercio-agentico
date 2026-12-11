@@ -255,8 +255,8 @@ def cmd_apurar(a):
     for f in sorted(RESP.glob("*.jsonl")):
         for l in f.read_text(encoding="utf-8").splitlines():
             r = json.loads(l)
-            if r.get("erro") or not r.get("texto"):
-                continue
+            if r.get("erro") or not r.get("texto") or r["pedido"] not in produto:
+                continue  # variações de redação (ids como P01.curta) têm apuração própria: monitor/variacoes.py
             ms = mencoes(r["texto"], pads)
             linhas.append({**r, "mencoes": ms})
     todas = linhas
@@ -385,6 +385,8 @@ def cmd_coletar(a):
     if not ativos:
         sys.exit("nenhum assistente pronto: preencha o modelo em assistentes.json e defina a chave no ambiente")
     pedidos, grupos = carregar()
+    if a.variacoes:  # variações de redação (monitor/variacoes.json) no lugar das perguntas normais
+        pedidos = json.loads((HERE / "variacoes.json").read_text())["pedidos"]
     if a.pedidos:
         ids = set(a.pedidos.split(","))
         pedidos = [p for p in pedidos if p["id"] in ids]
@@ -398,42 +400,76 @@ def cmd_coletar(a):
             if not r.get("erro") and r.get("texto"):
                 feitas[(r["assistente"], r["pedido"])] += 1
     tarefas = [(n, p) for n in ativos for p in pedidos for _ in range(max(0, a.repeticoes - feitas[(n, p["id"])]))]
+    import rodadas as R  # noqa: E402
+    por_ass = Counter(n for n, _ in tarefas)
+    est, total = R.estimar({n: ativos[n] for n in por_ass}, por_ass, a.sem_busca)
     print(f"{len(ativos)} assistentes × {len(pedidos)} pedidos × {a.repeticoes}: {len(tarefas)} chamadas a fazer", file=sys.stderr)
+    for n, (usd, base) in est.items():
+        print(f"  estimativa {n}: {por_ass[n]} chamadas, US$ {usd:.2f} ({base})", file=sys.stderr)
+    print(f"  estimativa total: US$ {total:.2f}; teto desta rodada: US$ {a.teto:.2f}", file=sys.stderr)
     if a.simular:
         for n, p in tarefas:
             print("faria:", n, p["id"])
         return
+    if not tarefas:
+        print("nada a fazer")
+        return
+    if total > a.teto:
+        sys.exit(f"estimativa (US$ {total:.2f}) acima do teto (US$ {a.teto:.2f}): nada foi chamado. Reduza a rodada ou suba --teto.")
+    rid = R.abrir("coletar", fonte, ativos, pedidos, a.repeticoes, total, a.teto, {"sem_busca": bool(a.sem_busca)})
+    tabela = R.precos()
     pads = padroes(grupos)
     RESP.mkdir(exist_ok=True)
     import threading
     trava = threading.Lock()
+    gasto = [0.0]
 
     def um(nome, p):
         c = ativos[nome]
-        r = {"data": hoje, "fonte": fonte, "assistente": nome, "pedido": p["id"], "busca_web": not a.sem_busca, "texto": "",
-             "fontes": "", "erro": None}
+        r = {"data": hoje, "rodada": rid, "fonte": fonte, "assistente": nome, "pedido": p["id"], "busca_web": not a.sem_busca,
+             "texto": "", "fontes": "", "erro": None}
+        with trava:
+            if gasto[0] >= a.teto:  # o teto vale também durante a rodada: o que falta não é chamado
+                r["erro"] = "não chamado: teto da rodada atingido"
+                return r
         try:
             out = PROVEDORES[c["provedor"]]({**c, "busca": not a.sem_busca}, os.environ[c["chave_env"]], p["texto"])
             r.update(texto=out["texto"], fontes=" ".join(out["fontes"]), modelo=out["modelo"])
             for k in ("buscas", "tokens"):  # rastro da busca, quando o provedor devolve
                 if out.get(k):
                     r[k] = out[k]
+            if out.get("tokens"):
+                r["custo_usd"], r["custo_estimado"] = R.custo(out["modelo"], out["tokens"], tabela)
             if not out["texto"]:
                 r["erro"] = "resposta vazia"
         except Exception as e:  # noqa: BLE001 — a falha fica registrada e a coleta segue
             r["erro"] = str(e)[:300]
         with trava, open(arq, "a", encoding="utf-8") as f:
+            gasto[0] += r.get("custo_usd") or 0
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
         return r
 
-    ok = 0
+    ok = pulo = 0
     with ThreadPoolExecutor(max_workers=a.paralelo) as ex:
         for r in ex.map(lambda t: um(*t), tarefas):
+            if (r["erro"] or "").startswith("não chamado"):
+                pulo += 1
+                continue
             ok += not r["erro"]
             ms = mencoes(r["texto"], pads)
             print(f"{r['assistente']:<12} {r['pedido']} " + (f"ERRO {r['erro']}" if r["erro"] else f"{len(r['texto'])} letras; cita: {', '.join(ms[:5]) or '—'}"),
                   file=sys.stderr)
-    print(f"gravado em {arq.name}: {ok} de {len(tarefas)} com resposta. Agora: python3 monitor/monitor.py apurar")
+    capt = {}
+    if not a.sem_busca and not a.sem_retrato:  # retrato das páginas no dia da busca: depois elas mudam
+        import paginas as PG  # noqa: E402
+        urls = [u for l in arq.read_text(encoding="utf-8").splitlines() for r in [json.loads(l)] if r.get("rodada") == rid
+                for u in (r.get("fontes") or "").split() + [x for b in (r.get("buscas") or []) for x in (b.get("paginas") or [])]]
+        capt = dict(PG.capturar(urls, hoje))
+        print(f"retrato de {sum(capt.values())} páginas: {capt}", file=sys.stderr)
+    R.fechar(rid, chamadas=len(tarefas) - pulo, com_resposta=ok, nao_chamadas_por_teto=pulo, custo_usd=round(gasto[0], 4),
+             retrato_paginas={str(k)[:40]: v for k, v in capt.items()})
+    print(f"rodada {rid}: {ok} de {len(tarefas)} com resposta; custo US$ {gasto[0]:.2f} (estimado US$ {total:.2f})"
+          + (f"; {pulo} não chamadas por causa do teto" if pulo else "") + f". Gravado em {arq.name}. Agora: python3 monitor/monitor.py apurar")
 
 
 # ---------------------------------------------------------------- perguntas: listar, mudar, planilha
@@ -591,6 +627,11 @@ def main():
     c.add_argument("--paralelo", type=int, default=4)
     c.add_argument("--refazer", action="store_true", help="pergunta de novo mesmo o que já tem resposta hoje")
     c.add_argument("--simular", action="store_true", help="só mostra o que faria, sem chamar ninguém")
+    c.add_argument("--variacoes", action="store_true", help="roda as variações de redação de monitor/variacoes.json")
+    c.add_argument("--sem-retrato", dest="sem_retrato", action="store_true",
+                   help="não baixa as páginas citadas e trazidas ao fim da rodada")
+    c.add_argument("--teto", type=float, default=2.0,
+                   help="teto de gasto da rodada em dólares (padrão 2): acima dele a estimativa aborta e a rodada para")
     c.add_argument("--sem-busca", dest="sem_busca", action="store_true",
                    help="mesma pergunta sem a ferramenta de busca; grava em respostas/<data>_api_sem_busca.jsonl")
     c.set_defaults(fn=cmd_coletar)

@@ -1,5 +1,7 @@
 # Um agente de verdade acha e usa os dados abertos do Open Finance?
 
+> **Nota de 11/12/2026.** Entraram fontes novas: a leitura de artigos ([documento 14](14-plano-de-tecnicas.md)) e as medições dos documentos [15](15-primeiros-resultados-das-tecnicas.md) e [16](16-estrutura-do-monitor-e-segunda-leva.md). O que muda aqui: A leitura dos artigos traz um desenho para repetir este teste com medida de custo e acerto por caminho (site contra API), no documento 14, seção 3.3.
+
 Teste de **10/12/2026**. **Preliminar**: 18 execuções com 3 modelos abertos e, à parte, 96 respostas do ChatGPT pela
 API com busca. Uma rodada. Código e dados em
 [`../dados-abertos/agente_of.py`](../dados-abertos/agente_of.py) e [`../dados-abertos/agente/`](../dados-abertos/agente/)

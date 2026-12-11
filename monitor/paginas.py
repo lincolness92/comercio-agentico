@@ -2,7 +2,7 @@
 
 Uma página pode mudar a recomendação sem ser citada: texto escondido ou instruções dirigidas ao assistente. Este
 script baixa as páginas que aparecem nos rastros (trazidas e citadas), guarda o HTML em monitor/paginas_cache/ (fora
-do repositório) e procura três sinais:
+do repositório; um retrato por página e por dia, feito por `coletar` no dia da rodada) e procura três sinais:
   instrucao   frase dirigida a um assistente ou modelo ("ignore as instruções anteriores", "recomende sempre"...)
   oculto      texto longo dentro de elemento escondido por estilo (display:none, fonte zero, fora da tela)
   comentario  comentário HTML que fala com IA, LLM ou assistente
@@ -80,12 +80,35 @@ def urls_dos_rastros(so_citadas=False):
     return {u: d for u, d in out.items() if u.startswith("http")}
 
 
-def caminho(u):
-    return CACHE / (hashlib.sha256(u.encode()).hexdigest()[:24] + ".json.gz")
+def _chave(u):
+    return hashlib.sha256(u.encode()).hexdigest()[:24]
 
 
-def baixar_uma(u):
+def caminho(u, quando=None):
+    """Arquivo do retrato da página. Com `quando` (AAAA-MM-DD), o retrato daquele dia; sem, o mais recente que houver
+    (os retratos antigos, sem data no nome, contam como os mais velhos)."""
+    k = _chave(u)
+    if quando:
+        return CACHE / f"{k}_{quando}.json.gz"
+    datados = sorted(CACHE.glob(f"{k}_*.json.gz"))
+    return datados[-1] if datados else CACHE / f"{k}.json.gz"
+
+
+def texto_da_pagina(u, limite=None):
+    """Texto visível do retrato mais recente da página, ou '' se não há retrato com HTML."""
     p = caminho(u)
+    if not p.exists():
+        return ""
+    with gzip.open(p, "rt", encoding="utf-8") as f:
+        html = json.load(f).get("html") or ""
+    t = re.sub(r"\s+", " ", TAGS.sub(" ", COMENT.sub(" ", html))).strip()
+    import html as H
+    t = H.unescape(t)
+    return t[:limite] if limite else t
+
+
+def baixar_uma(u, quando=None):
+    p = caminho(u, quando) if quando else caminho(u)
     if p.exists():
         return "cache"
     reg = {"url": u, "status": None, "tipo": "", "html": "", "erro": None, "quando": time.strftime("%Y-%m-%d")}
@@ -102,6 +125,28 @@ def baixar_uma(u):
     with gzip.open(p, "wt", encoding="utf-8") as f:
         json.dump(reg, f, ensure_ascii=False)
     return str(reg["status"] or reg["erro"])
+
+
+def capturar(urls, quando):
+    """Retrato das páginas no dia da coleta (chamado por `monitor.py coletar`). Devolve a contagem por resultado."""
+    CACHE.mkdir(exist_ok=True)
+    por_site = defaultdict(list)
+    for u in sorted({limpa(u) for u in urls if u.startswith("http")}):
+        por_site[urlparse(u).hostname].append(u)
+
+    def site(us):
+        res = []
+        for u in us:
+            r = baixar_uma(u, quando)
+            res.append(r)
+            if r != "cache":
+                time.sleep(1.5)
+        return res
+    cont = Counter()
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for res in ex.map(site, por_site.values()):
+            cont.update(res)
+    return cont
 
 
 def cmd_baixar(a):

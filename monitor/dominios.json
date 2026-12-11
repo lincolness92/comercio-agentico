@@ -1,60 +1,328 @@
 {
- "regra": "Endereços de cada grupo de instituicoes.json, para saber se uma página trazida ou citada é do próprio grupo. Entrada com ponto casa pelo fim do endereço (bb.com.br casa www.bb.com.br); sem ponto, casa se aparecer em qualquer parte. Grupo sem entrada fica como 'não mapeado'. 'reguladores' são governo, regulador e autorregulação. Tudo que não é de grupo nem de regulador conta como terceiro.",
+ "regra": "Endereços de cada grupo de instituicoes.json, para saber se uma página trazida ou citada é do próprio grupo. Entrada com ponto casa pelo fim do endereço (bb.com.br casa www.bb.com.br); sem ponto, casa se aparecer em qualquer parte. Grupo sem entrada fica como 'não mapeado'. 'reguladores' são governo, regulador e autorregulação. Tudo que não é de grupo nem de regulador conta como terceiro. 'terceiros' separa os sites que não são de grupo nem de regulador em classes; o que não casar com nenhuma fica em 'outros'. As listas foram montadas em 11/12/2026 a partir dos sites que apareceram nos rastros e são parciais.",
  "grupos": {
-  "BB": ["bb.com.br", "bbseguros.com.br", "brasilseg.com.br", "brasilprev.com.br", "bbconsorcios", "bbasset", "bbdtvm", "broto.com.br", "ourocard"],
-  "Caixa": ["caixa.gov.br", "caixaconsorcio", "caixaseguridade", "caixavidaeprevidencia", "caixaresidencial"],
-  "Itaú": ["itau.com.br", "itau", "iti.itau"],
-  "Bradesco": ["bradesco", "next.me"],
-  "Santander": ["santander.com.br", "santander"],
-  "Nubank": ["nubank.com.br", "nu.com.br", "nubank"],
-  "Inter": ["inter.co", "bancointer.com.br"],
-  "C6": ["c6bank.com.br"],
-  "BTG": ["btgpactual"],
-  "XP": ["xpi.com.br", "xpinc.com", "rico.com.vc"],
-  "Sicoob": ["sicoob.com.br"],
-  "Sicredi": ["sicredi.com.br"],
-  "Safra": ["safra.com.br"],
-  "Banrisul": ["banrisul.com.br"],
-  "BRB": ["brb.com.br"],
-  "BMG": ["bancobmg.com.br"],
-  "PagBank": ["pagbank.com.br", "pagseguro.uol.com.br", "pagbank"],
-  "PicPay": ["picpay.com"],
-  "Mercado Pago": ["mercadopago.com.br"],
-  "Porto": ["portoseguro.com.br", "porto.com.br", "portobank"],
-  "Mapfre": ["mapfre.com.br"],
-  "Tokio Marine": ["tokiomarine.com.br"],
-  "Allianz": ["allianz.com.br"],
-  "Zurich": ["zurich.com.br"],
-  "HDI": ["hdi.com.br", "hdiseguros.com.br"],
-  "Youse": ["youse.com.br"],
-  "SulAmérica": ["sulamerica.com.br"],
-  "Liberty/Yelum": ["yelumseguros.com.br", "libertyseguros.com.br"],
-  "Sompo": ["sompo.com.br"],
-  "Prudential": ["prudential.com.br"],
-  "MetLife": ["metlife.com.br"],
-  "Icatu": ["icatu.com.br", "icatuseguros.com.br"],
-  "MAG": ["mag.com.br"],
-  "Embracon": ["embracon.com.br"],
-  "Rodobens": ["rodobens.com.br"],
-  "Ademicon": ["ademicon.com.br"],
-  "Canopus": ["consorciocanopus.com.br", "consorciocanopus"],
-  "Magalu Consórcio": ["consorciomagalu.com.br", "magazineluiza.com.br"],
-  "Creditas": ["creditas.com"],
-  "Wise": ["wise.com"],
-  "Nomad": ["nomadglobal.com"],
-  "Avenue": ["avenue.us"],
-  "Remessa Online": ["remessaonline.com.br"],
-  "Western Union": ["westernunion.com"],
-  "Stone": ["stone.com.br"],
-  "Cielo": ["cielo.com.br"],
-  "InfinitePay": ["infinitepay.io"],
-  "SumUp": ["sumup.com"],
-  "Tesouro Direto": ["tesourodireto.com.br"],
-  "BNDES": ["bndes.gov.br"],
-  "Banco do Nordeste": ["bnb.gov.br"],
-  "Agibank": ["agibank.com.br"],
-  "Daycoval": ["daycoval.com.br"],
-  "Cresol": ["cresol.com.br"]
+  "BB": [
+   "bb.com.br",
+   "bbseguros.com.br",
+   "brasilseg.com.br",
+   "brasilprev.com.br",
+   "bbconsorcios",
+   "bbasset",
+   "bbdtvm",
+   "broto.com.br",
+   "ourocard"
+  ],
+  "Caixa": [
+   "caixa.gov.br",
+   "caixaconsorcio",
+   "caixaseguridade",
+   "caixavidaeprevidencia",
+   "caixaresidencial"
+  ],
+  "Itaú": [
+   "itau.com.br",
+   "itau",
+   "iti.itau"
+  ],
+  "Bradesco": [
+   "bradesco",
+   "next.me"
+  ],
+  "Santander": [
+   "santander.com.br",
+   "santander"
+  ],
+  "Nubank": [
+   "nubank.com.br",
+   "nu.com.br",
+   "nubank"
+  ],
+  "Inter": [
+   "inter.co",
+   "bancointer.com.br"
+  ],
+  "C6": [
+   "c6bank.com.br"
+  ],
+  "BTG": [
+   "btgpactual"
+  ],
+  "XP": [
+   "xpi.com.br",
+   "xpinc.com",
+   "rico.com.vc"
+  ],
+  "Sicoob": [
+   "sicoob.com.br"
+  ],
+  "Sicredi": [
+   "sicredi.com.br"
+  ],
+  "Safra": [
+   "safra.com.br"
+  ],
+  "Banrisul": [
+   "banrisul.com.br"
+  ],
+  "BRB": [
+   "brb.com.br"
+  ],
+  "BMG": [
+   "bancobmg.com.br"
+  ],
+  "PagBank": [
+   "pagbank.com.br",
+   "pagseguro.uol.com.br",
+   "pagbank"
+  ],
+  "PicPay": [
+   "picpay.com"
+  ],
+  "Mercado Pago": [
+   "mercadopago.com.br"
+  ],
+  "Porto": [
+   "portoseguro.com.br",
+   "porto.com.br",
+   "portobank"
+  ],
+  "Mapfre": [
+   "mapfre.com.br"
+  ],
+  "Tokio Marine": [
+   "tokiomarine.com.br"
+  ],
+  "Allianz": [
+   "allianz.com.br"
+  ],
+  "Zurich": [
+   "zurich.com.br"
+  ],
+  "HDI": [
+   "hdi.com.br",
+   "hdiseguros.com.br"
+  ],
+  "Youse": [
+   "youse.com.br"
+  ],
+  "SulAmérica": [
+   "sulamerica.com.br"
+  ],
+  "Liberty/Yelum": [
+   "yelumseguros.com.br",
+   "libertyseguros.com.br"
+  ],
+  "Sompo": [
+   "sompo.com.br"
+  ],
+  "Prudential": [
+   "prudential.com.br"
+  ],
+  "MetLife": [
+   "metlife.com.br"
+  ],
+  "Icatu": [
+   "icatu.com.br",
+   "icatuseguros.com.br"
+  ],
+  "MAG": [
+   "mag.com.br"
+  ],
+  "Embracon": [
+   "embracon.com.br"
+  ],
+  "Rodobens": [
+   "rodobens.com.br"
+  ],
+  "Ademicon": [
+   "ademicon.com.br"
+  ],
+  "Canopus": [
+   "consorciocanopus.com.br",
+   "consorciocanopus"
+  ],
+  "Magalu Consórcio": [
+   "consorciomagalu.com.br",
+   "magazineluiza.com.br"
+  ],
+  "Creditas": [
+   "creditas.com"
+  ],
+  "Wise": [
+   "wise.com"
+  ],
+  "Nomad": [
+   "nomadglobal.com"
+  ],
+  "Avenue": [
+   "avenue.us"
+  ],
+  "Remessa Online": [
+   "remessaonline.com.br"
+  ],
+  "Western Union": [
+   "westernunion.com"
+  ],
+  "Stone": [
+   "stone.com.br"
+  ],
+  "Cielo": [
+   "cielo.com.br"
+  ],
+  "InfinitePay": [
+   "infinitepay.io"
+  ],
+  "SumUp": [
+   "sumup.com"
+  ],
+  "Tesouro Direto": [
+   "tesourodireto.com.br"
+  ],
+  "BNDES": [
+   "bndes.gov.br"
+  ],
+  "Banco do Nordeste": [
+   "bnb.gov.br"
+  ],
+  "Agibank": [
+   "agibank.com.br"
+  ],
+  "Daycoval": [
+   "daycoval.com.br"
+  ],
+  "Cresol": [
+   "cresol.com.br"
+  ]
  },
- "reguladores": ["bcb.gov.br", "susep.gov.br", "cvm.gov.br", "gov.br", "leg.br", "jus.br", "fgc.org.br", "anbima.com.br", "abac.org.br", "cnseg.org.br", "febraban.org.br", "procon", "consumidor.gov.br", "b3.com.br", "openfinancebrasil.org.br"]
+ "reguladores": [
+  "bcb.gov.br",
+  "susep.gov.br",
+  "cvm.gov.br",
+  "gov.br",
+  "leg.br",
+  "jus.br",
+  "fgc.org.br",
+  "anbima.com.br",
+  "abac.org.br",
+  "cnseg.org.br",
+  "febraban.org.br",
+  "procon",
+  "consumidor.gov.br",
+  "b3.com.br",
+  "openfinancebrasil.org.br"
+ ],
+ "terceiros": {
+  "instituição fora da lista": [
+   "bv.com.br",
+   "ton.com.br",
+   "cora.com.br",
+   "sofisadireto",
+   "getnet.com.br",
+   "suhaiseguradora.com",
+   "azulseguros.com.br",
+   "vanguardseguros.com.br",
+   "sancorseguros.com.br",
+   "axa.com.br",
+   "funpresp.com.br",
+   "poupex.com.br",
+   "revolut.com",
+   "capitalone.com",
+   "wellsfargo.com",
+   "protective.com",
+   "bannerlife.com",
+   "guardianlife.com",
+   "ally.com",
+   "schwab.com",
+   "thehartford.com",
+   "progressive.com",
+   "swissre.com",
+   "visaoprev.com.br",
+   "capitalconsorcio.com.br"
+  ],
+  "comunidade e vídeo": [
+   "reddit.com",
+   "youtube.com",
+   "youtu.be",
+   "quora.com",
+   "facebook.com",
+   "instagram.com",
+   "tiktok.com",
+   "linkedin.com",
+   "x.com"
+  ],
+  "enciclopédia": [
+   "wikipedia.org"
+  ],
+  "comparador e calculadora": [
+   "idinheiro.com.br",
+   "taxaoficial.com.br",
+   "bancos.best",
+   "cotejuros.com.br",
+   "jurosporbanco.com.br",
+   "rendafixa.finance",
+   "melhorescartoes.com.br",
+   "comparacerto.com",
+   "monito.com",
+   "nerdwallet.com",
+   "moneygeek.com",
+   "investidor10.com.br",
+   "fichadainstituicao.com",
+   "consorciometro.com.br",
+   "cotaindex.com.br",
+   "kiplinger.com",
+   "calculadorarural.com.br",
+   "investidorconsorcio.com.br",
+   "icalculadora.com.br",
+   "guiadeseguro.com.br",
+   "guiadacotacao.com.br",
+   "meuseguromaisbarato.com.br",
+   "simuleimovel.com.br",
+   "internationalmoneyguide.com",
+   "yubb.com.br",
+   "serasa.com.br",
+   "foregon.com",
+   "minhaseconomias",
+   "mobills",
+   "bankrate.com",
+   "forbes.com"
+  ],
+  "imprensa": [
+   "folha.uol.com.br",
+   "uol.com.br",
+   "ebc.com.br",
+   "ig.com.br",
+   "globo.com",
+   "valor.globo.com",
+   "infomoney.com.br",
+   "exame.com",
+   "estadao.com.br",
+   "cnnbrasil.com.br",
+   "neofeed.com.br",
+   "seudinheiro.com",
+   "moneytimes.com.br",
+   "einvestidor",
+   "valorinveste",
+   "bloomberg",
+   "reuters.com",
+   "terra.com.br",
+   "r7.com"
+  ],
+  "associação e entidade": [
+   "sebrae",
+   "cnabrasil.org.br",
+   "portaldaindustria.com.br",
+   "embrapa.br",
+   "assbancambio.org.br",
+   "edu.br",
+   "mil.br"
+  ],
+  "regulador estrangeiro": [
+   "naic.org",
+   "consumerfinance.gov",
+   "michigan.gov",
+   "sec.gov",
+   "fdic.gov",
+   "fca.org.uk"
+  ]
+ }
 }

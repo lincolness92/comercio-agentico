@@ -3,6 +3,8 @@
 Seleção de um conjunto de 36 perguntas. Cada resposta traz os números, a fonte e a confiança.
 
 > **Nota de 10/12/2026.** Revisão e atualização em [`09-revisao-e-atualizacao-2026-12-10.md`](09-revisao-e-atualizacao-2026-12-10.md). Os números soltos no texto (11, 11b, 11c, 12, 14, 16) são do estudo de origem: 11 = `01`, 11b = `02`, 11c = `03`, 12 = `04`, 16 = `05`, 14 = `06` (só PT-1 e PT-4). Já 07, 08, 09 e 13, quando citados como fonte, são arquivos do estudo de origem que não vieram para cá; não são os `07` e `08` desta pasta. Os caminhos `bb/...` em **secoes** e `fontes/citacoes_video.md` também são do estudo de origem.
+>
+> **Nota de 11/12/2026.** Entraram fontes novas: a leitura de artigos ([documento 14](14-plano-de-tecnicas.md)) e as medições dos documentos [15](15-primeiros-resultados-das-tecnicas.md) e [16](16-estrutura-do-monitor-e-segunda-leva.md). O que muda aqui: As contagens do placar citadas nas respostas são da data em que foram escritas; a contagem atual está no cabeçalho de `monitor/out/relatorio.md`. O que mudou no conteúdo das respostas está nos documentos 14 a 16.
 
 ## Q08. Como o BB está em relação ao uso de tecnologia de fronteira nos mercados em que atua?
 

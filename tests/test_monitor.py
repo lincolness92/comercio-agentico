@@ -60,7 +60,32 @@ class Provedores(unittest.TestCase):
         self.assertEqual(out["buscas"], [{"tipo": "search", "consultas": ["a", "b"], "url": None, "paginas": ["https://z.example"]}])
         self.fake({"candidates": [{"content": {"parts": [{"text": "A"}, {"text": "B"}]},
                                    "groundingMetadata": {"groundingChunks": [{"web": {"uri": "https://d.example"}}]}}]})
-        self.assertEqual(P.gemini({"modelo": "g"}, "k", "p"), {"texto": "AB", "fontes": ["https://d.example"], "modelo": "g"})
+        g = P.gemini({"modelo": "g"}, "k", "p")
+        self.assertEqual((g["texto"], g["fontes"], g["modelo"], g["buscas"]), ("AB", ["https://d.example"], "g", []))
+        self.assertIn("google_search", self.calls[-1][1]["tools"][0])
+        self.fake({"usageMetadata": {"promptTokenCount": 7, "candidatesTokenCount": 3}, "candidates": [{"content": {"parts": [{"text": "A"}]},
+                   "groundingMetadata": {"webSearchQueries": ["q1"], "groundingChunks": [{"web": {"uri": "https://d.example"}}]}}]})
+        g = P.gemini({"modelo": "g"}, "k", "p")
+        self.assertEqual(g["buscas"], [{"tipo": "search", "consultas": ["q1"], "url": None, "paginas": ["https://d.example"]}])
+        self.assertEqual(g["tokens"], {"entrada": 7, "saida": 3, "buscas": 1})
+
+    def test_sem_busca_e_localizacao(self):
+        self.fake({"model": "m", "usage": {"input_tokens": 5, "output_tokens": 9}, "output": [{"type": "message", "content": [{"type": "output_text", "text": "Oi"}]}]})
+        out = P.openai({"modelo": "m", "busca": False, "pais": "BR"}, "k", "p")
+        self.assertNotIn("tools", self.calls[-1][1])
+        self.assertEqual(out["tokens"], {"entrada": 5, "saida": 9, "buscas": 0})
+        self.fake({"model": "m", "output": []})
+        P.openai({"modelo": "m", "pais": "BR", "fuso": "America/Sao_Paulo"}, "k", "p")
+        self.assertEqual(self.calls[-1][1]["tools"][0]["user_location"], {"type": "approximate", "country": "BR", "timezone": "America/Sao_Paulo"})
+        self.fake({"stop_reason": "end_turn", "usage": {"input_tokens": 4, "output_tokens": 2}, "content": [{"type": "text", "text": "x"}]})
+        out = P.anthropic({"busca": False}, "k", "p")
+        self.assertNotIn("tools", self.calls[-1][1])
+        self.assertEqual(out["tokens"], {"entrada": 4, "saida": 2, "buscas": 0})
+        self.fake({"candidates": [{"content": {"parts": [{"text": "A"}]}}]})
+        P.gemini({"modelo": "g", "busca": False}, "k", "p")
+        self.assertNotIn("tools", self.calls[-1][1])
+
+    def test_chat(self):
         self.fake({"model": "s", "choices": [{"message": {"content": "C"}}], "citations": ["https://e.example"]})
         out = P.chat({"modelo": "s", "base_url": "https://x.example/", "extra": {"k": 1}}, "k", "p")
         self.assertEqual((out["texto"], out["fontes"]), ("C", ["https://e.example"]))

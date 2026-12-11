@@ -10,6 +10,19 @@ A indústria constrói os próprios agentes (as **chaves**). A tese é construir
 e contratado pela IA que o cliente já usa (ChatGPT, Claude, Gemini e outros). Quem não está legível para o
 assistente não entra na resposta. Detalhe em [`docs/01`](docs/01-banco-encontravel-por-agentes.md).
 
+### O que a medição e a leitura de 11/12/2026 mostraram
+
+A tese continua de pé, com seis qualificações (documentos [14](docs/14-plano-de-tecnicas.md), [15](docs/15-primeiros-resultados-das-tecnicas.md) e [16](docs/16-estrutura-do-monitor-e-segunda-leva.md)):
+
+- **A marca vem do treino.** No ChatGPT, a mesma pergunta com a busca ligada e desligada dá a mesma lista de marcas (BB em 33% e 34% das respostas, 48 perguntas). A busca serve para conferir e citar.
+- **Para ser citada, a página tem de responder à pergunta.** As páginas citadas respondem direto à pergunta três vezes mais que as trazidas e não citadas, e têm mais formato de pergunta e resposta. As do BB quase não têm.
+- **Com preço comparável na frente, o agente escolhe o preço.** Em bancada com modelos abertos e preços fictícios, o melhor preço foi escolhido em 99% a 100% dos ensaios, mesmo com 0,5% de diferença. Marca e posição só decidem o empate.
+- **llms.txt e dados estruturados não têm efeito demonstrado sobre citação.** 13 de 52 sites de instituições já publicam llms.txt; o BB não. Dado estruturado continua sendo a entrada do agente que lê por API ou protocolo.
+- **Nenhum protocolo de comércio agêntico cobre produto financeiro** (cotação, cadastro, adequação, contrato), e dois dos mais citados estão sem commits há meses.
+- **A margem de erro é larga.** Com cerca de 50 perguntas, diferença menor que uns 12 pontos não se distingue do acaso.
+
+Os apps de consumo não podem ser operados por robô (termos de uso); a conferência no app é feita à mão, numa subamostra.
+
 ## O que tem aqui
 
 | Pasta ou arquivo | O que é |
@@ -29,7 +42,8 @@ assistente não entra na resposta. Detalhe em [`docs/01`](docs/01-banco-encontra
 | [`docs/13-hipoteses.md`](docs/13-hipoteses.md) | Oito hipóteses de trabalho, com a evidência de hoje e como testar cada uma |
 | [`docs/14-plano-de-tecnicas.md`](docs/14-plano-de-tecnicas.md) | Plano de técnicas a partir da leitura dos artigos: o que funciona em GEO, medição, bancadas de comércio agêntico e como medir os apps. Leituras completas em `docs/leituras/` |
 | [`docs/15-primeiros-resultados-das-tecnicas.md`](docs/15-primeiros-resultados-das-tecnicas.md) | Primeiros resultados: busca ligada contra desligada, intervalos, funil, robots.txt e llms.txt, e a bancada de escolha entre ofertas |
-| [`apresentacao/`](apresentacao/) | Apresentação de 16 slides (`.pptx` e `.pdf`) e o roteiro com o texto e a fonte de cada slide |
+| [`docs/16-estrutura-do-monitor-e-segunda-leva.md`](docs/16-estrutura-do-monitor-e-segunda-leva.md) | Registro de rodada, orçamento e histórico; páginas citadas contra não citadas; terceiros; verificação das afirmações; preço quase igual; variações de redação; painel humano |
+| [`apresentacao/`](apresentacao/) | Apresentação de 22 slides (`.pptx` e `.pdf`) e o roteiro com o texto e a fonte de cada slide |
 | [`monitor/`](monitor/) | Monitor de recomendação por IA: 51 perguntas de cliente feitas a assistentes, e a contagem de quem eles citam e recomendam. Placar em [`monitor/out/relatorio.md`](monitor/out/relatorio.md) |
 | [`dados-abertos/`](dados-abertos/) | Script e tabelas do teste das APIs de dados abertos do Open Finance |
 | [`tests/`](tests/) | Testes sem rede dos comandos do monitor |
@@ -73,16 +87,18 @@ Grok. Cada um precisa da chave no ambiente e do nome do modelo no arquivo. O Cla
 outros vêm em branco, para você pôr o modelo que o app do provedor usa hoje. Cada chamada tem custo, cobrado pelo
 provedor.
 
-Três fontes de resposta, do mais barato ao mais fiel:
+Quatro fontes de resposta, do mais barato ao mais fiel:
 
 | Fonte | Como | O que é |
 |---|---|---|
 | `api` | `monitor.py rodar` | Modelos abertos, sem busca na web. Barato, serve de linha de base |
 | `api_web` | `monitor.py coletar` | O modelo do provedor, com busca. Perto do app, mas sem as instruções, a memória e a personalização dele |
+| `api_sem_busca` | `monitor.py coletar --sem-busca` | O mesmo modelo do provedor sem a ferramenta de busca: o que vem só do treino |
 | `app` | página `monitor/coleta.html` + `monitor.py importar` | Resposta copiada do app. É o que o cliente vê, e dá trabalho |
 
-Use a página só para uma amostra de conferência: se `api_web` e `app` derem resultados parecidos nas mesmas perguntas,
-a coleta automática basta. `python3 monitor/monitor.py pagina` remonta a página depois de mudar as perguntas.
+Use a página para um painel pequeno de calibração (`python3 monitor/calibracao.py amostra` escolhe 18 perguntas e
+gera o roteiro), digitado por uma pessoa: os termos de uso dos três apps proíbem coleta automática na interface. A
+leitura dos artigos indica que API e app coincidem mais nas marcas que nas fontes; `calibracao.py comparar` mede isso. `python3 monitor/monitor.py pagina` remonta a página depois de mudar as perguntas.
 
 **Dados abertos do Open Finance:**
 
@@ -116,17 +132,28 @@ python3 dados-abertos/robots_ia.py                              # robots.txt por
 python3 bancada/escolha.py rodar --ensaios 240 && python3 bancada/escolha.py apurar   # escolha entre ofertas (preços fictícios)
 ```
 
-O que cada um mede e por quê está em `docs/14-plano-de-tecnicas.md`; os primeiros resultados, em `docs/15`.
+```
+python3 monitor/monitor.py coletar --teto 5                     # toda rodada tem estimativa, teto de gasto e registro (rodadas.jsonl)
+python3 monitor/historico.py                                    # série por rodada, com aviso de mudança além do acaso
+python3 monitor/verificar.py nao-citadas                        # páginas citadas contra trazidas e não citadas (modelo juiz)
+python3 monitor/verificar.py afirmacoes                         # a página citada sustenta o que foi dito? (triagem)
+python3 monitor/variacoes.py gerar                              # três redações de cada pergunta; rodar com coletar --variacoes
+python3 monitor/calibracao.py amostra                           # subamostra e roteiro do painel humano dos apps
+python3 bancada/escolha.py rodar --quase                        # ofertas com preço quase igual
+```
+
+O que cada um mede e por quê está em `docs/14-plano-de-tecnicas.md`; os resultados, em `docs/15` e `docs/16`.
 
 ## Limites
 
 - Os documentos citam arquivos do estudo de origem (por exemplo `07-plano-v1.md`). Onde o arquivo não veio para cá,
   o texto diz "estudo de origem, não incluído aqui".
-- O placar do monitor tem 195 respostas: 117 de 3 modelos abertos sem busca (02/12/2026) e 78 do ChatGPT pela API
-  com busca, em dois modelos (10/12/2026). É pouco e não é o app.
+- O placar do monitor (apurado em 11/12/2026, sem as perguntas que citam o BB) junta três modelos abertos sem busca,
+  o ChatGPT pela API com busca em dois modelos e o ChatGPT sem a ferramenta de busca; a contagem atual está no
+  cabeçalho de `monitor/out/relatorio.md`. É pouco e não é o app.
 - A coleta automática (`coletar`) rodou de verdade só na OpenAI. Claude, Gemini, Perplexity e Grok foram testados
   apenas com respostas simuladas, e o formato pode pedir ajuste na primeira execução.
-- O ChatGPT foi coletado em duas rodadas no mesmo dia. O total quase não muda entre elas; o resultado por produto
+- O ChatGPT foi coletado com busca em duas rodadas em 10/12/2026 e sem busca em três repetições em 11/12/2026. O total quase não muda entre elas; o resultado por produto
   muda, então uma rodada só não sustenta conclusão por produto (documento 11).
 - O teste dos dados abertos é uma foto de 01 e 02/12/2026.
 - A apresentação (slide 8) e o documento 04 §4 dizem o que um agente *encontraria* nos dados baixados por script.

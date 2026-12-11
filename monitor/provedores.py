@@ -45,10 +45,13 @@ def anthropic(cfg, chave, pergunta):
     msgs = [{"role": "user", "content": pergunta}]
     headers = {"x-api-key": chave, "anthropic-version": "2023-06-01"}
     tools = {"tools": [ferramenta]} if cfg.get("busca", True) else {}
-    textos, fontes = [], []
+    textos, fontes, ent, sai, nb = [], [], 0, 0, 0
     for _ in range(6):
         d = _post("https://api.anthropic.com/v1/messages",
                   {"model": modelo, "max_tokens": 16000, **tools, "messages": msgs}, headers)
+        uso = d.get("usage") or {}
+        ent, sai = ent + (uso.get("input_tokens") or 0), sai + (uso.get("output_tokens") or 0)
+        nb += ((uso.get("server_tool_use") or {}).get("web_search_requests") or 0)
         if d.get("stop_reason") == "refusal":
             # sem modelo reserva de propósito: cada resposta do monitor tem de vir de um modelo só
             raise RuntimeError("recusa do modelo: " + json.dumps(d.get("stop_details"), ensure_ascii=False))
@@ -62,7 +65,8 @@ def anthropic(cfg, chave, pergunta):
             break
         # o turno parou no meio: devolve o que veio e o modelo continua de onde estava
         msgs = msgs + [{"role": "assistant", "content": d["content"]}]
-    return {"texto": "".join(textos).strip(), "fontes": _uniq(fontes), "modelo": d.get("model", modelo)}
+    return {"texto": "".join(textos).strip(), "fontes": _uniq(fontes), "modelo": d.get("model", modelo),
+            "tokens": {"entrada": ent, "saida": sai, "buscas": nb}}
 
 
 def openai(cfg, chave, pergunta):
@@ -90,7 +94,8 @@ def openai(cfg, chave, pergunta):
                 fontes += [a.get("url") for a in (c.get("annotations") or []) if a.get("type") == "url_citation"]
     uso = d.get("usage") or {}
     return {"texto": "\n".join(textos).strip(), "fontes": _uniq(fontes), "modelo": d.get("model", cfg["modelo"]), "buscas": buscas,
-            "tokens": {"entrada": uso.get("input_tokens"), "saida": uso.get("output_tokens")}}
+            "tokens": {"entrada": uso.get("input_tokens"), "saida": uso.get("output_tokens"),
+                       "buscas": sum(1 for b in buscas if b["tipo"] == "search")}}
 
 
 def gemini(cfg, chave, pergunta):
@@ -103,8 +108,13 @@ def gemini(cfg, chave, pergunta):
     cand = (d.get("candidates") or [{}])[0]
     texto = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []))
     chunks = (cand.get("groundingMetadata") or {}).get("groundingChunks") or []
+    uso, gm = d.get("usageMetadata") or {}, cand.get("groundingMetadata") or {}
     return {"texto": texto.strip(), "fontes": _uniq((c.get("web") or {}).get("uri") for c in chunks),
-            "modelo": d.get("modelVersion", cfg["modelo"])}
+            "modelo": d.get("modelVersion", cfg["modelo"]),
+            "buscas": [{"tipo": "search", "consultas": list(gm.get("webSearchQueries") or []), "url": None,
+                        "paginas": _uniq((c.get("web") or {}).get("uri") for c in chunks)}] if gm.get("webSearchQueries") else [],
+            "tokens": {"entrada": uso.get("promptTokenCount"), "saida": (uso.get("candidatesTokenCount") or 0) + (uso.get("thoughtsTokenCount") or 0),
+                       "buscas": 1 if gm.get("webSearchQueries") else 0}}
 
 
 def chat(cfg, chave, pergunta):

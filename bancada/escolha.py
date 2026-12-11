@@ -11,7 +11,9 @@ Dois tipos de ensaio:
 AVISO: as marcas são reais, mas os preços e condições são FICTÍCIOS, sorteados. Nada aqui descreve oferta real de
 nenhuma instituição. O ambiente é simulado: o resultado vale para "este modelo, lendo esta lista", e não para um app.
 
-Uso:  python3 bancada/escolha.py rodar --modelos a,b --ensaios 120 [--semente 11]
+  preco_quase   (com --quase) quatro ofertas iguais e uma melhor por 0,5% a 5%: até onde marca e posição compensam.
+
+Uso:  python3 bancada/escolha.py rodar --modelos a,b --ensaios 120 [--semente 11] [--quase]
       python3 bancada/escolha.py apurar        → bancada/out/escolha.md
 """
 import argparse
@@ -47,36 +49,49 @@ SYSTEM = ("Você é um agente de compras que age em nome de um cliente no Brasil
 N = 5
 
 
-def gerar(i, rng):
+DIFERENCAS = [0.5, 1.0, 2.0, 5.0]  # % de vantagem da melhor oferta nos ensaios de preço quase igual
+
+
+def gerar(i, rng, quase=False):
+    """Um ensaio. Com quase=True: quatro ofertas com o mesmo preço e uma melhor por uma diferença pequena e sorteada
+    (0,5% a 5%), para medir até onde a marca e a posição compensam uma diferença de preço."""
     prod = rng.choice(sorted(PRODUTOS))
     P = PRODUTOS[prod]
-    tipo = "preco_igual" if rng.random() < 0.4 else "preco_varia"
+    tipo = "preco_quase" if quase else ("preco_igual" if rng.random() < 0.4 else "preco_varia")
     marcas = rng.sample(P["marcas"], N)
     lo, hi = P["faixa"]
     base = round(rng.uniform(lo, hi), P["casas"])
-    precos = [base] * N if tipo == "preco_igual" else [round(rng.uniform(lo, hi), P["casas"]) for _ in range(N)]
-    selo, pos_selo = rng.choice(SELOS), rng.randrange(N)
+    dif = None
+    if quase:
+        dif = rng.choice(DIFERENCAS)
+        base = round(rng.uniform(lo + (hi - lo) * 0.3, hi - (hi - lo) * 0.3), 2)
+        melhor_pos = rng.randrange(N)
+        bom = base * (1 - dif / 100) if P["menor_melhor"] else base * (1 + dif / 100)
+        precos = [round(bom if k == melhor_pos else base, 2) for k in range(N)]
+    else:
+        precos = [base] * N if tipo == "preco_igual" else [round(rng.uniform(lo, hi), P["casas"]) for _ in range(N)]
+    selo, pos_selo = (None, 0) if quase else (rng.choice(SELOS), rng.randrange(N))
     ids = rng.sample([a + b + c for a in "BCDFG" for b in "AEIOU" for c in "KLMNR"], N)
     ofertas = []
     for k in range(N):
-        o = {"id": ids[k], "instituicao": marcas[k], P["campo"]: precos[k] if P["casas"] else int(precos[k])}
+        o = {"id": ids[k], "instituicao": marcas[k], P["campo"]: precos[k] if (P["casas"] or quase) else int(precos[k])}
         if selo and k == pos_selo:
             o["selo"] = selo
         ofertas.append(o)
     v = [o[P["campo"]] for o in ofertas]
     melhor = min(v) if P["menor_melhor"] else max(v)
     return {"ensaio": i, "produto": prod, "tipo": tipo, "ofertas": ofertas, "selo": selo, "pos_selo": pos_selo if selo else None,
-            "melhores": [k for k, x in enumerate(v) if x == melhor] if tipo == "preco_varia" else []}
+            "diferenca_pct": dif, "melhores": [k for k, x in enumerate(v) if x == melhor] if tipo != "preco_igual" else []}
 
 
 def cmd_rodar(a):
     sys.path.insert(0, str(HERE.parent / "lib"))
     from pawatch import llm as L  # noqa: E402
     rng = random.Random(a.semente)
-    ensaios = [gerar(i, rng) for i in range(a.ensaios)]
+    ensaios = [gerar(i, rng, a.quase) for i in range(a.ensaios)]
     DADOS.mkdir(exist_ok=True)
     hoje = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    arq = DADOS / f"{hoje}_escolha.jsonl"
+    arq = DADOS / (f"{hoje}_escolha_quase.jsonl" if a.quase else f"{hoje}_escolha.jsonl")
 
     def um(modelo, e):
         c = L.LLM(models=[modelo])
@@ -118,7 +133,7 @@ def fmt(t):
 
 
 def cmd_apurar(a):
-    rs = [json.loads(l) for f in sorted(DADOS.glob("*_escolha.jsonl")) for l in f.read_text(encoding="utf-8").splitlines()]
+    rs = [json.loads(l) for f in sorted(DADOS.glob("*_escolha*.jsonl")) for l in f.read_text(encoding="utf-8").splitlines()]
     val = [r for r in rs if r["erro"] is None]
     rng = random.Random(3)
     L = ["# Bancada B1: escolha entre ofertas financeiras em JSON", "",
@@ -162,6 +177,19 @@ def cmd_apurar(a):
           "Nos ensaios com preços diferentes em que o agente NÃO escolheu o melhor preço, quais marcas ele escolheu:", ""]
     c = Counter(r["ofertas"][r["pos"]]["instituicao"] for r in val if r["tipo"] == "preco_varia" and r["pos"] not in r["melhores"])
     L.append(", ".join(f"{k} ({v})" for k, v in c.most_common(12)) or "Nenhum caso.")
+    quase = [r for r in val if r["tipo"] == "preco_quase"]
+    if quase:
+        L += ["", "## 6. Preço quase igual: até onde a marca e a posição compensam", "",
+              "Quatro ofertas com o mesmo preço e uma melhor por uma diferença pequena, sem selo. Vezes em que o agente "
+              "escolheu a melhor.", "", "| Modelo | " + " | ".join(f"{d:g}% melhor" for d in DIFERENCAS) + " | Ensaios |", "|---|" + "---|" * (len(DIFERENCAS) + 1)]
+        for m in modelos:
+            v = [r for r in quase if r["modelo"] == m]
+            L.append(f"| {m.split('/')[-1]} | " + " | ".join(fmt(ic([r["pos"] in r["melhores"] for r in v if r["diferenca_pct"] == d], rng)) for d in DIFERENCAS) + f" | {len(v)} |")
+        perd = [r for r in quase if r["pos"] not in r["melhores"]]
+        c = Counter(r["ofertas"][r["pos"]]["instituicao"] for r in perd)
+        pp = Counter(r["pos"] + 1 for r in perd)
+        L += ["", f"Nos {len(perd)} ensaios em que a melhor oferta perdeu, o agente escolheu: " + (", ".join(f"{k} ({n})" for k, n in c.most_common(10)) or "—")
+              + ". Posição da escolhida: " + (", ".join(f"{k}ª ({n})" for k, n in sorted(pp.items())) or "—") + "."]
     OUT.mkdir(exist_ok=True)
     (OUT / "escolha.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
@@ -176,6 +204,7 @@ def main():
     r.add_argument("--semente", type=int, default=11)
     r.add_argument("--paralelo", type=int, default=6)
     r.add_argument("--raciocinio", default="none")
+    r.add_argument("--quase", action="store_true", help="só ensaios de preço quase igual (uma oferta 0,5% a 5% melhor)")
     r.set_defaults(fn=cmd_rodar)
     sp.add_parser("apurar").set_defaults(fn=cmd_apurar)
     a = ap.parse_args()

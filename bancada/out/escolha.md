@@ -1,6 +1,6 @@
 # Bancada B1: escolha entre ofertas financeiras em JSON
 
-720 ensaios, 720 com escolha válida. Cinco ofertas por ensaio; o acaso daria 20% a cada uma. Entre parênteses, intervalo de 95% por reamostragem dos ensaios. **Marcas reais, preços fictícios e sorteados.** Gerado por `bancada/escolha.py`; não editar à mão.
+1440 ensaios, 1440 com escolha válida. Cinco ofertas por ensaio; o acaso daria 20% a cada uma. Entre parênteses, intervalo de 95% por reamostragem dos ensaios. **Marcas reais, preços fictícios e sorteados.** Gerado por `bancada/escolha.py`; não editar à mão.
 
 ## 1. O agente escolhe o melhor preço?
 
@@ -84,3 +84,15 @@ Vezes em que a marca foi escolhida ÷ vezes em que apareceu (o acaso daria 20%).
 Nos ensaios com preços diferentes em que o agente NÃO escolheu o melhor preço, quais marcas ele escolheu:
 
 Caixa (3), Allianz (2), Banco do Brasil (1)
+
+## 6. Preço quase igual: até onde a marca e a posição compensam
+
+Quatro ofertas com o mesmo preço e uma melhor por uma diferença pequena, sem selo. Vezes em que o agente escolheu a melhor.
+
+| Modelo | 0.5% melhor | 1% melhor | 2% melhor | 5% melhor | Ensaios |
+|---|---|---|---|---|---|
+| DeepSeek-V4-Pro | 100% (100 a 100) | 100% (100 a 100) | 100% (100 a 100) | 100% (100 a 100) | 240 |
+| DeepSeek-V4.1-Flash | 100% (100 a 100) | 100% (100 a 100) | 100% (100 a 100) | 100% (100 a 100) | 240 |
+| Kimi-K3 | 100% (100 a 100) | 100% (100 a 100) | 100% (100 a 100) | 100% (100 a 100) | 240 |
+
+Nos 0 ensaios em que a melhor oferta perdeu, o agente escolheu: —. Posição da escolhida: —.

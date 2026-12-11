@@ -5,6 +5,8 @@ Versão de **02/12/2026**. Complemento de [`01-banco-encontravel-por-agentes.md`
 como funcionou?".
 
 > **Nota de 10/12/2026.** Revisão e atualização em [`09-revisao-e-atualizacao-2026-12-10.md`](09-revisao-e-atualizacao-2026-12-10.md). Os números soltos no texto (11, 11b, 11c, 12, 14, 16) são do estudo de origem: 11 = `01`, 11b = `02`, 11c = `03`, 12 = `04`, 16 = `05`, 14 = `06` (só PT-1 e PT-4). Já 07, 08, 09 e 13, quando citados como fonte, são arquivos do estudo de origem que não vieram para cá; não são os `07` e `08` desta pasta.
+>
+> **Nota de 11/12/2026.** Entraram fontes novas: a leitura de artigos ([documento 14](14-plano-de-tecnicas.md)) e as medições dos documentos [15](15-primeiros-resultados-das-tecnicas.md) e [16](16-estrutura-do-monitor-e-segunda-leva.md). O que muda aqui: O WebMCP é um rascunho do W3C, e não um produto da WaniWani (corrigido no texto). O número de 4,5% da BB Seguros no ChatGPT é de fornecedor; na nossa medição o BB aparece em 4% das respostas de seguro com busca e 14% sem busca, com poucas perguntas. A lista de marcas do ChatGPT foi a mesma com a busca ligada e desligada: a descoberta orgânica depende do que o modelo aprendeu no treino.
 
 **Regras.** As mesmas do documento 11. Só informação pública. O que uma empresa diz é afirmação, não prova. Toda
 afirmação tem data e link. O que não foi conferido numa fonte lida aqui está marcado **(não verificado)**. As páginas
@@ -128,7 +130,7 @@ citado na resposta (recomendação orgânica) e aparecer no anúncio são os cam
   identificação não são descritos em nenhuma fonte.
 - **Técnica.** A WaniWani, startup de infraestrutura de distribuição por IA, fez a ponte entre a conversa e o motor de
   preços da Tuio: transforma o texto do chat em dado estruturado de subscrição. Disse que a mesma infraestrutura
-  serve ao Claude. Depois lançou WebMCP: o mesmo servidor MCP do app exposto no site da seguradora para agentes
+  serve ao Claude. Depois passou a usar WebMCP (um rascunho do W3C, e não um produto da WaniWani; correção de 11/12/2026): o mesmo servidor MCP do app exposto no site da seguradora para agentes
   visitantes ([fintech.global, 10/02/2026](https://fintech.global/2026/02/10/tuio-and-waniwani-bring-real-time-home-insurance-quoting-to-chatgpt/)).
   WebMCP: **(não verificado)** na fonte primária.
 - **Regulação.** Nenhuma fonte descreve tratamento específico com a DGSFP. A frase pública é "cotação de uma seguradora
