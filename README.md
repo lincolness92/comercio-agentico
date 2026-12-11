@@ -43,7 +43,7 @@ Os apps de consumo não podem ser operados por robô (termos de uso); a conferê
 | [`docs/14-plano-de-tecnicas.md`](docs/14-plano-de-tecnicas.md) | Plano de técnicas a partir da leitura dos artigos: o que funciona em GEO, medição, bancadas de comércio agêntico e como medir os apps. Leituras completas em `docs/leituras/` |
 | [`docs/15-primeiros-resultados-das-tecnicas.md`](docs/15-primeiros-resultados-das-tecnicas.md) | Primeiros resultados: busca ligada contra desligada, intervalos, funil, robots.txt e llms.txt, e a bancada de escolha entre ofertas |
 | [`docs/16-estrutura-do-monitor-e-segunda-leva.md`](docs/16-estrutura-do-monitor-e-segunda-leva.md) | Registro de rodada, orçamento e histórico; páginas citadas contra não citadas; terceiros; verificação das afirmações; preço quase igual; variações de redação; painel humano |
-| [`apresentacao/`](apresentacao/) | Apresentação de 22 slides (`.pptx` e `.pdf`) e o roteiro com o texto e a fonte de cada slide |
+| [`apresentacao/`](apresentacao/) | Apresentação de 25 slides (`.pptx` e `.pdf`) e o roteiro com o texto e a fonte de cada slide |
 | [`monitor/`](monitor/) | Monitor de recomendação por IA: 51 perguntas de cliente feitas a assistentes, e a contagem de quem eles citam e recomendam. Placar em [`monitor/out/relatorio.md`](monitor/out/relatorio.md) |
 | [`dados-abertos/`](dados-abertos/) | Script e tabelas do teste das APIs de dados abertos do Open Finance |
 | [`tests/`](tests/) | Testes sem rede dos comandos do monitor |
