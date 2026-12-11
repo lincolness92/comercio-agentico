@@ -27,6 +27,7 @@ assistente não entra na resposta. Detalhe em [`docs/01`](docs/01-banco-encontra
 | [`docs/11-como-o-chatgpt-buscou.md`](docs/11-como-o-chatgpt-buscou.md) | Os rastros de busca do ChatGPT em 96 respostas: que consultas fez, que sites pediu, o que citou. Ele escolhe as marcas antes de buscar; o BB está na lista dele para consórcio e crédito, e fora para seguro e investimento |
 | [`docs/12-seguro-e-rastreadores.md`](docs/12-seguro-e-rastreadores.md) | Primeira checagem de por que o BB some no seguro: não é bloqueio de robôs no Common Crawl; é pouco texto, marca repartida e, no seguro de carro, o BB não é a seguradora |
 | [`docs/13-hipoteses.md`](docs/13-hipoteses.md) | Oito hipóteses de trabalho, com a evidência de hoje e como testar cada uma |
+| [`docs/14-plano-de-tecnicas.md`](docs/14-plano-de-tecnicas.md) | Plano de técnicas a partir da leitura dos artigos: o que funciona em GEO, medição, bancadas de comércio agêntico e como medir os apps. Leituras completas em `docs/leituras/` |
 | [`apresentacao/`](apresentacao/) | Apresentação de 16 slides (`.pptx` e `.pdf`) e o roteiro com o texto e a fonte de cada slide |
 | [`monitor/`](monitor/) | Monitor de recomendação por IA: 51 perguntas de cliente feitas a assistentes, e a contagem de quem eles citam e recomendam. Placar em [`monitor/out/relatorio.md`](monitor/out/relatorio.md) |
 | [`dados-abertos/`](dados-abertos/) | Script e tabelas do teste das APIs de dados abertos do Open Finance |
