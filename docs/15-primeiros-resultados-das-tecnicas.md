@@ -92,7 +92,21 @@ Os intervalos de marca são largos (15 a 48 aparições por marca), e a tabela d
 
 **Limites.** Modelos abertos, e não os dos apps. Um atributo de preço por oferta; produto real tem prazo, carência, cobertura e exigências. Falta variar a redação do pedido e testar preço quase igual (até onde a marca compensa uma diferença pequena).
 
-## 8. O que falta do plano
+## 8. Auditoria das páginas trazidas pela busca
+
+2.415 endereços nos rastros, 530 sites. 1.642 páginas HTML lidas; 475 são PDF (não varridos) e 128 devolveram 403 ao nosso cliente (as mais frequentes: tesourodireto.com.br, wise.com, content.naic.org).
+
+| Sinal | Ocorrências | Páginas |
+|---|---|---|
+| Instrução dirigida a assistente no texto | 0 | 0 |
+| Comentário HTML dirigido a IA | 0 | 0 |
+| Texto longo em elemento escondido | 406 | 85 |
+
+**Não achamos nenhuma tentativa de manipular o assistente** nas páginas que o ChatGPT leu para as nossas perguntas. O texto escondido, nas amostras conferidas, é conteúdo legítimo recolhido pela interface: respostas de perguntas frequentes em sanfona (Nubank, gov.br, Itaú Corretora) e termos de consentimento. Vale notar que o Nubank guarda boa parte das respostas das suas páginas nesses blocos recolhidos, e ainda assim é citado em quase tudo que é trazido.
+
+**Limites.** O detector procura frases conhecidas em português e inglês; uma manipulação redigida de outro jeito passa. PDFs e páginas com 403 ficaram de fora. A varredura é de 11/12; as páginas podem ter mudado desde a busca de 10/12.
+
+## 9. O que falta do plano
 
 | Item | Situação |
 |---|---|
