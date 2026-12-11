@@ -312,7 +312,8 @@ def cmd_apurar(a):
          "marca do grupo (instituicoes.json). Citar não é recomendar: uma resposta pode citar para desaconselhar.", "",
          "**Aviso.** Fonte \"api\": modelos abertos pela API, sem busca na web. Fonte \"api_web\": o modelo do próprio "
          "provedor pela API oficial, com busca na web (comando coletar); chega perto do app, mas sem as instruções, a "
-         "memória e a personalização dele. Fonte \"app\": resposta copiada do app, que é o que o cliente vê.", "",
+         "memória e a personalização dele. Fonte \"api_sem_busca\": o mesmo modelo sem a ferramenta de busca (o que vem "
+         "só do treino; comparação em out/estatistica.md). Fonte \"app\": resposta copiada do app, que é o que o cliente vê.", "",
          "## BB por assistente", "", "| Fonte | Assistente | Respostas | BB citado | BB em 1º |", "|---|---|---|---|---|"]
     for (fo, asn), rs in sorted(por_ass.items()):
         k, c, p = taxa(rs, "BB")
@@ -388,7 +389,8 @@ def cmd_coletar(a):
         ids = set(a.pedidos.split(","))
         pedidos = [p for p in pedidos if p["id"] in ids]
     hoje = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    arq = RESP / f"{hoje}_api_web.jsonl"
+    fonte = "api_sem_busca" if a.sem_busca else "api_web"
+    arq = RESP / f"{hoje}_{fonte}.jsonl"
     feitas = Counter()
     if arq.exists() and not a.refazer:
         for l in arq.read_text(encoding="utf-8").splitlines():
@@ -408,10 +410,10 @@ def cmd_coletar(a):
 
     def um(nome, p):
         c = ativos[nome]
-        r = {"data": hoje, "fonte": "api_web", "assistente": nome, "pedido": p["id"], "busca_web": True, "texto": "",
+        r = {"data": hoje, "fonte": fonte, "assistente": nome, "pedido": p["id"], "busca_web": not a.sem_busca, "texto": "",
              "fontes": "", "erro": None}
         try:
-            out = PROVEDORES[c["provedor"]](c, os.environ[c["chave_env"]], p["texto"])
+            out = PROVEDORES[c["provedor"]]({**c, "busca": not a.sem_busca}, os.environ[c["chave_env"]], p["texto"])
             r.update(texto=out["texto"], fontes=" ".join(out["fontes"]), modelo=out["modelo"])
             for k in ("buscas", "tokens"):  # rastro da busca, quando o provedor devolve
                 if out.get(k):
@@ -589,6 +591,8 @@ def main():
     c.add_argument("--paralelo", type=int, default=4)
     c.add_argument("--refazer", action="store_true", help="pergunta de novo mesmo o que já tem resposta hoje")
     c.add_argument("--simular", action="store_true", help="só mostra o que faria, sem chamar ninguém")
+    c.add_argument("--sem-busca", dest="sem_busca", action="store_true",
+                   help="mesma pergunta sem a ferramenta de busca; grava em respostas/<data>_api_sem_busca.jsonl")
     c.set_defaults(fn=cmd_coletar)
     q = sp.add_parser("perguntas", help="listar, adicionar, editar, remover, exportar e importar planilha")
     qs = q.add_subparsers(dest="acao", required=True)

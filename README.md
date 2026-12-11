@@ -28,6 +28,7 @@ assistente não entra na resposta. Detalhe em [`docs/01`](docs/01-banco-encontra
 | [`docs/12-seguro-e-rastreadores.md`](docs/12-seguro-e-rastreadores.md) | Primeira checagem de por que o BB some no seguro: não é bloqueio de robôs no Common Crawl; é pouco texto, marca repartida e, no seguro de carro, o BB não é a seguradora |
 | [`docs/13-hipoteses.md`](docs/13-hipoteses.md) | Oito hipóteses de trabalho, com a evidência de hoje e como testar cada uma |
 | [`docs/14-plano-de-tecnicas.md`](docs/14-plano-de-tecnicas.md) | Plano de técnicas a partir da leitura dos artigos: o que funciona em GEO, medição, bancadas de comércio agêntico e como medir os apps. Leituras completas em `docs/leituras/` |
+| [`docs/15-primeiros-resultados-das-tecnicas.md`](docs/15-primeiros-resultados-das-tecnicas.md) | Primeiros resultados: busca ligada contra desligada, intervalos, funil, robots.txt e llms.txt, e a bancada de escolha entre ofertas |
 | [`apresentacao/`](apresentacao/) | Apresentação de 16 slides (`.pptx` e `.pdf`) e o roteiro com o texto e a fonte de cada slide |
 | [`monitor/`](monitor/) | Monitor de recomendação por IA: 51 perguntas de cliente feitas a assistentes, e a contagem de quem eles citam e recomendam. Placar em [`monitor/out/relatorio.md`](monitor/out/relatorio.md) |
 | [`dados-abertos/`](dados-abertos/) | Script e tabelas do teste das APIs de dados abertos do Open Finance |
@@ -104,6 +105,18 @@ O comando `assistentes` usa as mesmas chaves e modelos de `monitor/assistentes.j
 `monitor/out/rastros.md`. O comando `coletar` guarda o rastro quando o provedor o devolve (hoje, a OpenAI).
 
 **Testes** (sem rede): `python3 -m unittest discover -s tests -q`
+
+### Estatística, auditoria e bancada
+
+```
+python3 monitor/monitor.py coletar --sem-busca --repeticoes 3   # mesma pergunta sem a busca (o que vem do treino)
+python3 monitor/estatistica.py                                  # intervalos, comparação, cobertura, funil, classes de fonte
+python3 monitor/paginas.py baixar && python3 monitor/paginas.py varrer   # texto escondido e instruções nas páginas trazidas
+python3 dados-abertos/robots_ia.py                              # robots.txt por robô de IA, bloqueio na borda, llms.txt
+python3 bancada/escolha.py rodar --ensaios 240 && python3 bancada/escolha.py apurar   # escolha entre ofertas (preços fictícios)
+```
+
+O que cada um mede e por quê está em `docs/14-plano-de-tecnicas.md`; os primeiros resultados, em `docs/15`.
 
 ## Limites
 

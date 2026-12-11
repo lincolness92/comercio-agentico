@@ -1,5 +1,5 @@
 {
- "regra": "Um assistente por entrada. 'chave_env' é o nome da variável de ambiente com a chave da API (a chave nunca vai neste arquivo). Entradas sem 'modelo' ficam desligadas: preencha com o identificador do modelo que o app do provedor usa hoje (veja a lista de modelos do provedor). 'provedor': anthropic, openai, gemini ou chat (formato chat/completions, com base_url). Os dois modelos da OpenAI foram escolhidos em 10/12/2026 entre os mais novos da lista da API; não sabemos qual deles o app do ChatGPT usa por padrão.",
+ "regra": "Um assistente por entrada. 'chave_env' é o nome da variável de ambiente com a chave da API (a chave nunca vai neste arquivo). Entradas sem 'modelo' ficam desligadas: preencha com o identificador do modelo que o app do provedor usa hoje (veja a lista de modelos do provedor). 'provedor': anthropic, openai, gemini ou chat (formato chat/completions, com base_url). Os dois modelos da OpenAI foram escolhidos em 10/12/2026 entre os mais novos da lista da API; não sabemos qual deles o app do ChatGPT usa por padrão. 'pais' e 'fuso' (só OpenAI por enquanto) informam a localização à busca; foram ligados em 11/12/2026, então rodadas a partir dessa data não são diretamente comparáveis às de 10/12 nas fontes trazidas.",
  "assistentes": {
   "Claude": {
    "provedor": "anthropic",
@@ -10,12 +10,16 @@
   "ChatGPT (gpt-6.2-sol)": {
    "provedor": "openai",
    "modelo": "gpt-6.2-sol",
-   "chave_env": "OPENAI_API_KEY"
+   "chave_env": "OPENAI_API_KEY",
+   "pais": "BR",
+   "fuso": "America/Sao_Paulo"
   },
   "ChatGPT (gpt-6.2-astra)": {
    "provedor": "openai",
    "modelo": "gpt-6.2-astra",
-   "chave_env": "OPENAI_API_KEY"
+   "chave_env": "OPENAI_API_KEY",
+   "pais": "BR",
+   "fuso": "America/Sao_Paulo"
   },
   "Gemini": {
    "provedor": "gemini",

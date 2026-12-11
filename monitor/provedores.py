@@ -1,7 +1,9 @@
 """Chamadas aos assistentes pelas APIs oficiais, com busca na web ligada. Só biblioteca padrão.
 
 Cada função recebe (cfg, chave, pergunta) e devolve {"texto": str, "fontes": [urls], "modelo": str}.
-`cfg` é a entrada do assistente em assistentes.json. Erros sobem como RuntimeError com a mensagem do provedor.
+`cfg` é a entrada do assistente em assistentes.json. `cfg["busca"] = False` faz a mesma pergunta sem a ferramenta de
+busca (o que o modelo responde só com o que aprendeu no treino). `pais` e `fuso` informam a localização à busca da
+OpenAI. Erros sobem como RuntimeError com a mensagem do provedor.
 
 Isto se aproxima do app de consumo (mesmo modelo, com busca), mas não é igual: o app tem instruções próprias,
 memória do usuário e personalização. As respostas ficam marcadas com fonte "api_web".
@@ -42,10 +44,11 @@ def anthropic(cfg, chave, pergunta):
                   "user_location": {"type": "approximate", "country": "BR", "timezone": "America/Sao_Paulo"}}
     msgs = [{"role": "user", "content": pergunta}]
     headers = {"x-api-key": chave, "anthropic-version": "2023-06-01"}
+    tools = {"tools": [ferramenta]} if cfg.get("busca", True) else {}
     textos, fontes = [], []
     for _ in range(6):
         d = _post("https://api.anthropic.com/v1/messages",
-                  {"model": modelo, "max_tokens": 16000, "tools": [ferramenta], "messages": msgs}, headers)
+                  {"model": modelo, "max_tokens": 16000, **tools, "messages": msgs}, headers)
         if d.get("stop_reason") == "refusal":
             # sem modelo reserva de propósito: cada resposta do monitor tem de vir de um modelo só
             raise RuntimeError("recusa do modelo: " + json.dumps(d.get("stop_details"), ensure_ascii=False))
@@ -65,10 +68,14 @@ def anthropic(cfg, chave, pergunta):
 def openai(cfg, chave, pergunta):
     """Responses API com a ferramenta de busca na web."""
     base = (cfg.get("base_url") or "https://api.openai.com/v1").rstrip("/")
-    d = _post(base + "/responses", {"model": cfg["modelo"], "input": pergunta,
-                                    "tools": [{"type": cfg.get("ferramenta", "web_search")}],
-                                    "include": ["web_search_call.action.sources"]},
-              {"Authorization": "Bearer " + chave})
+    corpo = {"model": cfg["modelo"], "input": pergunta}
+    if cfg.get("busca", True):
+        ferramenta = {"type": cfg.get("ferramenta", "web_search")}
+        if cfg.get("pais"):  # localização aproximada do usuário, como o app faz
+            ferramenta["user_location"] = {"type": "approximate", "country": cfg["pais"],
+                                           **({"timezone": cfg["fuso"]} if cfg.get("fuso") else {})}
+        corpo.update(tools=[ferramenta], include=["web_search_call.action.sources"])
+    d = _post(base + "/responses", corpo, {"Authorization": "Bearer " + chave})
     textos, fontes, buscas = [], [], []
     for item in d.get("output", []):
         if item.get("type") == "web_search_call":  # o rastro: o que ele procurou e que páginas a busca trouxe
@@ -89,8 +96,10 @@ def openai(cfg, chave, pergunta):
 def gemini(cfg, chave, pergunta):
     """generateContent com a busca do Google ligada (grounding)."""
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{cfg['modelo']}:generateContent"
-    d = _post(url, {"contents": [{"role": "user", "parts": [{"text": pergunta}]}], "tools": [{"google_search": {}}]},
-              {"x-goog-api-key": chave})
+    corpo = {"contents": [{"role": "user", "parts": [{"text": pergunta}]}]}
+    if cfg.get("busca", True):
+        corpo["tools"] = [{"google_search": {}}]
+    d = _post(url, corpo, {"x-goog-api-key": chave})
     cand = (d.get("candidates") or [{}])[0]
     texto = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []))
     chunks = (cand.get("groundingMetadata") or {}).get("groundingChunks") or []

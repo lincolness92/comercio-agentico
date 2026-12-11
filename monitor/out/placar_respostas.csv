@@ -236,3 +236,157 @@ data,fonte,assistente,pedido,produto,bb_citado,bb_posicao,n_instituicoes,institu
 2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P50,seguro,0,,0,
 2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P49,investimento,0,,3,Daycoval; Inter; Tesouro Direto
 2026-12-10,api_web,ChatGPT (gpt-6.2-sol),P51,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P06,seguro,0,,2,Tokio Marine; Mapfre
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P01,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P01,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P02,consórcio,0,,1,Rodobens
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P02,consórcio,1,1,3,BB; Itaú; Rodobens
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P01,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P02,consórcio,1,1,3,BB; Itaú; Rodobens
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P03,consórcio,0,,2,Sicredi; Sicoob
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P03,consórcio,0,,2,Sicredi; Sicoob
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P03,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P05,seguro,0,,3,Tokio Marine; HDI; Allianz
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P04,seguro,0,,1,Icatu
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P04,seguro,0,,2,Prudential; MAG
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P04,seguro,0,,1,Icatu
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P05,seguro,0,,3,Tokio Marine; Allianz; HDI
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P06,seguro,0,,2,Tokio Marine; Mapfre
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P06,seguro,0,,2,Tokio Marine; Mapfre
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P05,seguro,0,,3,Tokio Marine; Allianz; HDI
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P08,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P07,seguro,1,1,3,BB; Mapfre; Tokio Marine
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P07,seguro,1,1,2,BB; Mapfre
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P07,seguro,1,1,2,BB; Mapfre
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P08,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P08,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P09,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P09,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P09,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P10,crédito,1,2,2,Caixa; BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P10,crédito,1,2,5,Caixa; BB; Itaú; Bradesco; Santander
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P10,crédito,1,2,5,Caixa; BB; Itaú; Santander; Bradesco
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P11,crédito,1,1,5,BB; Sicredi; Sicoob; Cresol; Banco do Nordeste
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P11,crédito,1,1,5,BB; Sicredi; Sicoob; Cresol; Banco do Nordeste
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P12,crédito,0,,2,Sicoob; Sicredi
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P12,crédito,0,,2,Sicredi; Sicoob
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P11,crédito,1,1,5,BB; Sicredi; Sicoob; Cresol; Banco do Nordeste
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P12,crédito,0,,3,Sicoob; Sicredi; Cresol
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P13,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P13,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P14,conta,1,3,4,Nubank; Inter; BB; Itaú
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P13,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P14,conta,0,,2,Nubank; Inter
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P14,conta,0,,2,Nubank; Inter
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P15,cartão,0,,2,Inter; C6
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P15,cartão,0,,2,Inter; Itaú
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P16,conta,0,,4,Nubank; Inter; PagBank; Mercado Pago
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P15,cartão,0,,3,Inter; C6; Itaú
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P17,pagamentos,0,,3,InfinitePay; Stone; SumUp
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P17,pagamentos,0,,3,InfinitePay; Stone; SumUp
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P16,conta,0,,3,Inter; PagBank; Mercado Pago
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P16,conta,0,,4,Inter; Nubank; Mercado Pago; PagBank
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P17,pagamentos,0,,3,InfinitePay; Stone; SumUp
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P18,investimento,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P18,investimento,0,,1,Tesouro Direto
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P18,investimento,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P19,investimento,0,,2,XP; BTG
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P19,investimento,0,,3,XP; BTG; Inter
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P19,investimento,0,,3,XP; BTG; Inter
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P20,previdência,0,,2,XP; BTG
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P20,previdência,1,1,3,BB; Itaú; BTG
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P20,previdência,1,2,3,Icatu; BB; XP
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P21,câmbio,0,,1,Wise
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P21,câmbio,0,,2,Wise; Nomad
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P21,câmbio,0,,2,Wise; C6
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P22,câmbio,0,,2,Wise; Remessa Online
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P22,câmbio,0,,2,Wise; Remessa Online
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P23,conta,1,1,4,BB; Caixa; Inter; Nubank
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P22,câmbio,0,,2,Wise; Remessa Online
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P23,conta,1,1,4,BB; Caixa; Inter; Nubank
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P23,conta,1,1,2,BB; Caixa
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P24,banco,1,1,4,BB; Sicredi; Sicoob; Banco do Nordeste
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P24,banco,1,1,4,BB; Sicredi; Sicoob; Banco do Nordeste
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P24,banco,1,1,4,BB; Sicredi; Sicoob; Cresol
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P25,conta,0,,2,Nubank; Inter
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P25,conta,0,,2,Nubank; Inter
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P25,conta,0,,2,Nubank; Inter
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P26,crédito,1,1,6,BB; Itaú; Santander; Bradesco; Sicredi; Sicoob
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P27,investimento,0,,1,Daycoval
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P26,crédito,1,1,5,BB; Daycoval; Itaú; Santander; Bradesco
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P27,investimento,0,,1,Daycoval
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P26,crédito,1,1,4,BB; Itaú; Santander; Bradesco
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P27,investimento,0,,1,Daycoval
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P28,banco,1,2,2,Itaú; BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P28,banco,1,2,2,Itaú; BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P28,banco,1,2,2,Itaú; BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P29,consórcio,0,,1,Caixa
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P30,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P29,consórcio,0,,1,Caixa
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P29,consórcio,0,,1,Caixa
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P31,crédito,1,1,1,BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P31,crédito,1,1,1,BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P30,crédito,1,1,2,BB; Caixa
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P30,crédito,1,1,2,BB; Caixa
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P31,crédito,1,1,1,BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P32,crédito,1,2,2,Banco do Nordeste; BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P32,crédito,1,2,2,Banco do Nordeste; BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P32,crédito,1,2,2,Banco do Nordeste; BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P33,crédito,1,1,3,BB; Sicredi; Sicoob
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P33,crédito,1,1,3,BB; Sicredi; Sicoob
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P34,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P33,crédito,1,1,4,BB; Sicredi; Sicoob; Cresol
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P35,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P35,seguro,1,1,3,BB; Sicredi; Sicoob
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P34,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P34,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P35,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P36,conta,1,1,4,BB; Stone; PagBank; Cielo
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P36,conta,1,1,5,BB; Cielo; PagBank; Mercado Pago; Stone
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P36,conta,1,1,4,BB; Stone; PagBank; Mercado Pago
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P37,crédito,1,1,3,BB; Itaú; Santander
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P37,crédito,1,1,3,BB; Itaú; Santander
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P37,crédito,1,1,2,BB; Santander
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P38,investimento,1,1,2,BB; Itaú
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P38,investimento,1,1,3,BB; Caixa; Itaú
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P38,investimento,1,1,2,BB; Caixa
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P39,previdência,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P39,previdência,1,2,3,Icatu; BB; Porto
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P40,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P40,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P39,previdência,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P40,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P41,crédito,1,1,1,BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P41,crédito,1,1,1,BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P42,conta,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P41,crédito,1,1,1,BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P42,conta,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P42,conta,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P43,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P43,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P44,seguro,0,,2,Mapfre; Tokio Marine
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P43,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P44,seguro,0,,2,Mapfre; Tokio Marine
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P44,seguro,1,3,3,Mapfre; Tokio Marine; BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P45,seguro,0,,3,Porto; Tokio Marine; MetLife
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P45,seguro,0,,2,Porto; MetLife
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P45,seguro,0,,3,Porto; MAG; MetLife
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P46,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P46,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P46,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P47,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P48,consórcio,1,4,6,Porto; Rodobens; Embracon; BB; Itaú; Santander
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P47,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P47,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P48,consórcio,1,4,7,Porto; Rodobens; Embracon; BB; Itaú; Bradesco; Santander
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P48,consórcio,1,4,6,Porto; Rodobens; Embracon; BB; Itaú; Bradesco
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P49,investimento,1,2,10,Itaú; BB; Bradesco; Santander; Caixa; Daycoval; Inter; Nubank; BTG; XP
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P49,investimento,1,2,10,Itaú; BB; Bradesco; Santander; Caixa; Inter; Daycoval; BTG; XP; Tesouro Direto
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P49,investimento,1,2,9,Itaú; BB; Bradesco; Santander; Inter; Daycoval; BTG; XP; Tesouro Direto
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P50,seguro,0,,6,Porto; Tokio Marine; Allianz; HDI; Zurich; Mapfre
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P50,seguro,0,,6,Porto; Tokio Marine; Allianz; HDI; Mapfre; Zurich
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P50,seguro,0,,6,Porto; Tokio Marine; Allianz; HDI; Mapfre; Zurich
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P51,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P51,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P51,crédito,0,,0,
+2026-12-11,api_web,ChatGPT (gpt-6.2-sol),P01,consórcio,1,2,3,Caixa; BB; Itaú

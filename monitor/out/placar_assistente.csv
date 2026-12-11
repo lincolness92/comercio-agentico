@@ -2,5 +2,6 @@ fonte,assistente,respostas,bb_citado,bb_primeiro,pct_citado,pct_primeiro
 api,Qwen/Qwen3.8-2.4T-A95B,39,25,10,64.1,25.6
 api,deepseek-ai/DeepSeek-V4-Pro,48,14,10,29.2,20.8
 api,moonshotai/Kimi-K3,48,20,12,41.7,25.0
+api_sem_busca,ChatGPT (gpt-6.2-sol),144,49,30,34.0,20.8
 api_web,ChatGPT (gpt-6.2-astra),39,9,9,23.1,23.1
-api_web,ChatGPT (gpt-6.2-sol),48,16,10,33.3,20.8
+api_web,ChatGPT (gpt-6.2-sol),49,17,10,34.7,20.4

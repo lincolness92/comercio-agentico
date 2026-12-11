@@ -2,3 +2,4 @@ dados-abertos/raw/
 monitor/traces/
 __pycache__/
 *.pyc
+monitor/paginas_cache/
