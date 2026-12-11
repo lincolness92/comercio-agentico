@@ -58,6 +58,39 @@ Para cinco instituições, todas as páginas do próprio site que a busca trouxe
 
 O ChatGPT lê Reddit, YouTube, Wikipedia e comparadores, e cita instituições e reguladores. Isso tem duas leituras: (a) para ser citado, o que conta é a página da instituição e a do regulador; (b) os terceiros podem influenciar a resposta sem aparecer como fonte, e essa influência nós não medimos. A leitura dos artigos (Chen et al.) relatava 64,6% de citações de terceiros em consultas bancárias; aqui são 15%. O motor, o país e a data são outros.
 
+## 3b. Terceiros: descartados, usados sem citação, ou caminho?
+
+Três exames sobre as 94 respostas com rastro (`monitor/terceiros.py`, relatório em `monitor/out/terceiros.md`).
+
+**1. O modelo quase não abre páginas.** O rastro tem 186 buscas, 15 aberturas de página e 10 procuras dentro de página. Em 72 das 94 respostas o modelo só buscou: trabalhou com a lista de resultados e os trechos que a busca devolve. Portanto "página trazida" quer dizer resultado de busca, e não página lida inteira. As 25 páginas abertas são de instituições (20) e de reguladores (5); nenhuma é de comunidade, vídeo, enciclopédia, comparador ou imprensa.
+
+**2. De onde vêm os números da resposta.** 269 percentuais e valores em reais, em 65 respostas, que não estavam na pergunta:
+
+| O número aparece | Quantos | Parte |
+|---|---|---|
+| em página citada | 86 | 32% |
+| só em página não citada de instituição ou regulador | 44 | 16% |
+| só em página não citada de terceiro | 45 | 17% |
+| em nenhuma página que conseguimos ler | 94 | 35% |
+
+Dos 45 que só achamos em terceiro não citado, 13 estão em comparadores e calculadoras e 25 em sites pequenos sem classe. Muitos são números redondos ("15%", "R$ 60 mil"), que podem coincidir por acaso.
+
+**3. Terceiro como caminho para uma marca.** Em 33 ocasiões uma marca entrou numa consulta depois da primeira busca sem ter sido nomeada antes. Em 17 delas a marca já estava numa página de terceiro trazida antes (comparadores como taxaoficial.com.br e idinheiro.com.br aparecem nos exemplos); em 6, o site da própria marca já tinha vindo; em 9, não achamos a marca em nenhuma página trazida.
+
+**Resposta às três possibilidades, com o que dá para sustentar:**
+
+- **Descartados?** Em parte. Comunidade, vídeo e enciclopédia nunca são abertos nem citados. Mas "descartado" é forte demais: o modelo recebeu o trecho de cada resultado, e isso nós não vemos.
+- **Usados sem citação?** Há indício de que sim, em escala modesta: cerca de um em cada seis números da resposta só aparece em página de terceiro que não foi citada. Parte disso é coincidência de número redondo. O padrão é coerente com o modelo ler o comparador e citar a instituição ou o regulador como fonte "apresentável".
+- **Caminho para outras fontes?** Há indício de que sim: em metade dos casos em que o modelo passou a procurar uma marca nova, a marca estava num comparador ou site de terceiro já trazido. Como a lista de marcas é a mesma sem busca (documento 15), o comparador provavelmente não apresenta a marca ao modelo; ele pode ajudar a decidir qual marca vale conferir.
+
+**Limites.** Só vemos os endereços dos resultados, e não os trechos entregues ao modelo. As páginas foram baixadas um dia depois. O nosso cliente leu só 6% das páginas de comunidade e vídeo (Reddit e YouTube bloqueiam ou trazem pouco texto) e 43% das de reguladores (muitos PDFs), então os 35% "em nenhuma página que conseguimos ler" podem esconder qualquer uma das três origens. Número igual em duas páginas não prova de qual o modelo tirou.
+
+**Como tirar a dúvida:** uma bancada controlada, com páginas nossas: a mesma pergunta com e sem um comparador entre os resultados, medindo se a resposta muda. É o desenho dos artigos de manipulação, usado para medir influência legítima.
+
+## 3c. Posição nos buscadores de cada assistente
+
+Cada assistente enxerga uma web diferente: o Claude usa o Brave Search, o Gemini usa a busca do Google, e o ChatGPT mistura índice próprio, Bing e outros (a composição não é confirmada pela OpenAI). `dados-abertos/posicao_buscadores.py` faz as perguntas do monitor ao Brave pela API oficial e registra em quantas o site de cada instituição aparece e em que posição. **Não rodou:** falta a chave `BRAVE_API_KEY` (há faixa gratuita, com cadastro). O Bing ficou de fora porque a API de busca dele foi descontinuada, e não raspamos página de resultado de buscador.
+
 ## 4. A página citada sustenta o que o assistente disse?
 
 639 pares de afirmação e página citada; 400 com página lida; 387 com fato verificável.
@@ -128,3 +161,5 @@ A automação dos apps fica fora (termos de uso; decisão do dono em 11/12/2026)
 | Verificação de afirmações por afirmação, com conferência humana de amostra | Nada |
 | Banco de perguntas maior, por produto | Nada |
 | Leitura de PDF na auditoria | Biblioteca fora da padrão |
+| Posição das instituições no Brave (buscador do Claude) | Chave `BRAVE_API_KEY` |
+| Bancada de influência de terceiros (com e sem comparador entre os resultados) | Nada |

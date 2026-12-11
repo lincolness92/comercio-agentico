@@ -170,5 +170,21 @@ class Estrutura(unittest.TestCase):
             pior = [x for x in v if x != v[e["melhores"][0]]][0]
             self.assertAlmostEqual(abs(pior - v[e["melhores"][0]]) / pior * 100, e["diferenca_pct"], delta=0.05)
 
+class Terceiros(unittest.TestCase):
+    def test_numeros_normalizados(self):
+        import terceiros as T
+        self.assertEqual(T.numeros("Taxa de 1,39 % e carta de R$ 300 mil; depois 18%."), {"1,39%", "r$300mil", "18%"})
+        self.assertEqual(T.numeros("sem números aqui"), set())
+
+    def test_posicao_no_buscador(self):
+        sys.path.insert(0, str(RAIZ / "dados-abertos"))
+        import posicao_buscadores as PB
+        urls = PB.ler_brave({"web": {"results": [{"url": "https://www.reddit.com/r/x"}, {"url": "https://www.bb.com.br/a"}, {"url": "https://nubank.com.br/b"}, {"url": "https://blog.bb.com.br/c"}, {}]}})
+        self.assertEqual(len(urls), 4)
+        g, _ = E.carregar_dominios()
+        self.assertEqual(PB.posicoes(urls, g), {"BB": 2, "Nubank": 3})
+        self.assertEqual(PB.ler_brave({}), [])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -137,6 +137,8 @@ python3 monitor/monitor.py coletar --teto 5                     # toda rodada te
 python3 monitor/historico.py                                    # série por rodada, com aviso de mudança além do acaso
 python3 monitor/verificar.py nao-citadas                        # páginas citadas contra trazidas e não citadas (modelo juiz)
 python3 monitor/verificar.py afirmacoes                         # a página citada sustenta o que foi dito? (triagem)
+python3 monitor/terceiros.py                                    # terceiros trazidos e não citados: abertos? origem dos números? caminho?
+python3 dados-abertos/posicao_buscadores.py                     # posição das instituições no Brave, o buscador do Claude (precisa de BRAVE_API_KEY)
 python3 monitor/variacoes.py gerar                              # três redações de cada pergunta; rodar com coletar --variacoes
 python3 monitor/calibracao.py amostra                           # subamostra e roteiro do painel humano dos apps
 python3 bancada/escolha.py rodar --quase                        # ofertas com preço quase igual
