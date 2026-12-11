@@ -59,8 +59,12 @@ def html_do_registro(l):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    n = int(sys.argv[sys.argv.index("--n") + 1]) if "--n" in sys.argv else 25
+    args = sys.argv[1:]
+    n = 25
+    if "--n" in args:
+        i = args.index("--n")
+        n = int(args[i + 1])
+        del args[i:i + 2]
     rng = random.Random(11)
     L = ["# Quanto texto de cada site chega ao Common Crawl", "",
          f"Rastreio CC-MAIN-2026-47, amostra de até {n} páginas HTML por site, sorteadas. \"Visível\" = texto do corpo do HTML, sem executar "

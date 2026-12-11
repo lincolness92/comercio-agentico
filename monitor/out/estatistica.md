@@ -106,7 +106,7 @@ Terceiros mais citados: content.naic.org (14), capitalone.com (7), bv.com.br (7)
 
 ## 6. Busca ligada contra desligada
 
-Mesma pergunta ao mesmo modelo sem a ferramenta de busca (144 respostas): o que sai só do treino. A diferença é pareada por pergunta. Rodadas de datas diferentes entram juntas.
+Mesma pergunta ao mesmo modelo sem a ferramenta de busca (336 respostas): o que sai só do treino. A diferença é pareada por pergunta. Rodadas de datas diferentes entram juntas.
 
 | Assistente | Perguntas comuns | BB com busca | BB sem busca | Diferença | p | Marcas por resposta, com | sem |
 |---|---|---|---|---|---|---|---|

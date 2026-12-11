@@ -19,6 +19,8 @@ A tese continua de pé, com seis qualificações (documentos [14](docs/14-plano-
 - **Com preço comparável na frente, o agente escolhe o preço.** Em bancada com modelos abertos e preços fictícios, o melhor preço foi escolhido em 99% a 100% dos ensaios, mesmo com 0,5% de diferença. Marca e posição só decidem o empate.
 - **llms.txt e dados estruturados não têm efeito demonstrado sobre citação.** 13 de 52 sites de instituições já publicam llms.txt; o BB não. Dado estruturado continua sendo a entrada do agente que lê por API ou protocolo.
 - **Nenhum protocolo de comércio agêntico cobre produto financeiro** (cotação, cadastro, adequação, contrato), e dois dos mais citados estão sem commits há meses.
+- **As páginas de produto do bb.com.br quase não têm texto no HTML.** O conteúdo é montado por JavaScript. O ChatGPT, ao abrir três delas, recebeu só o título; no Common Crawl, metade das páginas do bb.com.br e 20 de 23 do bbseguros.com.br chegam praticamente vazias. Nubank, Santander e Porto entregam o texto (documento 17).
+- **Em bancada simulada, o conteúdo muda a citação e não a recomendação.** Reescrever a página com resposta direta dá +13 pontos na citação; avisos apontando MCP, llms.txt ou endereço de dados quase não são seguidos pelos agentes; o que muda a recomendação é a posição no buscador e o que o modelo já sabe.
 - **A margem de erro é larga.** Com cerca de 50 perguntas, diferença menor que uns 12 pontos não se distingue do acaso.
 
 Os apps de consumo não podem ser operados por robô (termos de uso); a conferência no app é feita à mão, numa subamostra.
@@ -43,6 +45,7 @@ Os apps de consumo não podem ser operados por robô (termos de uso); a conferê
 | [`docs/14-plano-de-tecnicas.md`](docs/14-plano-de-tecnicas.md) | Plano de técnicas a partir da leitura dos artigos: o que funciona em GEO, medição, bancadas de comércio agêntico e como medir os apps. Leituras completas em `docs/leituras/` |
 | [`docs/15-primeiros-resultados-das-tecnicas.md`](docs/15-primeiros-resultados-das-tecnicas.md) | Primeiros resultados: busca ligada contra desligada, intervalos, funil, robots.txt e llms.txt, e a bancada de escolha entre ofertas |
 | [`docs/16-estrutura-do-monitor-e-segunda-leva.md`](docs/16-estrutura-do-monitor-e-segunda-leva.md) | Registro de rodada, orçamento e histórico; páginas citadas contra não citadas; terceiros; verificação das afirmações; preço quase igual; variações de redação; painel humano |
+| [`docs/17-orientacoes-oficiais-javascript-e-laboratorio.md`](docs/17-orientacoes-oficiais-javascript-e-laboratorio.md) | O que OpenAI, Anthropic e Google recomendam oficialmente; as páginas de produto do bb.com.br chegam vazias ao ChatGPT e ao Common Crawl; bancadas simuladas de conteúdo, preço e avisos a agentes; esforço de raciocínio; lista do que testar |
 | [`apresentacao/`](apresentacao/) | Apresentação de 25 slides (`.pptx` e `.pdf`) e o roteiro com o texto e a fonte de cada slide |
 | [`monitor/`](monitor/) | Monitor de recomendação por IA: 51 perguntas de cliente feitas a assistentes, e a contagem de quem eles citam e recomendam. Placar em [`monitor/out/relatorio.md`](monitor/out/relatorio.md) |
 | [`dados-abertos/`](dados-abertos/) | Script e tabelas do teste das APIs de dados abertos do Open Finance |

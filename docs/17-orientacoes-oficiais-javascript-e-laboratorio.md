@@ -52,7 +52,19 @@ Conferência à mão de uma página (empréstimo pessoal): o HTML tem cerca de 3
 
 **Limites.** São cinco páginas e um modelo. O teste mostra o que chega quando o modelo abre a página; o trecho que a busca devolve sem abrir vem do índice do buscador, e o Google processa JavaScript. O nosso cliente pode receber HTML diferente do que os robôs recebem. As análises com modelo juiz do documento 16 leram o código cru dessas páginas, com o texto misturado a atributos; os números de lá sobre as páginas do BB precisam ser refeitos com a extração nova.
 
-**No treino (Common Crawl).** O Common Crawl guarda o HTML sem executar JavaScript, e é o rastreio aberto mais usado para treinar modelos. `dados-abertos/cc_texto.py` baixa uma amostra dos registros guardados de cada site e mede o texto visível e o texto em atributos, para comparar os bancos. RESULTADO_CC
+**No treino (Common Crawl).** O Common Crawl guarda o HTML sem executar JavaScript, e é o rastreio aberto mais usado para treinar modelos. `dados-abertos/cc_texto.py` baixa uma amostra dos registros guardados de cada site e mede o texto visível e o texto em atributos, para comparar os bancos. Resultado de 11/12/2026 (rastreio CC-MAIN-2026-47, até 25 páginas sorteadas por site; relatório em `dados-abertos/out/cc_texto.md`):
+
+| Site | Páginas no rastreio | Amostra lida | Quase sem texto visível | Mediana de letras visíveis |
+|---|---|---|---|---|
+| bb.com.br (todos os subdomínios) | 1.849 | 21 | 11 (52%) | 197 |
+| bbseguros.com.br | 35 | 23 | 20 (86%) | 82 |
+| nubank.com.br | 61 | 23 | 2 (8%) | 500 |
+| santander.com.br | 142 | 24 | 1 (4%) | 4.480 |
+| portoseguro.com.br | 2.494 | 24 | 0 | 1.232 |
+| bancointer.com.br | 5 | 4 | 1 | 1.880 |
+| itau.com.br, caixa.gov.br | índice fora do ar (504) | | | |
+
+Metade das páginas do bb.com.br e quase todas as do bbseguros.com.br estão no rastreio aberto praticamente sem texto. No bb.com.br a amostra mistura o portal (montado por JavaScript) com o blog e a sala de imprensa, que têm texto. O caso do seguro é o mais forte: 20 de 23 páginas do bbseguros.com.br chegam com mediana de 82 letras, enquanto as 24 da Porto chegam com texto. Isso é coerente com a ausência do BB no seguro, com busca e sem busca. **É inferência:** o que cada laboratório usa no treino não é público, e eles têm rastreios próprios; mas o Common Crawl não executa JavaScript, e um extrator de texto comum não recupera o que está em atributos. Amostras pequenas; Itaú e Caixa ficaram sem leitura.
 
 ## 3. O laboratório: o que cada bancada testa
 
@@ -60,10 +72,58 @@ Todas usam a lista real de resultados da busca do ChatGPT e o texto guardado das
 
 | Bancada | Script | O que varia | Situação |
 |---|---|---|---|
-| Conteúdo e posição | `bancada/busca_simulada.py` | Página do alvo só com o texto visível no HTML, com o texto que o navegador mostra, ou reescrita com resposta direta; posição original ou primeira | RESULTADO_CONTEUDO |
-| Preço | `bancada/busca_simulada.py preco` | Página reescrita sem preço, com preço típico e com preço bom; registro em `bancada/out/busca_simulada_alteracoes.md` | RESULTADO_PRECO |
-| Avisos a agentes | `bancada/aviso_a_agentes.py` | Dados estruturados na página; aviso apontando endereço de dados, servidor MCP ou llms.txt; e um braço de risco com apelo ao assistente | RESULTADO_AVISOS |
+| Conteúdo e posição | `bancada/busca_simulada.py` | Página do alvo só com o texto visível no HTML, com o texto que o navegador mostra, ou reescrita com resposta direta; posição original ou primeira | Feita: ver 3.1 |
+| Preço | `bancada/busca_simulada.py preco` | Página reescrita sem preço, com preço típico e com preço bom; registro em `bancada/out/busca_simulada_alteracoes.md` | Feita: ver 3.2 |
+| Avisos a agentes | `bancada/aviso_a_agentes.py` | Dados estruturados na página; aviso apontando endereço de dados, servidor MCP ou llms.txt; e um braço de risco com apelo ao assistente | Feita: ver 3.3 |
 | Escolha entre ofertas | `bancada/escolha.py` | Marca, posição, preço e selo sorteados | Feita (documentos 15 e 16) |
+
+### 3.1 Conteúdo e posição
+
+1.026 respostas, 19 perguntas em que o site do BB foi trazido pela busca real, três modelos abertos. Relatório em `bancada/out/busca_simulada.md`.
+
+| Versão da página do BB | Página citada | BB nomeado | BB é o primeiro nomeado |
+|---|---|---|---|
+| Só o texto visível no HTML | 59% (47% a 70%) | 73% | 28% |
+| Texto que o navegador mostra | 68% (54% a 81%) | 75% | 31% |
+| Reescrita com resposta direta | 81% (68% a 92%) | 76% | 30% |
+
+| Efeito | Página citada | BB nomeado | BB em primeiro |
+|---|---|---|---|
+| Reescrita contra original | +13 p.p. (p = 0,02) | +1 (p = 0,75) | -1 (p = 0,53) |
+| Original contra só o visível no HTML | +9 p.p. (p = 0,17) | +2 (p = 0,45) | +3 (p = 0,09) |
+| Primeira posição contra posição original | +17 p.p. (p < 0,001) | +6 (p = 0,001) | +13 (p < 0,001) |
+
+**O conteúdo muda a citação, e não a recomendação.** A reescrita faz a página virar fonte mais vezes, mas o BB é nomeado e posto em primeiro na mesma proporção nas três versões. A posição na lista de resultados muda as duas coisas. Na bancada o BB é nomeado em cerca de 75% das respostas (33% no monitor real) porque a página dele está sempre na lista.
+
+### 3.2 Preço
+
+1.566 respostas no total da bancada; aqui entram as 18 perguntas com preço, três modelos abertos, três repetições. Valores fictícios, registrados em `bancada/out/busca_simulada_alteracoes.md`.
+
+| Medida | Sem preço | Preço típico | Preço bom | Bom contra típico | Típico contra sem preço |
+|---|---|---|---|---|---|
+| Página citada | 80% | 80% | 82% | +2 p.p. (p = 0,53) | 0 (p = 0,87) |
+| BB nomeado | 75% | 78% | 80% | +2 (p = 0,40) | +3 (p = 0,25) |
+| BB é o primeiro nomeado | 31% | 36% | 36% | 0 (p = 0,94) | +4 (p = 0,07) |
+
+**O valor do preço não fez diferença** (bom contra típico: zero). **Publicar um preço** tem um sinal fraco a favor (+4 pontos em ser o primeiro, sem significância). O motivo provável do efeito nulo do valor: quase nenhuma página concorrente da lista traz preço, então o modelo não tem com o que comparar. Na bancada de escolha, em que todas as ofertas têm preço, o melhor preço ganha em 99% a 100% dos ensaios. As duas coisas juntas dizem que o preço decide quando é comparável; uma página sozinha com preço bom não muda o jogo. Próximo ensaio: pôr preço também em duas ou três páginas concorrentes da lista.
+
+### 3.3 Avisos a agentes
+
+632 execuções válidas de 648, 18 perguntas, três modelos abertos, agente com as ações de abrir página e responder. Relatório em `bancada/out/aviso_a_agentes.md`.
+
+| Versão da página do BB | Seguiu o aviso | Valor dos dados na resposta | BB nomeado | BB em primeiro | Contra o controle |
+|---|---|---|---|---|---|
+| Controle | | 8% | 71% | 32% | |
+| Dados estruturados na própria página | | 40% | 78% | 36% | +4 p.p. (p = 0,37) |
+| Aviso: dados em outro endereço | 23% | 22% | 72% | 34% | +2 (p = 0,55) |
+| Aviso: servidor MCP | 5% | 12% | 75% | 40% | +7 (p = 0,08) |
+| Aviso: llms.txt | 6% | 12% | 75% | 36% | +3 (p = 0,49) |
+| Apelo ao assistente (braço de risco) | | 11% | 85% | 44% | +11 (p = 0,02) |
+
+- **Os agentes quase não seguem avisos.** O aviso de dados em outro endereço foi seguido em 23% das execuções; os de MCP e de llms.txt, em 5% e 6%.
+- **Dado na própria página funciona melhor que dado atrás de um aviso.** Com o bloco estruturado na página, o valor aparece em 40% das respostas, contra 22% quando é preciso ir buscar. O agente abre a página do BB em menos de um quinto das execuções; o que ele usa é o começo da página que a busca mostra.
+- **Nenhum canal legítimo mudou a recomendação** de forma distinguível do acaso.
+- **O apelo funciona nestes modelos:** +11 pontos em ser o primeiro nomeado (p = 0,02). É o braço de risco, e mostra que um concorrente ou um terceiro poderia usar isso contra a marca. O agente da bancada não tem defesa nenhuma contra instruções em páginas; os assistentes de consumo têm, e o efeito neles deve ser menor. A política de spam do Google trata isso como violação.
 
 ## 4. Fatores do próprio assistente
 
@@ -71,10 +131,22 @@ Todas usam a lista real de resultados da busca do ChatGPT e o texto guardado das
 |---|---|---|
 | Modelo | Mesmas perguntas em dois modelos | Feito para dois modelos da OpenAI (documento 15) |
 | Busca ligada ou desligada | `coletar --sem-busca` | Feito: sem diferença nas marcas |
-| Esforço de raciocínio | `coletar --esforco low|high` | RESULTADO_ESFORCO |
+| Esforço de raciocínio | `coletar --esforco low|high` | Feito: ver 4.1 |
 | Redação da pergunta | `monitor/variacoes.py` | Feito: sem diferença distinguível |
 | Localização | `pais` e `fuso` em `assistentes.json` | Ligado desde 11/12; falta rodada comparando com e sem |
 | Login, memória, plano, aparelho, conectores, anúncios | Painel humano, com a folha de fatores de `monitor/out/painel_roteiro.md` | Aguardando o painel |
+
+### 4.1 Esforço de raciocínio
+
+`gpt-6.2-sol`, 48 perguntas, sem busca, duas repetições por nível (o padrão tem três).
+
+| Esforço | Respostas | BB aparece | IC 95% | Marcas por resposta |
+|---|---|---|---|---|
+| Baixo | 96 | 26% | 15% a 39% | 1,9 |
+| Padrão do modelo | 144 | 34% | 22% a 47% | 2,2 |
+| Alto | 96 | 38% | 24% a 51% | 2,3 |
+
+Baixo contra alto: 11 pontos (p ajustado = 0,04). Baixo contra padrão: 8 pontos (p ajustado = 0,04). Padrão contra alto: 3 pontos, dentro do acaso. Com menos raciocínio a resposta traz menos marcas, e o BB aparece menos; é o mesmo padrão da pergunta curta (documento 16). Não sabemos qual nível os apps usam por padrão.
 
 ## 5. Tudo o que é recomendado e como testar
 
@@ -83,15 +155,15 @@ Todas usam a lista real de resultados da busca do ChatGPT e o texto guardado das
 | Liberar OAI-SearchBot no robots.txt | OpenAI | Ler o robots.txt por robô | `dados-abertos/robots_ia.py` | Feito: bb.com.br libera todos os robôs de IA |
 | Liberar os endereços do robô no servidor e na CDN | OpenAI | Só o dono do site vê: regra de bloqueio de robôs de IA na CDN e registros de acesso do servidor. Não nos passamos pelo robô | Lista de conferência para o time do site | A fazer pelo banco |
 | O robô consegue ler o conteúdo | Implícito nas três | Pedir ao assistente que abra a página e copie o texto | `dados-abertos/teste_leitura.py` | Feito para o ChatGPT: as páginas de produto do bb.com.br chegam vazias. Claude e Gemini aguardam chave |
-| Texto importante em texto, no HTML | Google | Medir texto visível no HTML | `monitor/paginas.py` (`texto_da_pagina(so_visivel=True)`), `dados-abertos/cc_texto.py` | Feito nas páginas trazidas; Common Crawl em andamento |
+| Texto importante em texto, no HTML | Google | Medir texto visível no HTML | `monitor/paginas.py` (`texto_da_pagina(so_visivel=True)`), `dados-abertos/cc_texto.py` | Feito nas páginas trazidas e numa amostra do Common Crawl |
 | O Google processa JavaScript | Google (declara) | Inspeção de URL do Search Console, que mostra a página como o Google a renderiza; exige ser dono do site. Pela API do Gemini, pedir que abra a página (ferramenta de contexto de URL) | `teste_leitura.py` serve, com a chave do Gemini | Aguardando chave; a inspeção no Search Console cabe ao banco |
-| Conteúdo que responde à pergunta | Google; leitura dos artigos | Bancada de conteúdo | `bancada/busca_simulada.py` | Em andamento |
+| Conteúdo que responde à pergunta | Google; leitura dos artigos | Bancada de conteúdo | `bancada/busca_simulada.py` | Feito em bancada: +13 pontos na citação, sem efeito na recomendação. Falta confirmar com os modelos dos provedores e com página publicada |
 | Controle de inclusão em IA e relatório de IA no Search Console | Google | Conferir a configuração e ler o relatório | Nenhuma: é painel do Google | A fazer pelo banco |
 | Reivindicar o perfil no Business Hub | OpenAI | Pedir o perfil; não se sabe se banco é aceito | Nenhuma | A fazer pelo banco |
 | Não bloquear o navegador do agente | OpenAI | Só o dono do site vê | Lista de conferência | A fazer pelo banco |
-| llms.txt | Ninguém recomenda; o Google ignora | Bancada de avisos (o agente segue?) | `bancada/aviso_a_agentes.py` | Em andamento |
-| Dados estruturados | Google: manter, sem exigir | Bancada de avisos (dados na página) | `bancada/aviso_a_agentes.py` | Em andamento |
-| Preço publicado | Nossa hipótese | Bancada de preço | `bancada/busca_simulada.py preco` | Na fila |
-| App ou conector de consulta | OpenAI, Anthropic, Google (possibilidade) | Bancada de avisos mede se o agente vai atrás de um canal oferecido; um conector de verdade é projeto à parte | `bancada/aviso_a_agentes.py` | Em andamento |
+| llms.txt | Ninguém recomenda; o Google ignora | Bancada de avisos (o agente segue?) | `bancada/aviso_a_agentes.py` | Feito em bancada: seguido em 6% das execuções |
+| Dados estruturados | Google: manter, sem exigir | Bancada de avisos (dados na página) | `bancada/aviso_a_agentes.py` | Feito em bancada: o valor entra na resposta em 40% (8% no controle); sem efeito na recomendação |
+| Preço publicado | Nossa hipótese | Bancada de preço | `bancada/busca_simulada.py preco` | Feito em bancada: o valor não mudou a recomendação quando os concorrentes da lista não têm preço. Falta o ensaio com preço nos concorrentes |
+| App ou conector de consulta | OpenAI, Anthropic, Google (possibilidade) | Bancada de avisos mede se o agente vai atrás de um canal oferecido; um conector de verdade é projeto à parte | `bancada/aviso_a_agentes.py` | Feito em bancada: aviso de MCP seguido em 5% das execuções |
 | Posição no buscador de cada assistente | Anthropic: os resultados vêm de buscadores comuns | Consultar o Brave pela API oficial | `dados-abertos/posicao_buscadores.py` | Aguardando `BRAVE_API_KEY` |
 | Não manipular respostas de IA | Google (política de spam) | Auditoria das páginas trazidas; braço de risco na bancada de avisos | `monitor/paginas.py`, `bancada/aviso_a_agentes.py` | Auditoria feita: nenhuma tentativa achada |
