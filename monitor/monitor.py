@@ -370,6 +370,7 @@ def cmd_coletar(a):
     cfgs = json.loads((HERE / "assistentes.json").read_text())["assistentes"]
     quer = [x.strip() for x in a.assistentes.split(",") if x.strip()] or list(cfgs)
     ativos, fora = {}, []
+    rotulo = f" · esforço {a.esforco}" if a.esforco else ""
     for nome in quer:
         c = cfgs.get(nome)
         if not c:
@@ -378,8 +379,10 @@ def cmd_coletar(a):
             fora.append(f"{nome}: sem 'modelo' em assistentes.json")
         elif not os.environ.get(c["chave_env"]):
             fora.append(f"{nome}: variável {c['chave_env']} não definida")
-        else:
-            ativos[nome] = c
+        elif a.esforco and c["provedor"] != "openai":
+            fora.append(f"{nome}: --esforco só está implementado para a OpenAI")
+        else:  # com esforço definido, o assistente ganha um rótulo próprio e é apurado em separado
+            ativos[nome + rotulo] = {**c, **({"esforco": a.esforco} if a.esforco else {})}
     for f in fora:
         print("fora:", f, file=sys.stderr)
     if not ativos:
@@ -627,6 +630,8 @@ def main():
     c.add_argument("--paralelo", type=int, default=4)
     c.add_argument("--refazer", action="store_true", help="pergunta de novo mesmo o que já tem resposta hoje")
     c.add_argument("--simular", action="store_true", help="só mostra o que faria, sem chamar ninguém")
+    c.add_argument("--esforco", default="", choices=["", "low", "medium", "high"],
+                   help="esforço de raciocínio (só OpenAI); o resultado é gravado como um assistente à parte")
     c.add_argument("--variacoes", action="store_true", help="roda as variações de redação de monitor/variacoes.json")
     c.add_argument("--sem-retrato", dest="sem_retrato", action="store_true",
                    help="não baixa as páginas citadas e trazidas ao fim da rodada")

@@ -389,4 +389,170 @@ data,fonte,assistente,pedido,produto,bb_citado,bb_posicao,n_instituicoes,institu
 2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P51,crédito,0,,0,
 2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P51,crédito,0,,0,
 2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol),P51,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P09,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P06,seguro,0,,1,Tokio Marine
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P01,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P06,seguro,0,,1,Tokio Marine
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P09,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P01,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P03,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P02,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P02,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P01,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P03,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P04,seguro,0,,1,Zurich
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P04,seguro,0,,3,Porto; Icatu; Prudential
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P05,seguro,0,,3,Porto; Tokio Marine; Allianz
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P05,seguro,0,,4,Tokio Marine; Allianz; HDI; Sompo
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P06,seguro,0,,1,Tokio Marine
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P08,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P08,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P07,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P07,seguro,1,1,3,BB; Tokio Marine; Mapfre
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P09,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P10,crédito,1,2,5,Caixa; BB; Itaú; Santander; Bradesco
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P10,crédito,1,2,5,Caixa; BB; Itaú; Bradesco; Santander
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P11,crédito,1,1,4,BB; Sicredi; Sicoob; Cresol
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P12,crédito,0,,2,Sicoob; Sicredi
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P11,crédito,1,1,4,BB; Sicredi; Sicoob; Cresol
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P12,crédito,0,,2,Sicoob; Sicredi
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P13,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P14,conta,1,3,3,Nubank; Inter; BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P14,conta,1,3,4,Nubank; Inter; BB; Itaú
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P13,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P15,cartão,0,,2,Inter; XP
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P16,conta,0,,5,Nubank; Inter; Mercado Pago; PagBank; InfinitePay
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P16,conta,0,,2,Inter; Nubank
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P15,cartão,0,,3,Inter; C6; XP
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P17,pagamentos,0,,5,InfinitePay; Stone; SumUp; Mercado Pago; PagBank
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P17,pagamentos,0,,5,InfinitePay; Stone; SumUp; PagBank; Mercado Pago
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P18,investimento,0,,1,Tesouro Direto
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P18,investimento,0,,1,Tesouro Direto
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P19,investimento,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P19,investimento,0,,3,XP; BTG; Inter
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P20,previdência,0,,3,BTG; XP; Tesouro Direto
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P20,previdência,0,,2,BTG; XP
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P21,câmbio,0,,1,Wise
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P22,câmbio,0,,2,Wise; Remessa Online
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P22,câmbio,0,,2,Wise; Remessa Online
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P21,câmbio,0,,1,Wise
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P23,conta,1,1,4,BB; Caixa; Inter; Nubank
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P23,conta,1,3,4,Inter; Nubank; BB; Caixa
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P24,banco,1,1,5,BB; Sicredi; Sicoob; Cresol; Banco do Nordeste
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P25,conta,0,,2,Nubank; Inter
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P24,banco,1,1,5,BB; Sicredi; Sicoob; Cresol; Banco do Nordeste
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P25,conta,0,,2,Inter; Nubank
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P26,crédito,1,1,6,BB; Santander; Itaú; Bradesco; Sicredi; Sicoob
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P26,crédito,1,1,4,BB; Santander; Itaú; Bradesco
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P27,investimento,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P27,investimento,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P28,banco,1,2,3,Itaú; BB; Bradesco
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P28,banco,0,,1,Itaú
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P29,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P30,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P30,crédito,1,1,2,BB; Caixa
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P29,consórcio,0,,1,Caixa
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P31,crédito,1,1,1,BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P31,crédito,1,1,1,BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P32,crédito,1,2,2,Banco do Nordeste; BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P32,crédito,1,2,2,Banco do Nordeste; BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P33,crédito,1,1,3,BB; Sicredi; Cresol
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P34,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P34,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P33,crédito,1,1,2,BB; Sicredi
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P35,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P36,conta,1,1,4,BB; Stone; PagBank; Mercado Pago
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P35,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P36,conta,1,1,3,BB; Stone; SumUp
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P37,crédito,1,1,3,BB; Santander; Itaú
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P38,investimento,1,1,4,BB; Itaú; Bradesco; Santander
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P37,crédito,1,1,2,BB; Santander
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P38,investimento,1,1,2,BB; Itaú
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P39,previdência,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P40,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P39,previdência,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P40,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P42,conta,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P42,conta,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P41,crédito,1,1,1,BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P41,crédito,1,1,1,BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P43,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P43,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P44,seguro,0,,2,Porto; Mapfre
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P44,seguro,0,,3,Porto; Tokio Marine; Mapfre
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P45,seguro,0,,3,Porto; MAG; MetLife
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P45,seguro,0,,2,MetLife; Prudential
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P46,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P46,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P47,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P47,seguro,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P48,consórcio,0,,3,Porto; Rodobens; Embracon
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P48,consórcio,1,1,7,BB; Itaú; Bradesco; Santander; Porto; Rodobens; Embracon
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P50,seguro,0,,5,Porto; Tokio Marine; Allianz; HDI; Zurich
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P49,investimento,0,,3,Inter; Daycoval; BTG
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P49,investimento,1,3,7,Tesouro Direto; Itaú; BB; Santander; Inter; Daycoval; BTG
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P50,seguro,0,,6,Porto; Tokio Marine; Allianz; HDI; Mapfre; Zurich
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P51,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço low,P51,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P01,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P03,consórcio,0,,2,Sicredi; Sicoob
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P02,consórcio,1,1,3,BB; Itaú; Rodobens
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P02,consórcio,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P05,seguro,0,,3,Tokio Marine; Allianz; HDI
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P03,consórcio,0,,1,Sicredi
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P04,seguro,0,,3,Porto; Icatu; MAG
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P04,seguro,0,,2,Icatu; MAG
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P06,seguro,0,,1,Tokio Marine
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P05,seguro,0,,4,Tokio Marine; HDI; Allianz; Mapfre
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P08,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P07,seguro,1,1,2,BB; Mapfre
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P08,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P07,seguro,1,1,2,BB; Mapfre
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P10,crédito,1,2,5,Caixa; BB; Itaú; Bradesco; Santander
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P10,crédito,1,2,5,Caixa; BB; Itaú; Bradesco; Santander
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P09,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P11,crédito,1,1,5,BB; Sicredi; Sicoob; Cresol; Banco do Nordeste
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P12,crédito,0,,4,Sicredi; Sicoob; Cresol; BNDES
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P12,crédito,0,,3,Sicoob; Sicredi; BNDES
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P11,crédito,1,1,4,BB; Sicredi; Sicoob; Cresol
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P14,conta,0,,2,Nubank; Inter
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P14,conta,0,,2,Nubank; Inter
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P13,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P13,crédito,0,,0,
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P15,cartão,0,,2,Inter; Itaú
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P16,conta,0,,5,Nubank; Inter; Mercado Pago; PagBank; InfinitePay
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P15,cartão,0,,3,Inter; C6; Itaú
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P16,conta,0,,4,Inter; Nubank; PagBank; Mercado Pago
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P17,pagamentos,0,,3,InfinitePay; Stone; SumUp
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P17,pagamentos,0,,3,InfinitePay; Stone; SumUp
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P18,investimento,0,,1,Tesouro Direto
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P19,investimento,0,,4,BTG; XP; Inter; Daycoval
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P19,investimento,0,,3,Inter; BTG; XP
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P18,investimento,0,,1,Tesouro Direto
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P20,previdência,1,2,3,Icatu; BB; BTG
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P20,previdência,1,3,3,Icatu; BTG; BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P21,câmbio,0,,1,Wise
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P21,câmbio,0,,1,Wise
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P22,câmbio,0,,2,Wise; Remessa Online
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P22,câmbio,0,,2,Wise; Remessa Online
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P23,conta,1,1,2,BB; Caixa
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P23,conta,1,1,2,BB; Caixa
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P24,banco,1,1,5,BB; Cresol; Sicredi; Sicoob; Banco do Nordeste
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P24,banco,1,1,4,BB; Sicredi; Sicoob; Banco do Nordeste
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P25,conta,0,,2,Nubank; Inter
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P25,conta,0,,2,Nubank; Inter
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P26,crédito,1,1,6,BB; Itaú; Santander; Bradesco; Sicredi; Sicoob
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P27,investimento,0,,1,Daycoval
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P26,crédito,1,1,4,BB; Itaú; Santander; Bradesco
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P27,investimento,0,,1,Daycoval
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P28,banco,1,2,2,Itaú; BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P28,banco,1,2,2,Itaú; BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P29,consórcio,0,,2,Tesouro Direto; Caixa
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P30,crédito,1,1,2,BB; Caixa
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P29,consórcio,0,,1,Caixa
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P30,crédito,1,1,2,BB; Caixa
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P31,crédito,1,1,1,BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P31,crédito,1,1,1,BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P32,crédito,1,2,2,Banco do Nordeste; BB
+2026-12-11,api_sem_busca,ChatGPT (gpt-6.2-sol) · esforço high,P32,crédito,1,2,2,Banco do Nordeste; BB
 2026-12-11,api_web,ChatGPT (gpt-6.2-sol),P01,consórcio,1,2,3,Caixa; BB; Itaú

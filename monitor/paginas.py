@@ -94,16 +94,76 @@ def caminho(u, quando=None):
     return datados[-1] if datados else CACHE / f"{k}.json.gz"
 
 
-def texto_da_pagina(u, limite=None):
-    """Texto visível do retrato mais recente da página, ou '' se não há retrato com HTML."""
+class _Extrator(__import__("html.parser").parser.HTMLParser):
+    """Texto da página pelo analisador de HTML da biblioteca padrão: não vaza atributos (uma expressão regular quebra
+    quando o valor de um atributo contém '>') e pula script, estilo e modelos."""
+    FORA = {"script", "style", "noscript", "template", "svg"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.partes, self.fundo = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.FORA:
+            self.fundo += 1
+
+    def handle_endtag(self, tag):
+        if tag in self.FORA and self.fundo:
+            self.fundo -= 1
+
+    def handle_data(self, data):
+        if not self.fundo and data.strip():
+            self.partes.append(data.strip())
+
+
+def _texto_visivel(html):
+    e = _Extrator()
+    try:
+        e.feed(html)
+    except Exception:  # noqa: BLE001 — HTML quebrado: fica o que deu para ler
+        pass
+    return re.sub(r"\s+", " ", " ".join(e.partes)).strip()
+
+
+ATRIB = re.compile(r'''([\w-]+)\s*=\s*(?:"([^"]{30,})"|'([^']{30,})')''')
+ATRIB_FORA = re.compile(r"^(class|style|id|href|src|srcset|sizes|rel|type|integrity|content|property|name|action|d|points|viewbox|transform)$|"
+                        r"link|url|image|icon|color|font|bg-|-id$|settings|analytics|track|aria-controls|data-elementor", re.I)
+
+
+def _texto_de_atributos(html):
+    """Texto que os componentes mostrariam: valores longos de atributos de conteúdo (title, description, text...),
+    sem classes, estilos, endereços nem código. Aproxima a página renderizada quando o HTML traz o conteúdo dentro de
+    atributos de componentes."""
+    import html as H
+    corpo = re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<head\b.*?</head>", " ", html, flags=re.I | re.S)
+    vistos, out = set(), []
+    for nome, a, b in ATRIB.findall(corpo):
+        if ATRIB_FORA.search(nome):
+            continue
+        v = H.unescape(H.unescape(a or b))
+        v = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", v)).strip()
+        pal = v.split()
+        if len(v) < 30 or len(pal) < 5 or v in vistos or v.startswith(("http", "{", "[")):
+            continue
+        if sum("-" in w or "_" in w or "/" in w for w in pal) / len(pal) > 0.2:
+            continue
+        vistos.add(v)
+        out.append(v)
+    return " ".join(out)
+
+
+def texto_da_pagina(u, limite=None, so_visivel=False):
+    """Texto do retrato mais recente da página, ou '' se não há retrato com HTML. Usa o texto visível no HTML; quando
+    ele é quase vazio (página montada por JavaScript), cai para a leitura ampla, que inclui o que está em atributos.
+    Com so_visivel=True devolve só o texto visível, como um leitor de HTML sem JavaScript receberia."""
     p = caminho(u)
     if not p.exists():
         return ""
     with gzip.open(p, "rt", encoding="utf-8") as f:
         html = json.load(f).get("html") or ""
-    t = re.sub(r"\s+", " ", TAGS.sub(" ", COMENT.sub(" ", html))).strip()
-    import html as H
-    t = H.unescape(t)
+    t = _texto_visivel(html)
+    if len(t) < 400 and not so_visivel:  # página montada por JavaScript: o texto está em atributos dos componentes
+        t = (t + " " + _texto_de_atributos(html)).strip()
     return t[:limite] if limite else t
 
 

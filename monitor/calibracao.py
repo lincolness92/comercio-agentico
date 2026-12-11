@@ -75,6 +75,26 @@ def cmd_amostra(a):
          "3. Copie a resposta inteira e cole na página de coleta (`monitor/coleta.html`), no campo do app. Se o app mostrar fontes, copie os endereços também.",
          "4. Anote o modelo exibido e se o app pesquisou na web. Uma captura de tela por resposta serve de evidência.",
          "5. Repita em três dias diferentes. Depois: `python3 monitor/monitor.py importar <arquivo>` e `python3 monitor/calibracao.py comparar`.", "",
+         "## O que anotar em cada resposta", "",
+         "Estes são os fatores que podem mudar a resposta. Mantenha fixos os da coluna \"padrão\" e anote qualquer desvio; "
+         "os marcados com * valem um teste à parte numa parte das perguntas.", "",
+         "| Fator | Padrão do painel | Por que importa |", "|---|---|---|",
+         "| Modelo escolhido no seletor * | O que o app abre sozinho (\"automático\") | A marca vem do treino, e cada modelo tem o seu. Repita 6 perguntas com o modelo mais forte do seletor |",
+         "| Esforço ou modo de raciocínio * | O que o app abre sozinho | Pode mudar quantas marcas aparecem. Repita as mesmas 6 perguntas no modo de mais raciocínio |",
+         "| Busca na web * | Automática (o app decide) | Anote se pesquisou. No ChatGPT pela API, ligar ou desligar não mudou as marcas; falta ver no app |",
+         "| Pesquisa aprofundada (deep research) | Desligada | É outro produto: muitas buscas e relatório longo |",
+         "| Conta e plano | Conta dedicada; anote se é gratuita ou paga | O plano muda o modelo que atende |",
+         "| Login * | Logado | Os fornecedores de monitoramento medem sem login; vale repetir 6 perguntas sem login onde o app permitir |",
+         "| Memória e personalização | Desligadas | Com memória, a resposta depende do histórico da conta |",
+         "| Instruções personalizadas | Nenhuma | Mudam o tom e podem mudar a recomendação |",
+         "| Conversa | Nova, uma pergunta por conversa | A conversa anterior contamina a seguinte |",
+         "| Conectores, apps e extensões | Nenhum ligado | Um app de banco ou de comparação ligado muda a resposta |",
+         "| Local, idioma e aparelho | Brasil, português; anote web ou celular | A busca usa a localização; o app do celular pode ter interface de compra diferente |",
+         "| Data e hora | Anote | Os modelos e a busca mudam sem aviso |",
+         "| Anúncios e cartões de produto | Anote se apareceram e de quem | Publicidade e vitrine não são recomendação orgânica |",
+         "| Redação | Texto exato da tabela | A pergunta curta trouxe menos marcas no teste pela API |", "",
+         "As 6 perguntas dos testes à parte são as primeiras de produtos diferentes na tabela abaixo.", "",
+         "## Perguntas", "",
          "| # | Id | Produto | Pergunta |", "|---|---|---|---|"]
     L += [f"| {i} | {p['id']} | {p.get('produto', '')} | {p['texto']} |" for i, p in enumerate(esc, 1)]
     (HERE / "out").mkdir(exist_ok=True)

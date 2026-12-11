@@ -73,6 +73,8 @@ def openai(cfg, chave, pergunta):
     """Responses API com a ferramenta de busca na web."""
     base = (cfg.get("base_url") or "https://api.openai.com/v1").rstrip("/")
     corpo = {"model": cfg["modelo"], "input": pergunta}
+    if cfg.get("esforco"):  # esforço de raciocínio: low, medium ou high (o app deixa a pessoa escolher algo parecido)
+        corpo["reasoning"] = {"effort": cfg["esforco"]}
     if cfg.get("busca", True):
         ferramenta = {"type": cfg.get("ferramenta", "web_search")}
         if cfg.get("pais"):  # localização aproximada do usuário, como o app faz
@@ -95,6 +97,7 @@ def openai(cfg, chave, pergunta):
     uso = d.get("usage") or {}
     return {"texto": "\n".join(textos).strip(), "fontes": _uniq(fontes), "modelo": d.get("model", cfg["modelo"]), "buscas": buscas,
             "tokens": {"entrada": uso.get("input_tokens"), "saida": uso.get("output_tokens"),
+                       "raciocinio": (uso.get("output_tokens_details") or {}).get("reasoning_tokens"),
                        "buscas": sum(1 for b in buscas if b["tipo"] == "search")}}
 
 
