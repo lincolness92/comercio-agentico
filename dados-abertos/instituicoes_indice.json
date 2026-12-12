@@ -1,0 +1,11 @@
+{
+ "regra": "Sites do índice de legibilidade. Um endereço por instituição (o do portal de produtos para pessoa física). Os estrangeiros foram escolhidos em 12/12/2026 entre os maiores bancos de varejo de Portugal, Estados Unidos, México, Espanha e Reino Unido; a lista é ponto de partida.",
+ "grupos": {
+  "Brasil: bancos": ["bb.com.br", "caixa.gov.br", "itau.com.br", "bradesco.com.br", "santander.com.br", "nubank.com.br", "inter.co", "c6bank.com.br", "btgpactual.com", "safra.com.br", "sicoob.com.br", "sicredi.com.br", "banrisul.com.br", "brb.com.br", "bancobmg.com.br", "pagbank.com.br", "picpay.com", "mercadopago.com.br", "xpi.com.br", "bv.com.br"],
+  "Brasil: seguros e consórcios": ["bbseguros.com.br", "portoseguro.com.br", "tokiomarine.com.br", "mapfre.com.br", "allianz.com.br", "youse.com.br", "bradescoseguros.com.br", "embracon.com.br", "rodobens.com.br"],
+  "Portugal": ["cgd.pt", "millenniumbcp.pt", "santander.pt", "novobanco.pt", "bancobpi.pt"],
+  "Estados Unidos": ["chase.com", "bankofamerica.com", "wellsfargo.com", "capitalone.com", "citi.com", "usbank.com"],
+  "México": ["bbva.mx", "banorte.com", "santander.com.mx", "citibanamex.com"],
+  "Espanha e Reino Unido": ["bbva.es", "caixabank.es", "bancosantander.es", "barclays.co.uk", "lloydsbank.com", "hsbc.co.uk", "monzo.com", "revolut.com"]
+ }
+}

@@ -8,7 +8,8 @@ Dois pontos de acesso, para testar duas situações:
   /mcp        comparador neutro: todas as instituições coletadas
   /mcp/<inst> o servidor "de uma instituição": as mesmas ferramentas, só com os dados dela (ex.: /mcp/BB)
 
-Uso:  python3 mcp/servidor.py [--porta 8765]
+Uso:  python3 mcp/servidor.py [--porta 8765]          servidor HTTP (para a bancada)
+      python3 mcp/servidor.py --stdio [--inst BB]     transporte stdio (para o Claude Desktop; ver mcp/README.md)
 Para um assistente de provedor (ChatGPT, Claude) alcançar o servidor pela API, ele precisa de endereço público com
 HTTPS; rodando local, serve aos agentes da bancada (bancada/mcp_teste.py).
 """
@@ -149,7 +150,27 @@ def servir(porta=8765, host="127.0.0.1"):
     return ThreadingHTTPServer((host, porta), H)
 
 
+def stdio(inst=None):
+    """Transporte stdio do MCP: uma mensagem JSON-RPC por linha na entrada, uma resposta por linha na saída.
+    É como o Claude Desktop liga um servidor local."""
+    for linha in sys.stdin:
+        linha = linha.strip()
+        if not linha:
+            continue
+        try:
+            msg = json.loads(linha)
+        except ValueError:
+            continue
+        r = responder(msg, inst)
+        if r is not None:
+            sys.stdout.write(json.dumps(r, ensure_ascii=False) + "\n")
+            sys.stdout.flush()
+
+
 if __name__ == "__main__":
+    if "--stdio" in sys.argv:
+        stdio(sys.argv[sys.argv.index("--inst") + 1] if "--inst" in sys.argv else None)
+        sys.exit(0)
     porta = int(sys.argv[sys.argv.index("--porta") + 1]) if "--porta" in sys.argv else 8765
     s = servir(porta)
     print(f"servidor MCP em http://127.0.0.1:{porta}/mcp (e /mcp/<instituição>)")
