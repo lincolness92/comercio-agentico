@@ -1,0 +1,53 @@
+grupo,site,home,robots,barra_robos,llms_txt,paginas,quase_sem_texto,mediana_visivel,mediana_atributos
+Brasil: bancos,bb.com.br,200,200,,não,1,1,11,0
+Brasil: bancos,caixa.gov.br,302,302,,não,0,0,,
+Brasil: bancos,itau.com.br,403,403,,não,0,0,,
+Brasil: bancos,bradesco.com.br,403,403,,não,0,0,,
+Brasil: bancos,santander.com.br,403,403,,não,0,0,,
+Brasil: bancos,nubank.com.br,200,200,,não,8,0,7595,3862
+Brasil: bancos,inter.co,200,200,,não,1,1,0,0
+Brasil: bancos,c6bank.com.br,200,200,,sim,9,0,5933,2400
+Brasil: bancos,btgpactual.com,403,403,,não,0,0,,
+Brasil: bancos,safra.com.br,200,200,,sim,9,0,15534,891
+Brasil: bancos,sicoob.com.br,200,520,,não,9,0,11048,140
+Brasil: bancos,sicredi.com.br,200,200,,sim,9,0,12441,1749
+Brasil: bancos,banrisul.com.br,200,200,,não,1,1,8,0
+Brasil: bancos,brb.com.br,200,200,,não,9,0,2493,72
+Brasil: bancos,bancobmg.com.br,403,403,,não,0,0,,
+Brasil: bancos,pagbank.com.br,200,200,,não,9,0,8314,3187
+Brasil: bancos,picpay.com,200,200,,sim,5,0,4121,637
+Brasil: bancos,mercadopago.com.br,200,200,,não,9,0,4693,546
+Brasil: bancos,xpi.com.br,403,403,,não,0,0,,
+Brasil: bancos,bv.com.br,403,403,,não,0,0,,
+Brasil: seguros e consórcios,bbseguros.com.br,200,200,,não,9,0,616,0
+Brasil: seguros e consórcios,portoseguro.com.br,200,200,,não,9,3,9560,170
+Brasil: seguros e consórcios,tokiomarine.com.br,200,200,,não,0,0,,
+Brasil: seguros e consórcios,mapfre.com.br,200,200,,sim,9,0,7992,145
+Brasil: seguros e consórcios,allianz.com.br,403,200,,não,0,0,,
+Brasil: seguros e consórcios,youse.com.br,200,200,,não,9,1,9090,79
+Brasil: seguros e consórcios,bradescoseguros.com.br,200,200,,não,9,1,6279,624
+Brasil: seguros e consórcios,embracon.com.br,200,200,,sim,9,0,6186,368
+Brasil: seguros e consórcios,rodobens.com.br,200,200,,não,9,0,8011,1245
+Portugal,cgd.pt,,200,,não,9,0,10764,9176
+Portugal,millenniumbcp.pt,200,200,,não,9,0,21111,1572
+Portugal,santander.pt,200,200,,sim,9,0,14803,757
+Portugal,novobanco.pt,200,200,,não,9,0,20136,74
+Portugal,bancobpi.pt,200,200,,não,9,0,3393,4401
+Estados Unidos,chase.com,200,200,,não,9,0,10061,51
+Estados Unidos,bankofamerica.com,200,200,,não,8,0,8040,424
+Estados Unidos,wellsfargo.com,200,200,,não,9,0,8497,367
+Estados Unidos,capitalone.com,200,200,,não,8,0,10852,455
+Estados Unidos,citi.com,200,200,,não,8,4,7066,0
+Estados Unidos,usbank.com,200,200,,sim,9,0,9740,1670
+México,bbva.mx,200,200,,não,9,1,12557,2056
+México,banorte.com,,The read operation timed out,,não,0,0,,
+México,santander.com.mx,403,403,,não,0,0,,
+México,citibanamex.com,,200,,não,2,0,16247,1530
+Espanha e Reino Unido,bbva.es,403,403,,não,0,0,,
+Espanha e Reino Unido,caixabank.es,,200,,não,3,0,8415,10397
+Espanha e Reino Unido,bancosantander.es,200,200,,não,8,4,13076,0
+Espanha e Reino Unido,barclays.co.uk,200,200,,não,9,0,12599,1023
+Espanha e Reino Unido,lloydsbank.com,200,200,,não,1,0,982,30
+Espanha e Reino Unido,hsbc.co.uk,200,200,,não,9,0,15050,7584
+Espanha e Reino Unido,monzo.com,200,200,,não,9,0,10161,678
+Espanha e Reino Unido,revolut.com,403,200,,não,0,0,,

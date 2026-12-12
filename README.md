@@ -46,6 +46,7 @@ Os apps de consumo não podem ser operados por robô (termos de uso); a conferê
 | [`docs/15-primeiros-resultados-das-tecnicas.md`](docs/15-primeiros-resultados-das-tecnicas.md) | Primeiros resultados: busca ligada contra desligada, intervalos, funil, robots.txt e llms.txt, e a bancada de escolha entre ofertas |
 | [`docs/16-estrutura-do-monitor-e-segunda-leva.md`](docs/16-estrutura-do-monitor-e-segunda-leva.md) | Registro de rodada, orçamento e histórico; páginas citadas contra não citadas; terceiros; verificação das afirmações; preço quase igual; variações de redação; painel humano |
 | [`docs/17-orientacoes-oficiais-javascript-e-laboratorio.md`](docs/17-orientacoes-oficiais-javascript-e-laboratorio.md) | O que OpenAI, Anthropic e Google recomendam oficialmente; as páginas de produto do bb.com.br chegam vazias ao ChatGPT e ao Common Crawl; bancadas simuladas de conteúdo, preço e avisos a agentes; esforço de raciocínio; lista do que testar |
+| [`docs/18-caderno-de-ideias-e-pontuacao.md`](docs/18-caderno-de-ideias-e-pontuacao.md) | Documento vivo: caderno de ideias e o que já foi feito de cada uma; pontuação do estado das respostas; índice de legibilidade de 52 bancos do Brasil e de fora; plano da página pública de teste |
 | [`apresentacao/`](apresentacao/) | Apresentação de 25 slides (`.pptx` e `.pdf`) e o roteiro com o texto e a fonte de cada slide |
 | [`monitor/`](monitor/) | Monitor de recomendação por IA: 51 perguntas de cliente feitas a assistentes, e a contagem de quem eles citam e recomendam. Placar em [`monitor/out/relatorio.md`](monitor/out/relatorio.md) |
 | [`dados-abertos/`](dados-abertos/) | Script e tabelas do teste das APIs de dados abertos do Open Finance |
@@ -144,6 +145,10 @@ python3 monitor/terceiros.py                                    # terceiros traz
 python3 dados-abertos/posicao_buscadores.py                     # posição das instituições no Brave, o buscador do Claude (precisa de BRAVE_API_KEY)
 python3 monitor/variacoes.py gerar                              # três redações de cada pergunta; rodar com coletar --variacoes
 python3 monitor/calibracao.py amostra                           # subamostra e roteiro do painel humano dos apps
+python3 monitor/pontuacao.py                                    # como cada instituição aparece: ordem, espaço, detalhe, ação, fonte
+python3 dados-abertos/indice_legibilidade.py                    # o que um robô sem JavaScript recebe de cada banco (52 sites)
+python3 dados-abertos/teste_leitura.py                          # o assistente consegue ler a página? (centavos por página)
+python3 dados-abertos/cc_texto.py bb.com.br nubank.com.br       # quanto texto de cada site está no Common Crawl
 python3 mcp/servidor.py                                         # servidor MCP de verdade com os dados abertos (só leitura)
 python3 bancada/mcp_teste.py rodar && python3 bancada/mcp_teste.py apurar   # agente ligado ao servidor MCP
 python3 bancada/busca_simulada.py preparar                      # busca simulada: conteúdo, posição e preço da página (ver docs/17)
