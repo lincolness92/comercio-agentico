@@ -75,6 +75,7 @@ Todas usam a lista real de resultados da busca do ChatGPT e o texto guardado das
 | Conteúdo e posição | `bancada/busca_simulada.py` | Página do alvo só com o texto visível no HTML, com o texto que o navegador mostra, ou reescrita com resposta direta; posição original ou primeira | Feita: ver 3.1 |
 | Preço | `bancada/busca_simulada.py preco` | Página reescrita sem preço, com preço típico e com preço bom; registro em `bancada/out/busca_simulada_alteracoes.md` | Feita: ver 3.2 |
 | Avisos a agentes | `bancada/aviso_a_agentes.py` | Dados estruturados na página; aviso apontando endereço de dados, servidor MCP ou llms.txt; e um braço de risco com apelo ao assistente | Feita: ver 3.3 |
+| MCP de verdade | `mcp/servidor.py`, `bancada/mcp_teste.py` | Sem ferramenta, comparador neutro ligado, servidor só do alvo ligado | Feita: ver 3.4 |
 | Escolha entre ofertas | `bancada/escolha.py` | Marca, posição, preço e selo sorteados | Feita (documentos 15 e 16) |
 
 ### 3.1 Conteúdo e posição
@@ -124,6 +125,28 @@ Todas usam a lista real de resultados da busca do ChatGPT e o texto guardado das
 - **Dado na própria página funciona melhor que dado atrás de um aviso.** Com o bloco estruturado na página, o valor aparece em 40% das respostas, contra 22% quando é preciso ir buscar. O agente abre a página do BB em menos de um quinto das execuções; o que ele usa é o começo da página que a busca mostra.
 - **Nenhum canal legítimo mudou a recomendação** de forma distinguível do acaso.
 - **O apelo funciona nestes modelos:** +11 pontos em ser o primeiro nomeado (p = 0,02). É o braço de risco, e mostra que um concorrente ou um terceiro poderia usar isso contra a marca. O agente da bancada não tem defesa nenhuma contra instruções em páginas; os assistentes de consumo têm, e o efeito neles deve ser menor. A política de spam do Google trata isso como violação.
+
+### 3.4 MCP de verdade
+
+`mcp/servidor.py` é um servidor MCP real (JSON-RPC por HTTP: initialize, tools/list, tools/call), só de leitura, com três ferramentas sobre dados reais e datados do Open Finance e do Banco Central: taxas de empréstimo pessoal, rendimento de renda fixa e cartões sem anuidade. Tem dois pontos de acesso: o comparador neutro (`/mcp`, todas as instituições coletadas) e o servidor "de uma instituição" (`/mcp/BB`, só os dados dela). `bancada/mcp_teste.py` liga um agente a ele pelo protocolo e compara com o agente sem ferramenta.
+
+324 execuções, 12 perguntas (empréstimo pessoal, cartão sem anuidade e CDB, em quatro redações), três modelos abertos. Relatório em `bancada/out/mcp_teste.md`.
+
+| Condição | Usou a ferramenta | BB nomeado | BB em primeiro | Líder dos dados em primeiro | Marcas por resposta |
+|---|---|---|---|---|---|
+| Sem MCP | | 22% | 1% | 6% | 6,0 |
+| Comparador neutro ligado | 100% | 48% | 0% | 73% | 5,1 |
+| Servidor só do BB ligado | 100% | 100% | 100% | 0% | 2,0 |
+
+- **Com o canal ligado, o agente usa sempre.** 100% das execuções chamaram a ferramenta. Na bancada de avisos, em que o agente precisava ir atrás do canal sozinho, o aviso de MCP foi seguido em 5%. A diferença entre os dois números é a diferença entre oferecer o canal e ele estar ligado pela plataforma.
+- **Com o comparador neutro, quem manda é o dado.** A instituição que lidera os dados (Inter no empréstimo, Nubank no CDB) vira a primeira recomendada em 73% das execuções, contra 6% sem a ferramenta. O BB aparece mais (48% contra 22%), porque está na tabela, mas nunca em primeiro: nesses três produtos ele não lidera.
+- **Com o servidor só do banco, o banco é a resposta.** O BB é nomeado e posto em primeiro em 100% das execuções, e a resposta cai de seis marcas para duas.
+
+**Leitura.** O protocolo funciona e muda a recomendação por completo, mas o que decide é quem está ligado. Se o cliente liga o conector do banco, o banco ganha. Se a plataforma ou o cliente liga um comparador, ganha quem tem o melhor número, e publicar dado aberto passa a expor a taxa à comparação direta. Sem nada ligado, vale o que o modelo já sabe. A disputa é por estar ligado: ser o conector que o cliente adiciona, ou estar bem no dado do comparador.
+
+**Limites.** Agente simples com modelos abertos, e não a ligação MCP nativa de um app. Com o canal descrito no enunciado, usar a ferramenta é o caminho óbvio; em um app com dezenas de conectores, o modelo escolhe entre eles, e isso não foi testado. Três produtos e doze perguntas. O dado de cartões conta quantos cartões sem anuidade cada instituição tem, o que não é o mesmo que "melhor cartão". Para o ChatGPT e o Claude alcançarem o servidor pela API, falta um endereço público com HTTPS.
+
+**Outros protocolos.** A2A, ACP, AP2, UCP e x402 não foram exercitados: só lemos as especificações (documento 14). A2A só dá para testar entre agentes nossos; ACP, AP2 e UCP são para carrinho de compras, exigem cadastro de lojista e não cobrem produto financeiro.
 
 ## 4. Fatores do próprio assistente
 

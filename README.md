@@ -144,6 +144,10 @@ python3 monitor/terceiros.py                                    # terceiros traz
 python3 dados-abertos/posicao_buscadores.py                     # posição das instituições no Brave, o buscador do Claude (precisa de BRAVE_API_KEY)
 python3 monitor/variacoes.py gerar                              # três redações de cada pergunta; rodar com coletar --variacoes
 python3 monitor/calibracao.py amostra                           # subamostra e roteiro do painel humano dos apps
+python3 mcp/servidor.py                                         # servidor MCP de verdade com os dados abertos (só leitura)
+python3 bancada/mcp_teste.py rodar && python3 bancada/mcp_teste.py apurar   # agente ligado ao servidor MCP
+python3 bancada/busca_simulada.py preparar                      # busca simulada: conteúdo, posição e preço da página (ver docs/17)
+python3 bancada/aviso_a_agentes.py rodar                        # o agente segue avisos de MCP, llms.txt ou dados?
 python3 bancada/escolha.py rodar --quase                        # ofertas com preço quase igual
 ```
 

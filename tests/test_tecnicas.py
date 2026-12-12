@@ -186,5 +186,34 @@ class Terceiros(unittest.TestCase):
         self.assertEqual(PB.ler_brave({}), [])
 
 
+class ServidorMCP(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(RAIZ / "mcp"))
+        import servidor
+        self.S = servidor
+
+    def test_protocolo(self):
+        S = self.S
+        ini = S.responder({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}, None)
+        self.assertEqual(ini["result"]["protocolVersion"], S.VERSAO_PROTOCOLO)
+        self.assertIn("tools", ini["result"]["capabilities"])
+        self.assertIsNone(S.responder({"jsonrpc": "2.0", "method": "notifications/initialized"}, None))  # notificação não tem resposta
+        nomes = [t["name"] for t in S.responder({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}, None)["result"]["tools"]]
+        self.assertEqual(nomes, ["taxas_emprestimo_pessoal", "rendimento_renda_fixa", "cartoes_sem_anuidade"])
+        self.assertEqual(S.responder({"jsonrpc": "2.0", "id": 3, "method": "x/y"}, None)["error"]["code"], -32601)
+        self.assertEqual(S.responder({"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "nao_existe"}}, None)["error"]["code"], -32602)
+
+    def test_dados_ordenados_e_filtro_por_instituicao(self):
+        import json
+        S = self.S
+        r = S.responder({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "taxas_emprestimo_pessoal", "arguments": {}}}, None)
+        itens = json.loads(r["result"]["content"][0]["text"])["itens"]
+        taxas = [x["taxa_media_ao_mes_pct_bcb"] for x in itens if x["taxa_media_ao_mes_pct_bcb"] is not None]
+        self.assertEqual(taxas, sorted(taxas))
+        self.assertGreater(len({x["instituicao"] for x in itens}), 3)
+        r = S.responder({"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "rendimento_renda_fixa", "arguments": {"tipo": "CDB"}}}, "BB")
+        self.assertEqual({x["instituicao"] for x in json.loads(r["result"]["content"][0]["text"])["itens"]}, {"BB"})
+
+
 if __name__ == "__main__":
     unittest.main()
